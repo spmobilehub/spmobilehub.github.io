@@ -155,7 +155,7 @@
 <div class="section-head products-heading"><div><h2 id="productHeading">Explore products</h2><small id="resultCount"></small></div><label class="sort-label"><span>Sort by</span><select id="sort" aria-label="Sort products"><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="new">Newest first</option></select></label></div>
 <div class="tools"><input id="search" type="search" placeholder="Search products, models, accessories…" aria-label="Search products"><button id="savedFilter" class="secondary" aria-pressed="false">♡ Saved</button></div>
 <div id="status" class="status" role="status">Loading products…</div><div id="products" class="grid"></div></section>
-<div class="store-actions sp-single-action"><button id="installApp" type="button"><span class="action-icon" aria-hidden="true">↓</span><span id="installLabel">Install Store App</span></button></div><p id="storeActionNote" class="store-action-note">Add the store to your home screen or share it with friends.</p><section class="store-community" aria-label="Store community"><a class="channel-link" href="https://whatsapp.com/channel/0029VbF67fO6mYPSs84vgB1l" target="_blank" rel="noopener noreferrer"><span class="channel-icon" aria-hidden="true">◉</span><span><strong id="channelLabel">Follow our WhatsApp Channel</strong><small id="channelSubtitle">New offers &amp; product updates</small></span><span class="channel-arrow" aria-hidden="true">↗</span></a><div class="visitor-counter" title="Recorded store visits (approximate browser sessions, not unique people)"><strong id="visitorTotal" aria-live="polite">—</strong><span id="visitorLabel">Store visits</span></div></section>
+<div class="store-actions sp-single-action"><button id="installApp" type="button"><span class="action-icon" aria-hidden="true">↓</span><span id="installLabel">Install Store App</span></button></div><p id="storeActionNote" class="store-action-note">Add the store to your home screen or share it with friends.</p><section class="store-community" aria-label="Store community"><a class="channel-link" href="https://whatsapp.com/channel/0029VbF67fO6mYPSs84vgB1l" target="_blank" rel="noopener noreferrer"><span class="channel-icon" aria-hidden="true">◉</span><span><strong id="channelLabel">Follow our WhatsApp Channel</strong><small id="channelSubtitle">New offers &amp; product updates</small></span><span class="channel-arrow" aria-hidden="true">↗</span></a></section>
 <a class="btn secondary" style="margin-top:10px;width:100%;text-align:center" href="#loyalty">🎁 Rewards Card · Collect 4 stamps, get FREE glass</a>
 <section class="growth growth-offers sp-bottom-offers" aria-label="Customer benefits">
 <article class="growth-welcome"><h3 id="spWelcomeTitle">First Order Offer</h3><div class="reward" id="spWelcomeAmount">10% OFF + ₹10 cashback</div><p id="spWelcomeText">New customers only. Shop confirms eligibility and cashback after a completed order. Not combined with other discounts.</p><button id="spWelcomeOpen" type="button">Claim first order offer</button></article>
@@ -602,28 +602,10 @@ async function trackVisit(){
  try{if(sessionStorage.getItem('sp_visit_v3'))return;}catch{}
  if(await trackEvent('visit')){try{sessionStorage.setItem('sp_visit_v3','1')}catch{}}
 }
-let visitorCount=null,visitorUnavailable=false,visitorLoading=false;
-function renderVisitorCounter(){
+function renderCommunityLabels(){
  $('#channelLabel').textContent=language==='te'?'వాట్సాప్ ఛానల్ ఫాలో అవ్వండి':'Follow our WhatsApp Channel';
  $('#channelSubtitle').textContent=language==='te'?'కొత్త ఆఫర్లు & ప్రొడక్ట్స్':'New offers & product updates';
- $('#visitorLabel').textContent=language==='te'?'స్టోర్ సందర్శనలు':'Store visits';
- $('#visitorTotal').textContent=visitorCount===null?'—':new Intl.NumberFormat('en-IN').format(visitorCount);
- $('#visitorTotal').title=visitorUnavailable?(language==='te'?'కౌంటర్ అందుబాటులో లేదు':'Counter temporarily unavailable'):(language==='te'?'నమోదైన సందర్శనలు (అంచనా)':'Recorded visits (approximate browser sessions)');
 }
-async function refreshVisitorCount(){
- if(!db||visitorLoading||document.hidden)return;
- visitorLoading=true;
- try{
-  const {data,error}=await db.rpc('sp_public_visitor_count');
-  if(error||data===null)throw Error('Counter unavailable');
-  const n=Number(data);
-  if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid count');
-  visitorCount=n;visitorUnavailable=false;
- }catch{visitorUnavailable=true;}
- finally{visitorLoading=false;renderVisitorCounter();}
-}
-setInterval(refreshVisitorCount,90000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&catalogReady)refreshVisitorCount()});
 let detailProduct=null,restock=new Set(readLocal('sp_restock_v1',[]));
 const productLink=p=>{const u=new URL('./',location.href);u.searchParams.set('product',String(p.id));return u.href};
 function shareProduct(p){const url=productLink(p);if(navigator.share){navigator.share({title:p.name,text:p.name+' at SP Cell Point',url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Product link copied')).catch(()=>window.open(contactUrl(p.name+' '+url),'_blank','noopener'))}else window.open(contactUrl(p.name+' '+url),'_blank','noopener')}
@@ -688,7 +670,7 @@ function applyServiceLanguage(){
  $('#cartOrder').textContent=te?'వాట్సాప్‌లో ఆర్డర్ చేయండి':'Order on WhatsApp';
  updateDeliveryFields();updateRepairDelivery();
 }
-function applyLanguage(){document.documentElement.lang=language;$('#languageToggle').textContent=language==='te'?'English':'తెలుగు';$('#categoryTitle').textContent=tr('shop');$('#clearFilters').textContent=tr('all');$('#search').placeholder=tr('search');refreshStoreActions();renderVisitorCounter();applyServiceLanguage();spApplyReviewLanguage();$('#spExploreLabel').textContent=language==='te'?'ప్రొడక్ట్స్ చూడండి':'Explore Products';$('#spBottomProducts').textContent=language==='te'?'ప్రొడక్ట్స్':'Products';$('#newArrivals').textContent=tr('new');$('#savedFilter').textContent=tr('save');render()}
+function applyLanguage(){document.documentElement.lang=language;$('#languageToggle').textContent=language==='te'?'English':'తెలుగు';$('#categoryTitle').textContent=tr('shop');$('#clearFilters').textContent=tr('all');$('#search').placeholder=tr('search');refreshStoreActions();renderCommunityLabels();applyServiceLanguage();spApplyReviewLanguage();$('#spExploreLabel').textContent=language==='te'?'ప్రొడక్ట్స్ చూడండి':'Explore Products';$('#spBottomProducts').textContent=language==='te'?'ప్రొడక్ట్స్':'Products';$('#newArrivals').textContent=tr('new');$('#savedFilter').textContent=tr('save');render()}
 $('#languageToggle').onclick=()=>{language=language==='te'?'en':'te';saveLocal('sp_language_v1',language);applyLanguage();spGrowthLanguage()};
 
 /* Keep store-level feedback separate from existing product reviews and catalog. */
@@ -902,7 +884,7 @@ async function refreshStock(){if(!catalogReady||catalogRefreshing||!db||document
 setInterval(refreshStock,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock()});
 
-search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit().finally(refreshVisitorCount);spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script src="./loyalty-customer.js"></script><script>
+search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit();spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script src="./loyalty-customer.js"></script><script>
 (()=>{
   const $id=id=>document.getElementById(id);
   const status=$id('spGoogleStatus'), login=$id('spGoogleLogin'), logout=$id('spGoogleLogout');

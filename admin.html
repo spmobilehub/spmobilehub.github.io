@@ -2,7 +2,7 @@
 <header class="header"><div class="wrap nav"><div class="brand"><span class="mark">SP</span><span>Store Admin<small>Sri Parameswara Cell Point</small></span></div><a href="./">View store ↗</a></div></header>
 <main class="wrap"><div class="status" id="notice" role="status">Checking configuration…</div><section id="login" class="panel" hidden><h1>Owner sign in</h1><form id="loginForm" class="form"><label class="full">Email<input id="email" type="email" autocomplete="username" required></label><label class="full">Password<input id="password" type="password" autocomplete="current-password" required></label><div><button>Sign in</button></div></form></section>
 <section id="dashboard" hidden><div class="actions"><h1 class="grow">Manage products</h1><button class="secondary" id="logout">Sign out</button></div>
-<section class="panel" id="spVisitorPanel"><div class="actions"><h2 class="grow">Customer Visitor History</h2><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div><strong id="spVisitorSummary">—</strong><p id="spVisitorStatus" class="muted" role="status"></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;white-space:nowrap;text-align:left" cellpadding="8"><thead><tr><th>Customer</th><th>Email</th><th>Type</th><th>First visit</th><th>Last visit (IST)</th><th>Visits</th></tr></thead><tbody id="spVisitorRows"></tbody></table></div></section>
+<section class="panel" id="spVisitorPanel"><div class="actions"><h2 class="grow">Customer Visitor History</h2><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div><strong id="spVisitorSummary">—</strong><p id="spHistoricalVisitorTotal" class="muted" role="status">Recorded store sessions (all time): —</p><p id="spVisitorStatus" class="muted" role="status"></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;white-space:nowrap;text-align:left" cellpadding="8"><thead><tr><th>Customer</th><th>Email</th><th>Type</th><th>First visit</th><th>Last visit (IST)</th><th>Visits</th></tr></thead><tbody id="spVisitorRows"></tbody></table></div></section>
 <section id="rewardAdmin" class="panel">
 <h2>Digital Rewards / QR Stamps</h2><p class="muted">Four eligible paid purchases earn one free standard tempered glass. Only the signed-in owner can issue or redeem stamps.</p>
 <div class="rewardQrRow"><img src="./SP_Rewards_QR.png" alt="Scan to open SP Rewards"><div><p>Customer registration QR</p><a class="btn secondary" href="./SP_Rewards_QR.png" target="_blank" rel="noopener">Open QR to print</a> <a class="btn secondary" href="./#loyalty" target="_blank" rel="noopener">Open card page</a></div></div>
@@ -328,12 +328,19 @@ let spVisitorGeneration=0;
 function spClearVisitors(){
   spVisitorGeneration++;
   $('spVisitorRows').replaceChildren();
-  $('spVisitorSummary').textContent='—';
+  $('spVisitorSummary').textContent='—';$('spHistoricalVisitorTotal').textContent='Recorded store sessions (all time): —';
   $('spVisitorStatus').textContent='';
 }
 async function spLoadVisitors(){
   if(!owner)return;
   const gen=++spVisitorGeneration;
+  $('spHistoricalVisitorTotal').textContent='Recorded store sessions (all time): loading…';
+  db.rpc('sp_admin_total_store_visits_v1').then(({data,error})=>{
+    if(!owner||gen!==spVisitorGeneration)return;
+    if(error){$('spHistoricalVisitorTotal').textContent='All-time sessions unavailable: run private_visitors.sql.';return;}
+    $('spHistoricalVisitorTotal').textContent='Recorded store sessions (all time): '+String(data??0);
+  }).catch(()=>{if(owner&&gen===spVisitorGeneration)$('spHistoricalVisitorTotal').textContent='All-time sessions unavailable.';});
+
   $('spVisitorStatus').textContent='Loading visitor records…';
   try{
     const {data,error}=await db.rpc('sp_admin_customer_visitors_v1');
@@ -341,7 +348,7 @@ async function spLoadVisitors(){
     if(!owner||gen!==spVisitorGeneration)return;
     const list=Array.isArray(data)?data:[];
     $('spVisitorRows').replaceChildren();
-    $('spVisitorSummary').textContent=(list[0]?.total_visitors||0)+' visitors · '+(list[0]?.total_visits||0)+' visits';
+    $('spVisitorSummary').textContent=(list[0]?.total_visitors||0)+' visitor identities · '+(list[0]?.total_visits||0)+' visits';
     const format=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'});
     for(const row of list){
       const tr=document.createElement('tr');
