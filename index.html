@@ -395,7 +395,7 @@ function spSpecRows(fields,limit){
  const list=el('dl','sp-spec-list');for(const f of fields.slice(0,limit)){const line=el('div','sp-spec-row');line.append(el('dt','',f.label),el('dd','',f.value));list.append(line);}return list;
 }
 function spProductHero(p,detail=false){
- const banner=p.photo_path==='2336cd1b-303a-410d-b761-378d12307932.png';
+ const banner=p.photo_path==='2336cd1b-303a-410d-b761-378d12307932.png'||String(p.photo_path||'').startsWith('sp-banner-v1-');
  const hero=el('div','sp-product-hero'+(banner?' sp-ready-banner':'')+(detail?' sp-product-hero-detail':''));
  const frame=el(p.photo_path?'a':'div','photo-frame sp-spec-photo');
  if(p.photo_path){const url=photoUrl(p),image=el('img');image.src=url;image.alt=p.name;image.loading=detail?'eager':'lazy';frame.href=url;frame.target='_blank';frame.rel='noopener noreferrer';frame.setAttribute('aria-label','View full photo of '+p.name);image.onerror=()=>frame.replaceChildren(el('div','photo','Photo unavailable'));frame.append(image);}
