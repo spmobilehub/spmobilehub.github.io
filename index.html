@@ -147,6 +147,13 @@
 .sp-action-ticker .sp-action-link{padding:0;gap:0}
 @media(max-width:680px){#serviceTicker .ticker-group,#spDiscountTicker .ticker-group,#spExploreTicker .ticker-group,#spRepairTicker .ticker-group{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#serviceTicker .ticker-group,#spDiscountTicker .ticker-group,#spExploreTicker .ticker-group,#spRepairTicker .ticker-group{width:auto;min-width:0}}
+
+/* No visible pause/play symbols on the four top banners.
+   Text control remains available to keyboard and assistive-technology users. */
+#serviceTicker,#spDiscountTicker,#spExploreTicker,#spRepairTicker{position:relative}
+.service-ticker .ticker-toggle{position:absolute;right:0;top:0;width:1px;height:1px;min-width:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.service-ticker .ticker-toggle:focus-visible{width:auto;height:auto;margin:5px;padding:5px 9px;clip-path:none;z-index:2;outline:2px solid #fff;outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.service-ticker .ticker-toggle{display:none!important}}
 </style><style id="sp-growth-style">
 .growth{margin:16px 0}.growth h2{font-size:20px;margin:0}.growth p{margin:5px 0;font-size:13px}.growth [hidden]{display:none!important}.growth-deal{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:#113c86;color:#fff;padding:16px;border-radius:18px;box-shadow:0 8px 20px #113c8620}.growth-deal img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:12px}.growth-deal h3{font-size:17px;margin:4px 0;overflow-wrap:anywhere}.growth-deal small{color:#d4e6ff}.growth-deal button{background:#fff;color:#113c86;padding:8px 12px;margin-top:8px}.growth-timer{font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:#fde68a}.growth-price{font-size:22px;font-weight:800}.growth-price del{font-size:13px;opacity:.8;font-weight:500;margin-left:6px}.growth-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.growth-offers article{border:1px solid #d4e2fa;background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.growth-offers h3{font-size:16px;margin:0}.growth-offers p{flex:1;color:#526580}.growth-offers button{width:100%;font-size:13px;padding:10px 6px}.growth-welcome{background:#eaf3ff!important}.growth-offers .reward{font-size:21px;font-weight:800;color:#145ac4;line-height:1.2}.growth-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 10px}.growth-product{flex:0 0 152px;scroll-snap-align:start;background:#fff;border:1px solid #d8e2f1;border-radius:13px;padding:9px;min-width:0}.growth-product img{width:100%;height:98px;object-fit:contain;background:#fff;border-radius:8px}.growth-product h3{font-size:13px;line-height:1.3;margin:6px 0;overflow-wrap:anywhere}.growth-product p{font-weight:800;color:#165dd8}.growth-product button{width:100%;padding:7px;font-size:12px}.growth-code{display:block;overflow-wrap:anywhere;font-size:17px;font-weight:800;letter-spacing:.04em;background:#eaf3ff;padding:10px;border-radius:10px;color:#123c84}.growth-dialog .btn,.growth-dialog button:not(.secondary){text-align:center;width:100%;margin-top:7px}.growth-note{padding:9px 10px;border:1px solid #d6e4f8;background:#f5f8ff;border-radius:10px;font-size:13px}.dark .growth-offers article,.dark .growth-product,.dark .growth-note{background:#19263c!important;color:#ecf2ff;border-color:#31415a}.dark .growth-offers p{color:#bfd2ec}.dark .growth-offers .reward,.dark .growth-product p{color:#9bc2ff}@media(max-width:600px){.growth-offers{grid-template-columns:1fr 1fr}.growth-offers article:first-child{grid-column:1/-1}.growth-deal{grid-template-columns:88px minmax(0,1fr);padding:12px}.growth-deal img{width:88px;height:88px}.growth-deal h3{font-size:15px}.growth-product{flex-basis:142px}}
 .store-actions.sp-single-action{grid-template-columns:minmax(0,1fr)}
@@ -156,15 +163,15 @@
 </style><link rel="stylesheet" href="./loyalty.css"></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="./"><span class="mark">SP</span><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="sp-header-signin" id="spGoogleOpen" type="button" aria-haspopup="dialog" aria-controls="spGoogleAccount">Sign in</button><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap">
-<div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Ⅱ</button></div>
-<div id="spDiscountTicker" class="service-ticker" aria-label="10 percent discount on every product"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div><div class="ticker-group" aria-hidden="true"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div></div></div><button type="button" id="spDiscountToggle" class="ticker-toggle" aria-label="Pause discount banner" aria-pressed="false">Ⅱ</button></div>
+<div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Pause</button></div>
+<div id="spDiscountTicker" class="service-ticker" aria-label="10 percent discount on every product"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div><div class="ticker-group" aria-hidden="true"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div></div></div><button type="button" id="spDiscountToggle" class="ticker-toggle" aria-label="Pause discount banner" aria-pressed="false">Pause</button></div>
 <div id="spExploreTicker" class="service-ticker sp-action-ticker sp-explore-ticker">
   <a id="spExploreTop" class="sp-action-link" href="#catalog" aria-label="Explore Products"><span class="ticker-clip"><span class="ticker-track"><span class="ticker-group"><span id="spExploreLabel">Explore Products</span><span data-sp-explore-copy aria-hidden="true">Explore Products</span><span data-sp-explore-copy aria-hidden="true">Explore Products</span></span><span class="ticker-group" aria-hidden="true"><span data-sp-explore-copy>Explore Products</span><span data-sp-explore-copy>Explore Products</span><span data-sp-explore-copy>Explore Products</span></span></span></span></a>
-  <button type="button" id="spExploreTickerToggle" class="ticker-toggle" aria-label="Pause explore products banner" aria-pressed="false">Ⅱ</button>
+  <button type="button" id="spExploreTickerToggle" class="ticker-toggle" aria-label="Pause explore products banner" aria-pressed="false">Pause</button>
 </div>
 <div id="spRepairTicker" class="service-ticker sp-action-ticker sp-repair-ticker">
   <button type="button" id="repairOpen" class="sp-action-link" aria-label="Book Mobile Repair · Doorstep Pickup &amp; Delivery"><span class="ticker-clip"><span class="ticker-track"><span class="ticker-group"><span id="spRepairLabel">Book Mobile Repair · Doorstep Pickup &amp; Delivery</span><span data-sp-repair-copy aria-hidden="true">Book Mobile Repair · Doorstep Pickup &amp; Delivery</span></span><span class="ticker-group" aria-hidden="true"><span data-sp-repair-copy>Book Mobile Repair · Doorstep Pickup &amp; Delivery</span><span data-sp-repair-copy>Book Mobile Repair · Doorstep Pickup &amp; Delivery</span></span></span></span></button>
-  <button type="button" id="spRepairTickerToggle" class="ticker-toggle" aria-label="Pause repair booking banner" aria-pressed="false">Ⅱ</button>
+  <button type="button" id="spRepairTickerToggle" class="ticker-toggle" aria-label="Pause repair booking banner" aria-pressed="false">Pause</button>
 </div>
 
 <section class="hero" id="home" aria-label="Store highlights">
@@ -570,7 +577,7 @@ setInterval(refreshPromotions,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPromotions()});
 for(const [bannerId,buttonId,label] of [['spExploreTicker','spExploreTickerToggle','explore products'],['spRepairTicker','spRepairTickerToggle','repair booking']]){
  const banner=$('#'+bannerId),button=$('#'+buttonId);
- button.onclick=()=>{const paused=banner.classList.toggle('is-paused');button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',(paused?'Play ':'Pause ')+label+' banner');button.textContent=paused?'▶':'Ⅱ';};
+ button.onclick=()=>{const paused=banner.classList.toggle('is-paused');button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',(paused?'Play ':'Pause ')+label+' banner');button.textContent=paused?'Play':'Pause';};
 }
 $('#repairOpen').onclick=()=>$('#repairDialog').showModal();$('#repairClose').onclick=()=>$('#repairDialog').close();
 function updateRepairDelivery(){
@@ -678,7 +685,7 @@ $('#serviceTickerToggle').onclick=()=>{
  $('#serviceTicker').classList.toggle('is-paused',servicesPaused);
  $('#serviceTickerToggle').setAttribute('aria-pressed',String(servicesPaused));
  $('#serviceTickerToggle').setAttribute('aria-label',servicesPaused?'Play services banner':'Pause services banner');
- $('#serviceTickerToggle').textContent=servicesPaused?'▶':'Ⅱ';
+ $('#serviceTickerToggle').textContent=servicesPaused?'Play':'Pause';
 };
 let spDiscountPaused=false;
 $('#spDiscountToggle').onclick=()=>{
@@ -686,7 +693,7 @@ $('#spDiscountToggle').onclick=()=>{
  $('#spDiscountTicker').classList.toggle('is-paused',spDiscountPaused);
  $('#spDiscountToggle').setAttribute('aria-pressed',String(spDiscountPaused));
  $('#spDiscountToggle').setAttribute('aria-label',spDiscountPaused?'Play discount banner':'Pause discount banner');
- $('#spDiscountToggle').textContent=spDiscountPaused?'▶':'Ⅱ';
+ $('#spDiscountToggle').textContent=spDiscountPaused?'Play':'Pause';
 };
 function applyServiceLanguage(){
  document.querySelectorAll('[data-sp-discount]').forEach(x=>x.textContent=language==='te'?'🎉 ప్రతి ప్రొడక్ట్‌పై 10% డిస్కౌంట్':'🎉 10% OFF ON EVERY PRODUCT');
