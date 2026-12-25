@@ -107,11 +107,58 @@
 <h3 id="comboFormTitle">Add combo offer</h3><form class="form" id="comboForm"><label class="full" style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" id="comboEnabled"> Enable combo</label><label>First product<select id="comboFirst"></select></label><label>Second product<select id="comboSecond"></select></label><label>Combo total price (₹)<input id="comboPrice" type="number" min=".01" step=".01"></label><div class="full"><button id="comboSave" data-promo-save disabled>Add combo</button> <button type="button" class="secondary" id="comboCancel" data-promo-save disabled>Clear / New combo</button></div></form><h3>Saved combo offers</h3><div id="comboList" class="combo-admin-list" aria-live="polite"></div><p class="muted">Flash-sale and Daily Deal products do not get an extra coupon or combo discount. Customers receive the better of coupon or combo savings, not both.</p></section>
 <section class="panel" id="spAnalyticsPanel" data-sp-admin-page="visitors"><div class="actions"><h2>Store Analytics · Last 30 days</h2><button id="refreshInsights" class="secondary">Refresh</button></div><p class="muted">Approximate sessions and clicks, not confirmed orders or unique people.</p><div id="insights"></div></section>
 <section class="panel" id="spReviewsPanel" data-sp-admin-page="reviews"><div class="actions"><h2>Customer Reviews</h2><button id="refreshReviews" class="secondary">Refresh</button></div><p class="muted">Approve genuine customer reviews to publish them. Hide reviews if needed.</p><div id="reviewAdminList" class="list"></div></section>
-<section class="panel" id="spProductsPanel" data-sp-admin-page="products"><div class="actions"><h2 class="grow">All products</h2><button type="button" id="spQuickAddProduct">+ Add product</button></div><label for="spAdminProductSearch">Search products<input id="spAdminProductSearch" type="search" placeholder="Product name or category"></label><p class="muted" id="spAdminProductCount" role="status"></p><div id="list" class="list"></div></section><section class="panel" id="spProductFormPanel" data-sp-admin-page="products"><h2 id="formTitle">Add product</h2><form id="productForm" class="form"><label>Product name<input id="name" required maxlength="120"></label><label>Price (₹)<input id="price" type="number" min="0" max="9999999" step=".01" required></label><label>Category<input id="category" list="categories" required maxlength="60"><datalist id="categories"><option>Mobile Phones</option><option>Tempered Glass</option><option>Back Covers</option><option>Chargers &amp; Cables</option><option>Earbuds &amp; Neckbands</option><option>Power Banks</option><option>Batteries</option><option>Other Accessories</option></datalist></label><label>Stock<select id="stock"><option value="true">In stock</option><option value="false">Out of stock</option></select></label><label class="full">Description<textarea id="description" maxlength="500" rows="3"></textarea></label><label class="full">Product photo (JPG, PNG or WebP, max 5 MB)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="full actions"><button id="save">Save product</button><button type="button" class="secondary" id="cancel">Clear form</button></div></form></section></section></main>
+<section class="panel" id="spProductsPanel" data-sp-admin-page="products"><div class="actions"><h2 class="grow">All products</h2><button type="button" id="spQuickAddProduct">+ Add product</button></div><label for="spAdminProductSearch">Search products<input id="spAdminProductSearch" type="search" placeholder="Product name or category"></label><p class="muted" id="spAdminProductCount" role="status"></p><details id="spBulkBannerPanel" style="margin:12px 0;padding:12px;background:#eef4fc;border:1px solid #d5e2f5;border-radius:12px"><summary style="font-weight:700;cursor:pointer;color:#153c72">Bulk product banner upload</summary><p class="muted">Upload PNG banners named with the existing product ID (UUID.png). Only matched product photos are changed. Existing names, descriptions, prices and stock are preserved.</p><label>Product banner files (PNG, max 5 MB each)<input id="spBulkBannerFiles" type="file" accept="image/png" multiple></label><p id="spBulkBannerStatus" role="status" class="muted">No banners selected.</p><ol id="spBulkBannerPreview" style="max-height:240px;overflow:auto;padding-left:25px"></ol><button type="button" id="spBulkBannerUpload" disabled>Upload matched banners</button></details><div id="list" class="list"></div></section><section class="panel" id="spProductFormPanel" data-sp-admin-page="products"><h2 id="formTitle">Add product</h2><form id="productForm" class="form"><label>Product name<input id="name" required maxlength="120"></label><label>Price (₹)<input id="price" type="number" min="0" max="9999999" step=".01" required></label><label>Category<input id="category" list="categories" required maxlength="60"><datalist id="categories"><option>Mobile Phones</option><option>Tempered Glass</option><option>Back Covers</option><option>Chargers &amp; Cables</option><option>Earbuds &amp; Neckbands</option><option>Power Banks</option><option>Batteries</option><option>Other Accessories</option></datalist></label><label>Stock<select id="stock"><option value="true">In stock</option><option value="false">Out of stock</option></select></label><label class="full">Description<textarea id="description" maxlength="500" rows="3"></textarea></label><label class="full">Product photo (JPG, PNG or WebP, max 5 MB)<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="full actions"><button id="save">Save product</button><button type="button" class="secondary" id="cancel">Clear form</button></div></form></section></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.STORE_CONFIG = {url: "https://ebjdingkpboaeketmcxo.supabase.co", key: "sb_publishable_O66cT9URMI3BHmLgNaEh7Q_dSYzYqUF", whatsapp:"919705508587"};</script><script>const $=id=>document.getElementById(id), cfg=window.STORE_CONFIG;
 let db, rows=[], editing=null, owner=false;
 const say=s=>{$('notice').textContent=s};
 const node=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
+
+let spBulkBanners=[],spBulkBusy=false;
+function spPrepareBannerBatch(){
+ const input=$('spBulkBannerFiles'),list=$('spBulkBannerPreview'),status=$('spBulkBannerStatus'),button=$('spBulkBannerUpload');
+ if(spBulkBusy)return;
+ list.replaceChildren();spBulkBanners=[];
+ const seen=new Set(),errors=[];
+ for(const file of Array.from(input.files||[])){
+  const match=file.name.match(/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.png$/i);
+  const product=match&&rows.find(p=>String(p.id).toLowerCase()===match[1].toLowerCase());
+  if(!product||seen.has(String(product.id))||file.type!=='image/png'||file.size>5*1024*1024||file.size===0){
+   errors.push(file.name);list.append(node('li','Not matched: '+file.name));continue;
+  }
+  seen.add(String(product.id));spBulkBanners.push({product,file});list.append(node('li',product.name));
+ }
+ status.textContent=spBulkBanners.length+' matched banner(s).'+(errors.length?' '+errors.length+' invalid or duplicate file(s); correct selection before uploading.':'');
+ button.disabled=!owner||!!errors.length||!spBulkBanners.length||spBulkBanners.length>50;
+}
+$('spBulkBannerFiles').addEventListener('change',spPrepareBannerBatch);
+$('spBulkBannerUpload').addEventListener('click',async()=>{
+ if(!owner||spBulkBusy||!spBulkBanners.length||spBulkBanners.length>50)return;
+ const items=spBulkBanners.slice(),input=$('spBulkBannerFiles'),button=$('spBulkBannerUpload'),status=$('spBulkBannerStatus'),list=$('spBulkBannerPreview');
+ spBulkBusy=true;input.disabled=true;button.disabled=true;list.replaceChildren();
+ let done=0,success=0;const failures=[];const bucket=db.storage.from('product-photos');
+ // Preserve previous objects for recovery. Each update is photo-only and compare-and-set.
+ async function saveOne({product,file}){
+  const key='sp-banner-v1-'+product.id+'-'+crypto.randomUUID()+'.png';let uploaded=false;
+  try{
+   if(!owner)throw Error('Owner session ended');
+   const {error:uploadError}=await bucket.upload(key,file,{contentType:'image/png',upsert:false});
+   if(uploadError)throw uploadError;uploaded=true;
+   let update=db.from('products').update({photo_path:key}).eq('id',product.id);
+   update=product.photo_path==null?update.is('photo_path',null):update.eq('photo_path',product.photo_path);
+   const {data,error}=await update.select('id').maybeSingle();
+   if(error)throw error;if(!data)throw Error('Photo changed elsewhere; left unchanged');
+   uploaded=false;success++;list.append(node('li','Saved: '+product.name));
+  }catch(err){/* Keep uploaded objects for recovery if the row update outcome is uncertain. */failures.push(product.name);list.append(node('li','Failed: '+product.name+' — '+(err.message||String(err))));}
+  finally{done++;status.textContent='Uploaded '+success+' / '+items.length+' · Processed '+done+' / '+items.length+' · Failed '+failures.length;}
+ }
+ try{
+  let next=0;await Promise.all(Array.from({length:Math.min(3,items.length)},async()=>{while(next<items.length){const task=items[next++];await saveOne(task);}}));
+  try{await load();clear();}catch{}
+  say('Bulk photos: '+success+' saved, '+failures.length+' failed. Previous photos retained.');
+  status.textContent='Finished: '+success+' saved, '+failures.length+' failed out of '+items.length+'.';
+ }finally{spBulkBusy=false;input.value='';input.disabled=false;spBulkBanners=[];button.disabled=true;}
+});
+
 function clear(){editing=null;$('productForm').reset();$('formTitle').textContent='Add product'}
 async function gate(){
  owner=false;$('dashboard').hidden=true;$('spAdminMenuJump').hidden=true;spClearOps();spClearVisitors();
