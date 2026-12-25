@@ -931,7 +931,7 @@ async function refreshStock(){if(!catalogReady||catalogRefreshing||!db||document
 setInterval(refreshStock,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock()});
 
-search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit();spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script src="./loyalty-customer.js"></script><script>
+search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit();spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script src="./loyalty-customer.js?v=20261225-requests2"></script><script>
 (()=>{
   const $id=id=>document.getElementById(id);
   const status=$id('spGoogleStatus'), login=$id('spGoogleLogin'), logout=$id('spGoogleLogout');
