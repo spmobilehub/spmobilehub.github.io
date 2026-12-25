@@ -1,0 +1,28 @@
+#loyalty{scroll-margin-top:12px;margin:16px 0;border-radius:18px;padding:18px;background:linear-gradient(135deg,#092451,#1856aa 67%,#287bc4);color:white;box-shadow:0 5px 18px #103c6320}
+#loyalty h2,#loyalty h3,#rewardAdmin h2{margin:0 0 6px}
+#loyalty p{margin:6px 0;color:#e2edff;font-size:14px}
+#loyalty [hidden],#rewardAdmin [hidden]{display:none!important}
+.rewardIntro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rewardIntro strong{color:#ffdc83;font-size:20px}
+.rewardStamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:420px;margin:16px 0}
+.rewardStamp{display:grid;place-items:center;aspect-ratio:1;border:2px dashed #dcf0ff80;border-radius:50%;font-size:clamp(18px,4vw,26px);color:#d6e9ff}
+.rewardStamp.done{background:#f6faff;color:#0d55aa;border-style:solid;border-color:white}
+.rewardStamp.gift{background:#f0be54;color:#142944;border-color:#f0be54;border-style:solid}
+.rewardStamp.gift.ready{background:#fff0a4;box-shadow:0 0 16px #ffd77e}
+#loyalty label{display:grid;gap:5px;color:#fff;font-size:13px}
+#loyalty input{color:#13243b;background:white;border:1px solid #dae7f7;width:100%;min-width:0}
+.rewardFieldRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rewardActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#loyalty button{background:#fff;color:#0d4791}
+#loyalty button.secondary{background:#255e9e;color:white;border:1px solid #9cc7ff55}
+#loyalty details{margin:12px 0;padding:10px;border:1px solid #a4c7fe55;border-radius:10px}
+#loyalty summary{cursor:pointer;font-weight:650}
+#rewardStatus{font-size:13px!important;min-height:1.3em}
+#rewardCode{font-size:12px;word-break:break-all;background:#f8fbff;color:#0b3975;padding:8px;border-radius:5px}
+#rewardAdmin .rewardQrRow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#rewardAdmin .rewardQrRow img{width:125px;height:125px;object-fit:contain;background:white;border-radius:8px;padding:3px}
+#rewardAdmin .rewardAdminResult{margin-top:12px;padding:14px;border:1px solid #dce5f1;border-radius:12px;background:#f5f8ff}
+#rewardAdmin .rewardAdminResult p{overflow-wrap:anywhere}
+#rewardAdmin .rewardHistory{padding-left:20px;font-size:13px}
+#rewardAdmin .rewardAdminResult input{margin:6px 0}
+@media(max-width:480px){.rewardFieldRow{grid-template-columns:1fr}}

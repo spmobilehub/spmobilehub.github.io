@@ -1,0 +1,952 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#113c86"><meta name="description" content="Shop mobile accessories at SP Mobile Hub Store, Rajanna Sircilla. Browse products and order through WhatsApp."><title>SP Mobile Hub Store</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="sp-app-192.png"><style>*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#13243b;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,.btn{cursor:pointer;border:none;border-radius:10px;background:#165dd8;color:white;padding:11px 16px;font-weight:650;display:inline-block}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e6edfa;color:#164da5}.whatsapp{background:#17864e;color:#fff;text-align:center}.wrap{max-width:1180px;margin:auto;padding:0 22px}.header{background:white;border-bottom:1px solid #dce5f1}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.15}.mark{width:43px;height:43px;background:#165dd8;color:white;display:grid;place-items:center;border-radius:12px;letter-spacing:-1px}.brand small{display:block;font-weight:500;color:#65778e;font-size:12px;margin-top:4px}.nav a{font-size:14px;font-weight:650}.hero{padding:43px 30px;background:#102f62;color:white;border-radius:22px;margin:28px 0 24px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-60px;top:-100px;width:300px;height:300px;border:40px solid #20457d;border-radius:50%;pointer-events:none}.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.1;margin:10px 0;position:relative;z-index:1;max-width:700px}.hero p{color:#d7e5ff;position:relative;z-index:1}.eyebrow{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b4d1ff;font-weight:700}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input{flex:1;min-width:160px}input,select,textarea{border:1px solid #cbd8e8;background:white;border-radius:9px;padding:11px;min-width:0;width:100%;color:#13243b}label{display:grid;gap:5px;font-weight:600;font-size:14px}.tools select{width:auto}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card,.panel{background:white;border:1px solid #dfe7f1;border-radius:15px;overflow:hidden}.photo{display:grid;place-items:center;width:100%;aspect-ratio:1.13;background:#e9eff8;color:#647891;font-size:13px;object-fit:contain}.card .info{padding:15px;display:grid;gap:9px}.category{color:#59718e;font-size:12px}.card h3{font-size:17px;margin:0;overflow-wrap:anywhere}.price{font-size:24px;font-weight:800}.stock{font-size:12px;color:#16864e;font-weight:700}.out{color:#ae3a3a}.desc{font-size:13px;color:#61738b;overflow-wrap:anywhere;margin:0}.status{padding:17px;background:#e8f0ff;border-radius:12px;margin:14px 0;color:#285590}.footer{padding:34px 0;color:#667a91;text-align:center;font-size:13px}.panel{padding:24px;margin:22px 0}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.full{grid-column:1/-1}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.list{display:grid;gap:10px}.line{display:flex;gap:14px;align-items:center;border:1px solid #e0e8f2;border-radius:12px;padding:10px}.line img{width:60px;height:60px;object-fit:contain;background:#e9eff8;border-radius:8px}.line .grow{flex:1;min-width:0;overflow-wrap:anywhere}.danger{background:#a62d35}.muted{color:#647891}.hidden,[hidden]{display:none!important}@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.wrap{padding:0 14px}.nav{height:66px}.brand{font-size:13px}.brand small{font-size:10px}.hero{padding:28px 18px;margin-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .info{padding:11px}.card h3{font-size:15px}.price{font-size:21px}.form{grid-template-columns:1fr}.panel{padding:16px}.line{flex-wrap:wrap}.line .grow{min-width:110px}.whatsapp{font-size:13px;padding:10px 5px}}
+.hero:after{display:none}.photo-frame{width:100%;aspect-ratio:1/1;position:relative;display:block;background:#fff;overflow:hidden}.photo-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:white}.photo-frame .photo{height:100%;aspect-ratio:auto}
+.tools{margin:12px 0 6px}.tools input{width:100%}.category-controls{display:flex;align-items:center;gap:5px;margin:6px 0 20px;min-width:0}.category-strip{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:4px;padding:8px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}.category-strip::-webkit-scrollbar{display:none}.category-button{flex:0 0 86px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;background:transparent;color:#344e70;padding:1px 0;border:0;border-radius:10px;scroll-snap-align:start;white-space:normal;line-height:1.25;font-size:12px;font-weight:650;text-align:center}.category-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;border:1px solid #d7e4f7;font-size:28px;box-shadow:0 3px 8px #153b7110;transition:background .18s,border-color .18s,transform .18s}.category-button[aria-pressed="true"]{color:#165dd8;font-weight:800}.category-button[aria-pressed="true"] .category-icon{border:2px solid #165dd8;background:#dae8ff;box-shadow:0 0 0 3px #165dd81a}.category-button:hover .category-icon{transform:translateY(-2px)}.category-button:focus-visible,.category-arrow:focus-visible{outline:2px solid #165dd8;outline-offset:3px}.category-label{display:block;overflow-wrap:anywhere}.category-arrow{flex:0 0 32px;width:32px;height:32px;padding:0;border:1px solid #d7e4f7;background:white;color:#165dd8;font-size:25px;line-height:1;border-radius:50%;box-shadow:0 2px 7px #153b7110}.category-arrow:disabled{opacity:.35}@media(max-width:580px){.category-button{flex-basis:76px;font-size:11px}.category-icon{width:56px;height:56px;font-size:26px}.category-strip{gap:8px}.category-arrow{width:27px;height:27px;flex-basis:27px;font-size:23px}.category-controls{gap:3px}}
+
+:root{--blue:#174bd1;--ink:#17253e;--muted:#67768d;--surface:#f4f6fa}html{scroll-behavior:smooth;scroll-padding-top:110px}body{background:var(--surface);color:var(--ink);padding-bottom:24px}.wrap{max-width:1200px}.topline{display:flex;justify-content:space-between;padding:7px max(22px,calc((100% - 1156px)/2));background:#102d66;color:#fff;font-size:12px;font-weight:650}.header{position:sticky;top:0;z-index:10;box-shadow:0 4px 15px #12254a0b}.nav{height:76px}.mark{background:linear-gradient(130deg,#165dd8,#07337e);border-radius:13px;box-shadow:0 5px 12px #1756b62a}.brand{font-size:16px}.personal{margin-left:auto;color:var(--muted)}.head-cart{background:#e8efff;color:var(--blue);white-space:nowrap}.cart-count{background:var(--blue);color:white;border-radius:40px;padding:2px 6px;font-size:11px;line-height:1.2}.hero{padding:0;margin:22px 0 12px;background:#123c87;border-radius:25px;overflow:hidden;box-shadow:0 12px 25px #173c731c;scroll-margin-top:90px}.slide{padding:36px 40px 20px;min-height:267px;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:10px;background:radial-gradient(ellipse at 85% 20%,#3988dd,#123c87 65%)}.slide:nth-child(2){background:radial-gradient(ellipse at 85% 20%,#20a8a0,#135266 70%)}.slide:nth-child(3){background:radial-gradient(ellipse at 85% 20%,#9865df,#402478 70%)}.slide-copy{z-index:1;min-width:0}.hero h1,.hero h2{font-size:clamp(27px,4.8vw,49px);line-height:1.07;letter-spacing:-.045em;margin:8px 0 12px;color:white}.hero p{margin:0 0 18px;font-size:15px}.hero .eyebrow{color:#d2eaff;font-size:11px;letter-spacing:.12em}.hero-btn{background:#fff;color:#123c87;font-size:14px;padding:11px 18px;display:inline-flex;border-radius:11px;font-weight:800}.banner-image{position:relative;display:grid;place-items:center;justify-self:center;width:min(100%,235px);aspect-ratio:1/1;border-radius:28px;background:#ffffff1d;overflow:hidden;box-shadow:0 10px 40px #0d1b3740}.banner-image img{width:100%;height:100%;object-fit:contain;background:#fff}.banner-fallback{font-size:90px}.slider-controls{display:flex;justify-content:center;align-items:center;gap:11px;padding:7px;background:#0b275d66}.slider-controls button{background:transparent;color:white;padding:0;height:27px;width:27px;font-size:21px;line-height:1}.dots{display:flex;gap:7px;align-items:center}.dots button{width:8px;height:8px;background:#fff5;border-radius:20px}.dots button[aria-current=true]{width:24px;background:#fff}.benefits{display:flex;justify-content:space-around;gap:8px;text-align:center;background:white;border:1px solid #e4e9f1;border-radius:14px;padding:12px;color:#42607e;font-size:12px;font-weight:650}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 10px}.section-head h2{margin:0;letter-spacing:-.025em;font-size:23px}.clear-button{background:transparent;color:var(--blue);font-size:13px;padding:6px;white-space:nowrap}.category-controls{margin-bottom:10px}.category-icon{background:#e9effa;border:0}.category-button[aria-pressed=true] .category-icon{background:#dbe7ff}.section-head small{color:var(--muted);font-size:12px}.sort-label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.sort-label select{width:auto;max-width:160px;font-size:12px;padding:9px}.tools{margin:12px 0 20px;flex-wrap:nowrap;gap:8px}.tools input{background:white;border:1px solid #d6dfeb;border-radius:13px;padding:13px;box-shadow:0 3px 8px #102e5c06}.tools .secondary{white-space:nowrap;font-size:13px}.tools .secondary[aria-pressed=true]{background:#dce7ff;color:var(--blue)}.grid{gap:20px}.card{position:relative;display:flex;flex-direction:column;border:1px solid #e1e6ee;border-radius:17px;box-shadow:0 4px 15px #1b375409;transition:box-shadow .2s}.card:hover{box-shadow:0 8px 25px #1a3f7520}.photo-frame{background:#f9fafc}.photo-frame img{padding:12px;transition:transform .2s}.photo-frame:hover img{transform:scale(1.04)}.card .info{display:flex;flex-direction:column;flex:1;gap:7px;padding:15px}.card h3{font-size:16px;line-height:1.35}.card .category{font-size:11px;color:#69788f;letter-spacing:.025em;line-height:1.3}.card .desc{font-size:12px;line-height:1.35;margin-bottom:4px;color:var(--muted)}.card .price{font-size:25px;line-height:1.2;letter-spacing:-.04em}.price del{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px;letter-spacing:0}.stock{width:fit-content;border-radius:20px;background:#e5f6ed;padding:3px 9px;color:#16724a;font-weight:700}.out{background:#ffecec;color:#a93636}.card-buttons{margin-top:auto;display:grid;gap:7px;padding-top:4px}.card-buttons .btn,.card-buttons button{font-size:13px;text-align:center;width:100%;padding:10px 5px}.card-buttons .whatsapp{background:#14834b}.card-buttons .secondary{border:1px solid #d7e2fa;background:#f2f6ff}.favorite{position:absolute;top:9px;right:9px;padding:0;width:35px;height:35px;display:grid;place-items:center;background:white;color:#4c5e79;border:1px solid #e1e6ef;border-radius:50%;z-index:2;font-size:23px;box-shadow:0 2px 7px #1f355b12}.favorite[aria-pressed=true]{color:#d13c57}.sale-badge{position:absolute;top:10px;left:9px;background:#b92836;color:white;font-size:11px;font-weight:750;padding:4px 7px;border-radius:7px;z-index:2}.flash{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff0e7;color:#9a290d;border:1px solid #f7c5ac;border-radius:15px;padding:16px 20px;margin:18px 0}.flash strong{font-size:19px}.flash small{display:block;color:#8c432e}.flash #countdown{font:800 19px system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}.contact-card{margin:30px 0 0;padding:23px;background:#e4edff;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}.contact-card h2{font-size:20px;margin:0}.contact-card p{font-size:13px;margin:6px 0;color:#465e7f}.bottom-nav{display:none}.footer{padding-bottom:30px}.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cart-head h2{margin:0}.cart-head button{padding:9px 12px}.cart-foot{border-top:1px solid #e2e7ee;padding-top:15px}.cart-foot p{font-size:12px;color:var(--muted)}.cart-foot .btn{width:100%;text-align:center}.total{display:flex;justify-content:space-between;font-size:16px}.total strong{font-size:21px}dialog{border:none;border-radius:22px;padding:22px;width:min(94vw,480px);max-height:85vh;color:var(--ink);box-shadow:0 20px 60px #112a5c55}dialog::backdrop{background:#0a183b88}#cartItems{display:grid;gap:10px;margin-bottom:18px}.cart-line{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;border:1px solid #e0e7ef;border-radius:10px;padding:10px;font-size:13px}.quantity{display:flex;gap:8px;align-items:center}.quantity button{padding:5px 10px;background:#e8effa;color:#194c9d}.remove{font-size:12px;color:#a33343;background:transparent;padding:4px 0}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;max-width:90vw;background:#152b4d;color:white;padding:10px 18px;box-shadow:0 8px 25px #0003;border-radius:10px;font-size:14px;white-space:nowrap}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed9c24;outline-offset:2px}
+@media(max-width:680px){body{padding-bottom:76px}.wrap{padding:0 13px}.topline{padding:5px 13px}.nav{height:65px;gap:9px}.mark{height:39px;width:39px;flex-shrink:0}.brand{font-size:12px;gap:8px}.brand small{font-size:10px}.personal{display:none}.head-cart{padding:9px 10px;font-size:12px}.hero{border-radius:18px;margin:14px 0 9px}.slide{padding:19px 14px 13px;min-height:190px;grid-template-columns:1.4fr 1fr;gap:7px}.hero h1,.hero h2{font-size:clamp(23px,6vw,35px);line-height:1.12}.hero p{font-size:12px;margin-bottom:10px}.hero .eyebrow{font-size:9px;margin-bottom:5px}.hero-btn{padding:9px 11px;font-size:11px}.banner-image{border-radius:16px}.banner-fallback{font-size:46px}.benefits{padding:9px 5px;font-size:10px;gap:4px}.section-head{margin:20px 0 8px}.section-head h2{font-size:19px}.sort-label span{display:none}.sort-label select{font-size:11px;max-width:138px;padding:8px}.tools{margin:9px 0 13px}.tools input{font-size:13px;min-width:0}.tools button{padding:9px;font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:13px}.card .info{padding:10px;gap:6px}.card h3{font-size:14px}.card .price{font-size:21px}.card .desc{font-size:11px}.card-buttons .btn,.card-buttons button{font-size:12px;min-height:38px}.photo-frame img{padding:6px}.favorite{width:31px;height:31px;font-size:20px;top:6px;right:6px}.flash{padding:11px;font-size:12px}.flash strong{font-size:15px}.flash #countdown{font-size:15px}.contact-card{display:block;padding:17px}.contact-card .btn{margin-top:10px}.bottom-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid #dfe6f1;box-shadow:0 -5px 22px #122b4814;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;color:#35517b;font-size:10px;font-weight:650;padding:6px 1px;min-height:48px}.bottom-nav span{font-size:21px;line-height:1}.bottom-nav .cart-count{font-size:9px;vertical-align:top}.footer{font-size:11px}.toast,#toast{bottom:82px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.flash-actions{display:grid;gap:6px;text-align:center;flex-shrink:0}.flash-actions button{background:#a9391b;color:white;font-size:12px;padding:6px 10px}.flash #saleDetail{overflow-wrap:anywhere}.quick-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.quick-actions button{flex:1;font-size:13px;white-space:nowrap}.promo-card{background:#eaf1ff;padding:16px;border:1px solid #cfddff;border-radius:16px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.promo-card p{font-size:13px;margin:4px 0;color:#284a7f}.promo-card button{white-space:nowrap;font-size:12px}.combo-card{background:#eaf8ef;border-color:#bfe3ce}.coupon-entry{display:flex;gap:6px}.coupon-entry input{min-width:0}.coupon-entry button{padding:8px;font-size:12px}.repair-form{display:grid;gap:12px}.repair-form button,#repairLink{width:100%;text-align:center}.detail-image{width:100%;max-height:250px;object-fit:contain;background:white;border-radius:12px}.detail-actions,.contact-actions{display:grid;gap:8px}.review-line{border-bottom:1px solid #dee4ec;padding:10px 0;font-size:14px}.review-line p{margin:4px 0}.new-label{font-size:11px;font-weight:700;color:#1756c8}.dark body{background:#101a2b;color:#ecf2ff}.dark .header,.dark .card,.dark .panel,.dark .benefits,.dark .bottom-nav,.dark dialog{background:#19263c;color:#ecf2ff;border-color:#31415a}.dark .desc,.dark .muted,.dark .category,.dark .section-head small,.dark .brand small,.dark .footer{color:#b4c4dd}.dark input,.dark select,.dark textarea{background:#243650;color:#fff;border-color:#52647d}.dark .category-button,.dark .bottom-nav a,.dark .bottom-nav button{color:#cbdcff}.dark .promo-card,.dark .contact-card,.dark .flash,.dark .status{background:#213654;color:#e3edff;border-color:#3c5475}.dark .promo-card p,.dark .contact-card p,.dark .flash small{color:#bdd0ee}.dark .secondary{background:#2a4064;color:#eaf1ff}.dark .cart-line{border-color:#3c4a64}.dark .new-label{color:#9bc2ff}.combo-section{margin:14px 0}.combo-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.combo-heading h2{margin:0;font-size:20px}.combo-heading h2 span{font-size:13px;font-weight:500}.combo-nav{display:flex;gap:6px}.combo-nav button{padding:5px 13px;font-size:20px;line-height:1.3}.combo-nav button:disabled{opacity:.4;cursor:default}.combo-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 0 9px;overscroll-behavior-x:contain}.combo-track .combo-card{flex:0 0 min(86%,330px);scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;margin:0;gap:9px}.combo-track .combo-card:only-child{flex-basis:min(100%,430px)}.combo-photos{display:flex;align-items:center;justify-content:center;gap:8px}.combo-photos img,.combo-photo-placeholder{width:calc(50% - 15px);height:96px;background:white;border-radius:9px;object-fit:contain}.combo-photo-placeholder{display:grid;place-items:center;color:#52657d;font-size:12px}.combo-card h3{margin:0;font-size:16px;overflow-wrap:anywhere}.combo-price{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.combo-price b{font-size:21px}.combo-price del{font-size:13px;opacity:.75}.combo-savings{font-size:13px;font-weight:700;color:#17643e}.combo-card .combo-buttons{display:flex;gap:6px;flex-wrap:wrap}.combo-buttons button,.combo-buttons a{flex:1;text-align:center;white-space:nowrap;font-size:12px;padding:9px 8px}.dark .combo-savings{color:#8ee1ad}@media(prefers-reduced-motion:reduce){.combo-track{scroll-behavior:auto}}.store-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 4px}.store-actions .btn,.store-actions button{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;min-height:46px;line-height:1.25;font-size:14px;white-space:normal}.store-actions [hidden]{display:none!important}.store-actions:has(#installApp[hidden]){grid-template-columns:1fr}.store-actions .share-store{background:#17864e;color:#fff}.store-actions .action-icon{font-size:18px;line-height:1}.store-action-note{margin:5px 0 11px;font-size:13px;color:#65778e}.dark .store-action-note{color:#b4c4dd}#storeCopyLink{display:block;margin-top:12px;width:100%}#installHelp p{line-height:1.6}@media(max-width:340px){.store-actions{grid-template-columns:1fr}}
+.service-ticker{display:flex;align-items:center;background:#102f62;color:#fff;border-radius:12px;margin:14px 0 0;overflow:hidden;min-height:40px;border:1px solid #204c8e;box-shadow:0 3px 12px #102f6210}
+.ticker-clip{min-width:0;flex:1;overflow:hidden;display:flex;align-items:center}
+.ticker-track{display:flex;width:max-content;flex:none;animation:serviceTicker 23s linear infinite;will-change:transform}
+.ticker-group{display:flex;align-items:center;flex:none;gap:0;white-space:nowrap;font-size:13px;letter-spacing:.1px;font-weight:650}
+.ticker-group span{padding:9px 20px;display:inline-block}
+.ticker-group span::after{content:"";display:inline-block;background:#6cbbff;width:5px;height:5px;border-radius:50%;margin-left:25px;vertical-align:middle}
+.ticker-toggle{flex:none;background:#20487e;color:#fff;border-radius:7px;padding:4px 9px;margin:5px;font-size:14px;min-width:34px}
+.service-ticker.is-paused .ticker-track{animation-play-state:paused}
+.service-ticker.is-paused .ticker-clip{overflow-x:auto}
+@keyframes serviceTicker{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker-clip{overflow-x:auto}.ticker-toggle{display:none}}
+.delivery-fields{display:grid;gap:12px;margin:12px 0;padding:14px;background:#f2f6fc;border:1px solid #dce5f1;border-radius:12px}
+.delivery-fields label,.repair-form label{display:grid;gap:5px;font-weight:650;font-size:13px}
+.delivery-fields select,.delivery-fields textarea,.repair-form select,.repair-form textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #d2deef;background:white;color:inherit;border-radius:9px;padding:10px;font:inherit;font-weight:400}
+.delivery-fields textarea{resize:vertical}
+.delivery-payment{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;border-top:1px solid #dce5f1;padding-top:10px}
+.delivery-payment strong{color:#147347;text-align:right}
+.delivery-fields .delivery-help{margin:0;font-size:12px;font-weight:400;color:#61718b}
+.dark .delivery-fields{background:#213654;border-color:#3c5475}
+.dark .delivery-payment{border-color:#3c5475}
+.dark .delivery-payment strong{color:#8ee1ad}
+.dark .delivery-fields .delivery-help{color:#b4c4dd}
+.dark .delivery-fields select,.dark .delivery-fields textarea,.dark .repair-form select,.dark .repair-form textarea{background:#243650;border-color:#52647d;color:#fff}
+@media(max-width:680px){.service-ticker{border-radius:10px;margin-top:9px}.ticker-group{font-size:12px}.ticker-group span{padding:8px 13px}.ticker-group span::after{margin-left:18px}}
+.glass-fields{display:grid;gap:10px;margin:12px 0;padding:14px;border:1px solid #dce5f1;border-radius:13px;background:#f2f6fc}
+.glass-fields label{display:grid;gap:6px;font-size:13px;font-weight:650}
+.glass-fields input{width:100%;min-width:0;box-sizing:border-box;font:inherit}
+.glass-fields input[type=file]{padding:8px;background:transparent;border:1px dashed #8ba4c5;border-radius:9px}
+.glass-previews{display:flex;flex-wrap:wrap;gap:8px}
+.glass-previews img{width:68px;height:68px;object-fit:cover;border-radius:9px;border:1px solid #c5d3e6}
+.glass-files{font-size:12px;overflow-wrap:anywhere}
+.glass-order-actions{display:grid;gap:8px;margin-top:12px}
+#glassOrderDialog{box-sizing:border-box;max-height:88dvh;overflow-y:auto}
+.dark .glass-fields{background:#213654;border-color:#3c5475}
+.store-community{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;margin:12px 0;border:1px solid #cfe8db;border-radius:14px;background:#f0faf4}
+.channel-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:#136a40;min-width:0;flex:1}
+.channel-icon{background:#16834b;color:white;display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:11px;font-size:21px;font-weight:700}
+.channel-link strong{display:block;font-size:14px;line-height:1.35}
+.channel-link small{display:block;color:#426b52;margin-top:3px;font-size:12px;line-height:1.3}
+.channel-arrow{font-size:19px;margin-left:auto}
+.visitor-counter{flex:none;padding-left:13px;border-left:1px solid #c1ddcc;text-align:right;min-width:80px}
+.visitor-counter strong{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:#136a40;line-height:1.2}
+.visitor-counter span{font-size:11px;color:#426b52}
+.dark .store-community{background:#173c32;border-color:#315a48}
+.dark .channel-link,.dark .visitor-counter strong{color:#93e9b2}
+.dark .channel-link small,.dark .visitor-counter span{color:#b3d7bf}
+.dark .visitor-counter{border-color:#315a48}
+@media(max-width:380px){.store-community{gap:8px;padding:10px}.channel-icon{width:30px;height:32px;font-size:17px}.channel-link{gap:6px}.channel-link strong{font-size:12px}.channel-link small{font-size:10px}.visitor-counter{padding-left:8px;min-width:65px}.visitor-counter strong{font-size:17px}}
+
+/* Public store feedback */
+.sp-review-section{margin:18px 0;border:1px solid #dce5f1;background:#fff;border-radius:18px;padding:18px}
+.sp-review-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sp-review-heading h2{margin:0;font-size:21px}
+.sp-review-heading p{margin:4px 0 0;color:#67768d;font-size:13px}
+.sp-review-summary{display:flex;align-items:center;gap:10px;margin:15px 0 8px;flex-wrap:wrap}
+.sp-review-score{font-weight:800;font-size:26px}
+.sp-review-stars{color:#a86200;font-size:19px;letter-spacing:1px}
+.sp-review-count{font-size:13px;color:#67768d}
+.sp-review-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:5px 1px 10px}
+.sp-review-card{flex:0 0 270px;max-width:89%;border:1px solid #dce5f1;border-radius:13px;padding:13px;scroll-snap-align:start;background:#f8faff;overflow-wrap:anywhere}
+.sp-review-card strong{display:block;margin:5px 0}
+.sp-review-card p{white-space:pre-wrap;margin:7px 0;font-size:14px}
+.sp-review-card small{font-size:12px;color:#67768d}
+.sp-review-empty{font-size:13px;color:#67768d;margin:8px 0}
+#spStoreReviewDialog{max-height:88dvh;overflow-y:auto;box-sizing:border-box}
+#spStoreReviewForm{display:grid;gap:12px}
+#spStoreReviewForm label{display:grid;gap:6px;font-size:13px;font-weight:650}
+#spStoreReviewForm select,#spStoreReviewForm textarea,#spStoreReviewForm input{width:100%;box-sizing:border-box;border:1px solid #d2deef;border-radius:9px;padding:10px;font:inherit;color:inherit;background:#fff}
+#spStoreReviewForm textarea{resize:vertical}
+.sp-rating-options{display:flex;gap:5px;flex-wrap:wrap;margin:0;padding:0;border:0}
+.sp-rating-options legend{font-weight:650;font-size:13px;margin-bottom:6px}
+.sp-rating-options label{cursor:pointer;position:relative}
+.sp-rating-options input{position:absolute;opacity:0;width:1px!important;height:1px}
+.sp-rating-options span{display:block;border:1px solid #d2deef;border-radius:8px;padding:8px 10px;font-size:21px;line-height:1;color:#8c99ab;background:white}
+.sp-rating-options input:checked+span{color:#855100;background:#fff3cc;border-color:#d59b21}
+.sp-rating-options input:focus-visible+span{outline:3px solid #174bd1;outline-offset:2px}
+.dark .sp-review-section,.dark .sp-review-card{background:#213654;border-color:#3c5475}
+.dark .sp-review-count,.dark .sp-review-empty,.dark .sp-review-heading p,.dark .sp-review-card small{color:#b4c4dd}
+.dark .sp-review-stars{color:#ffd36c}
+.dark #spStoreReviewForm input,.dark #spStoreReviewForm select,.dark #spStoreReviewForm textarea{background:#243650;border-color:#52647d;color:white}
+@media(max-width:680px){.sp-review-section{padding:14px}.sp-review-heading h2{font-size:19px}}
+
+/* Shop shortcut, visible before promotional banners. */
+.sp-explore-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 8px;padding:13px 16px;min-height:52px;border-radius:13px;background:#174bd1;color:#fff;text-decoration:none;font-size:17px;font-weight:750;box-shadow:0 4px 12px #174bd126;box-sizing:border-box}
+.sp-explore-top:hover{background:#123ba8;color:#fff}
+.sp-explore-top:focus-visible{outline:3px solid #e9a100;outline-offset:3px}
+.sp-explore-top .sp-explore-icon{font-size:22px;flex:none}
+.sp-explore-top .sp-explore-arrow{margin-left:auto;font-size:25px;line-height:1}
+.dark .sp-explore-top{background:#2559d8;color:white}
+#catalog{scroll-margin-top:8px}
+@media(max-width:680px){.sp-explore-top{margin-top:10px;min-height:48px;padding:11px 13px;font-size:16px}}
+.bottom-nav a .sp-bottom-products-label{font-size:inherit;line-height:inherit;font-weight:inherit;display:inline}
+
+/* Separate offer ticker below delivery services. */
+#spDiscountTicker{margin-top:7px;background:linear-gradient(90deg,#b52224,#d74924);color:#fff;border:0;border-radius:11px}
+#spDiscountTicker .ticker-track{animation-duration:18s}
+#spDiscountTicker .ticker-group{min-width:min(1200px,100vw);justify-content:space-around;font-size:14px}
+#spDiscountTicker .ticker-group span::after{background:#ffe098}
+#spDiscountTicker .ticker-toggle{background:#82141a;color:white}
+@media(max-width:680px){#spDiscountTicker .ticker-group{font-size:13px}}
+.daily-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.daily-nav{display:flex;gap:5px}.daily-nav button{padding:4px 13px;font-size:22px}.daily-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.daily-track .growth-deal{flex:0 0 min(340px,88%);scroll-snap-align:start;align-items:start;box-sizing:border-box;min-width:0}.daily-track .growth-deal h3{line-height:1.3}.daily-track .growth-deal .no-photo{width:100%;height:88px;background:#ffffff20;border-radius:10px;display:grid;place-items:center;font-size:12px}.daily-track .growth-deal button{width:100%}.daily-track .growth-deal .growth-price{font-size:20px}@media(max-width:600px){.daily-track .growth-deal{flex-basis:92%}}.flash.flash-multi{display:block;padding:14px;min-width:0}.flash.flash-multi[hidden]{display:none!important}.flash-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.flash-nav{display:flex;gap:5px}.flash-nav[hidden]{display:none!important}.flash-nav button,.flash-tile button{background:#a9391b;color:#fff;font-size:13px;padding:7px 12px}.flash-nav button{font-size:21px;line-height:1}.flash-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:7px}.flash-tile{flex:0 0 min(300px,89%);box-sizing:border-box;min-width:0;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #f7c5ac;color:#9a290d;border-radius:13px;padding:12px;scroll-snap-align:start}.flash-tile img,.flash-tile .flash-placeholder{width:75px;height:75px;object-fit:contain;border-radius:9px;background:white;flex:none}.flash-tile .flash-placeholder{display:grid;place-items:center;background:#ffe9db;font-size:11px;text-align:center}.flash-tile h3{font-size:15px;line-height:1.3;margin:0 0 5px;overflow-wrap:anywhere}.flash-tile .flash-cost{font-size:20px;font-weight:800}.flash-tile del{font-size:12px;margin-left:5px;font-weight:400}.flash-tile .flash-timer{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;display:block;margin:3px 0 7px}.dark .flash-tile{background:#18263b;border-color:#3c5475;color:#ffcdac}.dark .flash-tile small{color:#e6c7b3}</style><style id="sp-growth-style">
+.growth{margin:16px 0}.growth h2{font-size:20px;margin:0}.growth p{margin:5px 0;font-size:13px}.growth [hidden]{display:none!important}.growth-deal{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:#113c86;color:#fff;padding:16px;border-radius:18px;box-shadow:0 8px 20px #113c8620}.growth-deal img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:12px}.growth-deal h3{font-size:17px;margin:4px 0;overflow-wrap:anywhere}.growth-deal small{color:#d4e6ff}.growth-deal button{background:#fff;color:#113c86;padding:8px 12px;margin-top:8px}.growth-timer{font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.05em;color:#fde68a}.growth-price{font-size:22px;font-weight:800}.growth-price del{font-size:13px;opacity:.8;font-weight:500;margin-left:6px}.growth-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.growth-offers article{border:1px solid #d4e2fa;background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.growth-offers h3{font-size:16px;margin:0}.growth-offers p{flex:1;color:#526580}.growth-offers button{width:100%;font-size:13px;padding:10px 6px}.growth-welcome{background:#eaf3ff!important}.growth-offers .reward{font-size:21px;font-weight:800;color:#145ac4;line-height:1.2}.growth-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 10px}.growth-product{flex:0 0 152px;scroll-snap-align:start;background:#fff;border:1px solid #d8e2f1;border-radius:13px;padding:9px;min-width:0}.growth-product img{width:100%;height:98px;object-fit:contain;background:#fff;border-radius:8px}.growth-product h3{font-size:13px;line-height:1.3;margin:6px 0;overflow-wrap:anywhere}.growth-product p{font-weight:800;color:#165dd8}.growth-product button{width:100%;padding:7px;font-size:12px}.growth-code{display:block;overflow-wrap:anywhere;font-size:17px;font-weight:800;letter-spacing:.04em;background:#eaf3ff;padding:10px;border-radius:10px;color:#123c84}.growth-dialog .btn,.growth-dialog button:not(.secondary){text-align:center;width:100%;margin-top:7px}.growth-note{padding:9px 10px;border:1px solid #d6e4f8;background:#f5f8ff;border-radius:10px;font-size:13px}.dark .growth-offers article,.dark .growth-product,.dark .growth-note{background:#19263c!important;color:#ecf2ff;border-color:#31415a}.dark .growth-offers p{color:#bfd2ec}.dark .growth-offers .reward,.dark .growth-product p{color:#9bc2ff}@media(max-width:600px){.growth-offers{grid-template-columns:1fr 1fr}.growth-offers article:first-child{grid-column:1/-1}.growth-deal{grid-template-columns:88px minmax(0,1fr);padding:12px}.growth-deal img{width:88px;height:88px}.growth-deal h3{font-size:15px}.growth-product{flex-basis:142px}}
+.store-actions.sp-single-action{grid-template-columns:minmax(0,1fr)}
+.growth-offers.sp-doorstep-top{grid-template-columns:minmax(0,1fr);margin:10px 0}
+.growth-offers.sp-bottom-offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.growth-offers.sp-bottom-offers{grid-template-columns:minmax(0,1fr)}}
+</style><link rel="stylesheet" href="./loyalty.css"></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
+<header class="header"><div class="wrap nav"><a class="brand" href="./"><span class="mark">SP</span><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></header>
+<main class="wrap">
+<a class="sp-explore-top" id="spExploreTop" href="#catalog"><span class="sp-explore-icon" aria-hidden="true">🛍</span><span id="spExploreLabel">Explore Products</span><span class="sp-explore-arrow" aria-hidden="true">→</span></a>
+<div class="quick-actions"><button id="repairOpen" class="secondary" style="white-space:normal">🛠 Book Mobile Repair · Doorstep Pickup &amp; Delivery</button></div>
+<section id="spGoogleAccount" style="margin:12px 0;padding:14px;border:1px solid #cdd8e5;border-radius:14px" aria-label="Customer account">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><strong style="flex:1">Customer account</strong><button type="button" id="spGoogleLogin" class="secondary">Sign in with Google</button><button type="button" id="spGoogleLogout" class="secondary" hidden>Sign out</button></div>
+<p id="spGoogleStatus" role="status" style="margin:6px 0;font-size:13px">Guest shopping available.</p>
+<small>Sign-in is optional. When signed in, your Google name and email are saved with visit dates and counts for the store owner. Guest visits use a random browser ID. No Google login is needed to shop.</small></section>
+<div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Ⅱ</button></div>
+<div id="spDiscountTicker" class="service-ticker" aria-label="10 percent discount on every product"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div><div class="ticker-group" aria-hidden="true"><span data-sp-discount>🎉 10% OFF ON EVERY PRODUCT</span><span data-sp-discount-note>Claim your discount when ordering on WhatsApp</span></div></div></div><button type="button" id="spDiscountToggle" class="ticker-toggle" aria-label="Pause discount banner" aria-pressed="false">Ⅱ</button></div>
+<section class="hero" id="home" aria-label="Store highlights">
+<div class="slides">
+ <article class="slide active" data-banner="all"><div class="slide-copy"><p class="eyebrow">YOUR LOCAL MOBILE STORE</p><h1>Everything your phone needs.</h1><p>Explore accessories, chargers and more.</p><a class="hero-btn" href="#catalog">Shop products →</a></div><div class="banner-image"><img alt="" hidden><span class="banner-fallback">📱</span></div></article>
+ <article class="slide" data-banner="Tempered Glass" hidden><div class="slide-copy"><p class="eyebrow">SCREEN PROTECTION</p><h2>Protect your phone.</h2><p>Find the right tempered glass for your model.</p><button class="hero-btn" data-category="Tempered Glass">Browse glass →</button></div><div class="banner-image"><img alt="" hidden><span class="banner-fallback">🛡️</span></div></article>
+ <article class="slide" data-banner="Earbuds &amp; Neckbands" hidden><div class="slide-copy"><p class="eyebrow">SOUND ON</p><h2>Music. Calls. Everyday.</h2><p>Explore earphones and wireless audio.</p><button class="hero-btn" data-category="Earbuds &amp; Neckbands">Explore audio →</button></div><div class="banner-image"><img alt="" hidden><span class="banner-fallback">🎧</span></div></article>
+</div><div class="slider-controls"><button id="slidePrev" aria-label="Previous banner">‹</button><div class="dots"><button data-slide="0" aria-label="Banner 1"></button><button data-slide="1" aria-label="Banner 2"></button><button data-slide="2" aria-label="Banner 3"></button></div><button id="slideNext" aria-label="Next banner">›</button><button id="slidePause" aria-label="Pause slideshow">Ⅱ</button></div></section>
+<div class="benefits"><span>✓ Live stock status</span><span>✓ WhatsApp ordering</span><span>✓ Local shop support</span></div>
+<div class="quick-actions"><button class="secondary" id="languageToggle">తెలుగు</button><button class="secondary" id="themeToggle">☾ Dark</button><button id="newArrivals" class="secondary">New arrivals</button><a href="#customerReviews" class="btn secondary" id="spReviewJump">Customer Reviews</a></div>
+<div class="store-actions sp-single-action"><a id="shareStore" class="btn share-store" href="https://wa.me/?text=Visit%20SP%20Mobile%20Hub%20Store%21%20Explore%20mobile%20accessories%2C%20combo%20offers%2C%20flash%20sales%20and%20order%20on%20WhatsApp.%20%F0%9F%9B%92%0Ahttps%3A%2F%2Fspmobilehub.github.io%2F" target="_blank" rel="noopener noreferrer"><span class="action-icon" aria-hidden="true">↗</span><span id="shareStoreLabel">Share on WhatsApp</span></a></div>
+<section class="growth growth-offers sp-doorstep-top" aria-label="Doorstep mobile repair"><article><h3 id="spPickupTitle">Doorstep Repair</h3><p id="spPickupText">Book mobile repair pickup and return delivery at your address.</p><button id="spPickupOpen" type="button">Book pickup</button></article></section>
+<section id="flash" class="flash flash-multi" hidden aria-labelledby="saleTitle"><div class="flash-head"><strong id="saleTitle">⚡ Flash Sales</strong><div class="flash-nav" id="flashNav"><button type="button" id="flashPrev" aria-label="Previous flash offer">‹</button><button type="button" id="flashNext" aria-label="Next flash offer">›</button></div></div><div class="flash-track" id="flashTrack"></div></section>
+<section id="couponBanner" class="promo-card" hidden><div><strong>Coupon offer</strong><p id="couponBannerText"></p></div><button type="button" data-action="cart">Use in cart</button></section>
+<section id="comboBanner" class="combo-section" hidden><div class="combo-heading"><h2>Combo offers <span id="comboCount"></span></h2><div class="combo-nav"><button type="button" id="comboPrev" class="secondary" aria-label="Previous combo offer">‹</button><button type="button" id="comboNext" class="secondary" aria-label="Next combo offer">›</button></div></div><div class="combo-track" id="comboTrack" aria-label="Combo offers" tabindex="0"></div></section>
+<div id="restockNotice" class="promo-card" hidden><div><strong>Back in stock!</strong><p id="restockText"></p></div><button id="restockDismiss">Dismiss</button></div>
+<section class="growth" id="spDailyDeal" hidden aria-labelledby="spDealTitle"><div class="daily-heading"><h2 id="spDealTitle">Deal of the Day</h2><div class="daily-nav"><button type="button" id="spDealPrev" aria-label="Previous deal">‹</button><button type="button" id="spDealNext" aria-label="Next deal">›</button></div></div><div class="daily-track" id="spDealTrack"></div></section>
+<section id="spTrending" class="growth" aria-labelledby="spTrendingTitle" hidden><div class="section-head"><div><h2 id="spTrendingTitle">Trending Products</h2><small id="spTrendingSub">Most viewed by store visitors</small></div></div><div id="spTrendingTrack" class="growth-track" tabindex="0"></div></section>
+<section id="catalog" aria-label="Product catalog"><div class="section-head"><h2 id="categoryTitle">Shop by category</h2><button class="clear-button" id="clearFilters" type="button">View all</button></div>
+<div id="categories" class="category-controls"><button class="category-arrow" id="catPrev" type="button" aria-label="Scroll categories left" hidden>‹</button><div id="category" class="category-strip" role="group" aria-label="Product categories"></div><button class="category-arrow" id="catNext" type="button" aria-label="Scroll categories right" hidden>›</button></div>
+<div class="section-head products-heading"><div><h2 id="productHeading">Explore products</h2><small id="resultCount"></small></div><label class="sort-label"><span>Sort by</span><select id="sort" aria-label="Sort products"><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="new">Newest first</option></select></label></div>
+<div class="tools"><input id="search" type="search" placeholder="Search products, models, accessories…" aria-label="Search products"><button id="savedFilter" class="secondary" aria-pressed="false">♡ Saved</button></div>
+<div id="status" class="status" role="status">Loading products…</div><div id="products" class="grid"></div></section>
+<div class="store-actions sp-single-action"><button id="installApp" type="button"><span class="action-icon" aria-hidden="true">↓</span><span id="installLabel">Install Store App</span></button></div><p id="storeActionNote" class="store-action-note">Add the store to your home screen or share it with friends.</p><section class="store-community" aria-label="Store community"><a class="channel-link" href="https://whatsapp.com/channel/0029VbF67fO6mYPSs84vgB1l" target="_blank" rel="noopener noreferrer"><span class="channel-icon" aria-hidden="true">◉</span><span><strong id="channelLabel">Follow our WhatsApp Channel</strong><small id="channelSubtitle">New offers &amp; product updates</small></span><span class="channel-arrow" aria-hidden="true">↗</span></a><div class="visitor-counter" title="Recorded store visits (approximate browser sessions, not unique people)"><strong id="visitorTotal" aria-live="polite">—</strong><span id="visitorLabel">Store visits</span></div></section>
+<a class="btn secondary" style="margin-top:10px;width:100%;text-align:center" href="#loyalty">🎁 Rewards Card · Collect 4 stamps, get FREE glass</a>
+<section class="growth growth-offers sp-bottom-offers" aria-label="Customer benefits">
+<article class="growth-welcome"><h3 id="spWelcomeTitle">First Order Offer</h3><div class="reward" id="spWelcomeAmount">10% OFF + ₹10 cashback</div><p id="spWelcomeText">New customers only. Shop confirms eligibility and cashback after a completed order. Not combined with other discounts.</p><button id="spWelcomeOpen" type="button">Claim first order offer</button></article>
+<article><h3 id="spReferTitle">Refer &amp; Earn</h3><p id="spReferText">Share your personal referral link. Ask the shop about rewards after a friend's first completed order.</p><button id="spReferOpen" type="button">Share referral link</button></article>
+</section>
+<section id="loyalty" aria-labelledby="rewardHeading">
+<div class="rewardIntro"><div><h2 id="rewardHeading">SP Rewards Card</h2><p>4 qualifying purchases = 1 FREE Tempered Glass</p></div><strong>Collect &amp; Save</strong></div>
+<div class="rewardStamps" id="rewardStamps" aria-label="Reward progress"><span class="rewardStamp">1</span><span class="rewardStamp">2</span><span class="rewardStamp">3</span><span class="rewardStamp">4</span><span class="rewardStamp gift">🎁</span></div>
+<p id="rewardProgress">Join free to start collecting stamps.</p>
+<div id="rewardJoin"><form id="rewardRegister"><div class="rewardFieldRow"><label>Your name<input id="rewardName" autocomplete="given-name" required maxlength="80" placeholder="Name"></label><label>Mobile number<input id="rewardPhone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit number" autocomplete="tel-national"></label></div><p>One card per number. Your number is not displayed publicly. The shop verifies each qualifying completed purchase.</p><button type="submit" id="rewardJoinButton">Create my rewards card</button></form>
+<details><summary>Already have a card?</summary><form id="rewardRestore"><label>Private access code<input id="rewardRestoreCode" maxlength="64" minlength="64" pattern="[0-9a-fA-F]{64}" required autocomplete="off" spellcheck="false"></label><button type="submit">Open my card</button></form><p>Lost your code? Ask the shop to verify your identity and reset access.</p></details></div>
+<div id="rewardCard" hidden><p id="rewardCustomer"></p><p id="rewardTotals"></p><p>Show this card at checkout. Ask the shop to add a stamp for an eligible completed purchase or redeem an available reward.</p><div class="rewardActions"><button id="rewardRefresh" type="button">Refresh stamps</button><button id="rewardSignOut" class="secondary" type="button">Close card on this device</button></div>
+<details><summary>Save private access code</summary><p>Keep this code private. It opens your card on another device.</p><div id="rewardCode"></div><button id="rewardCopyCode" type="button">Copy access code</button></details></div>
+<p id="rewardStatus" role="status" aria-live="polite"></p><p>One stamp per eligible paid bill. Four stamps are used when the shop gives the free glass. Standard glass only; model and stock subject to confirmation. No cash alternative.</p>
+</section>
+<section id="customerReviews" class="sp-review-section" aria-labelledby="spReviewTitle">
+<div class="sp-review-heading"><div><h2 id="spReviewTitle">Customer Reviews</h2><p id="spReviewSubtitle">Share your experience with our store.</p></div><button type="button" id="spWriteReview">Write a review</button></div>
+<div id="spReviewSummary" class="sp-review-summary" hidden><strong class="sp-review-score" id="spReviewAverage"></strong><span class="sp-review-stars" id="spReviewStars" aria-hidden="true"></span><span class="sp-review-count" id="spReviewCount"></span></div>
+<p id="spReviewListStatus" class="sp-review-empty" role="status">Loading reviews…</p><div id="spReviewCards" class="sp-review-list" tabindex="0" aria-label="Published customer reviews"></div>
+</section><section class="contact-card" id="contact"><div><h2>Need help finding an accessory?</h2><p>Tell us your phone model. We'll help you find the right product.</p><p>Gandhi Chowk Road, beside Surya Driving School, Rajanna Sircilla.</p></div><div class="contact-actions"><a class="btn whatsapp" href="https://wa.me/919705508587" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Parameswara+Cell+Point+Gandhi+Chowk+Road+Rajanna+Sircilla+Telangana" target="_blank" rel="noopener noreferrer">Shop location</a></div></section>
+</main><footer class="footer wrap">Sri Parameswara Cell Point · <a href="tel:+919705508587">97055 08587</a> · <a href="https://kingofgajula.github.io/">Personal website</a></footer>
+<nav class="bottom-nav" aria-label="Store navigation"><a href="#home"><span>⌂</span>Home</a><a href="#catalog"><span>▦</span><span id="spBottomProducts" class="sp-bottom-products-label">Products</span></a><button data-action="search"><span>⌕</span>Search</button><button data-action="cart"><span>🛒 <b class="cart-count">0</b></span>Cart</button><a href="#contact"><span>☏</span>Contact</a></nav>
+<dialog id="cartDialog" aria-labelledby="cartTitle"><div class="cart-head"><h2 id="cartTitle">Your cart</h2><button id="closeCart" class="secondary" aria-label="Close cart">✕</button></div><div id="cartItems"></div><div class="cart-foot"><label>Coupon code<div class="coupon-entry"><input id="couponEntry" placeholder="Enter code"><button id="applyCoupon">Apply</button><button id="removeCoupon" class="secondary">Clear</button></div></label><p id="couponStatus" role="status"></p><p id="spFirstCartNote" class="growth-note" hidden></p><button class="secondary" type="button" id="spFirstClear" hidden>Remove first order offer request</button><div class="total">Estimated total <strong id="cartTotal">₹0</strong></div><div class="delivery-fields" id="cartDeliveryFields" hidden><label><span id="cartDeliveryLabel">Delivery method</span><select id="cartDelivery"><option value="home">Home delivery</option><option value="pickup">Collect from shop</option></select></label><label id="cartAddressWrap"><span id="cartAddressLabel">Delivery address (with area / landmark)</span><textarea id="cartAddress" rows="3" maxlength="350" placeholder="House / street, area, landmark" autocomplete="street-address"></textarea></label><div class="delivery-payment"><span id="cartPaymentLabel">Payment method</span><strong id="cartPayment">Cash on Delivery</strong></div><p id="cartDeliveryNote" class="delivery-help">Delivery availability, charges (if any) and final total will be confirmed on WhatsApp.</p></div><a id="cartOrder" class="btn whatsapp" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></div></dialog><dialog id="repairDialog" aria-labelledby="repairTitle"><div class="cart-head"><h2 id="repairTitle">Book mobile repair</h2><button id="repairClose" class="secondary" aria-label="Close">✕</button></div><form id="repairForm" class="repair-form"><label>Mobile model<input id="repairModel" required maxlength="100" placeholder="e.g. Vivo T4 Pro"></label><label>Repair service<select id="repairIssue"><option>Display replacement</option><option>Battery replacement</option><option>Charging issue</option><option>Camera / lens issue</option><option>Software issue</option><option>Other repair</option></select></label><label><span id="repairModeLabel">Service option</span><select id="repairMode"><option value="doorstep">Doorstep pickup &amp; delivery</option><option value="shop">Visit our shop</option></select></label><label id="repairAddressWrap"><span id="repairAddressLabel">Pickup / return address (with area / landmark)</span><textarea id="repairAddress" rows="3" maxlength="350" placeholder="House / street, area, landmark" autocomplete="street-address" required></textarea></label><p class="muted" id="repairDeliveryNote">We will confirm pickup availability, return delivery, estimated charges and timing on WhatsApp.</p><label><span id="repairDateLabel">Preferred service date (optional)</span><input id="repairDate" type="date"></label><label>Problem details (optional)<textarea id="repairNotes" maxlength="300" rows="3"></textarea></label><button type="submit">Prepare booking</button></form><p id="repairStatus" class="muted" aria-live="polite"></p><a id="repairLink" class="btn whatsapp" target="_blank" rel="noopener noreferrer" hidden>Send booking on WhatsApp</a></dialog>
+<dialog id="installHelp" aria-labelledby="installHelpTitle"><div class="cart-head"><h2 id="installHelpTitle">Install SP Mobile Hub Store</h2><button type="button" class="secondary" id="installClose" aria-label="Close">✕</button></div><p id="installInstructions">Open the browser menu and select Install app or Add to Home screen.</p><p id="installBrowserNote" class="muted">If you opened the store inside WhatsApp or Instagram, open it in Chrome or Safari first.</p><button type="button" class="secondary" id="storeCopyLink">Copy store link</button><p id="installCopyStatus" role="status" class="muted"></p></dialog>
+<dialog id="productDialog" aria-labelledby="detailTitle"><div class="cart-head"><h2 id="detailTitle">Product details</h2><button id="detailClose" class="secondary" aria-label="Close product">✕</button></div><div id="detailBody"></div><div class="detail-actions"><button id="detailAdd" class="secondary">Add to cart</button><a id="detailOrder" class="btn whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp order</a><button class="secondary" id="detailShare">Share product</button><button class="secondary" id="detailRestock" hidden>Notify me when in stock</button></div><hr><h3>Customer reviews</h3><div id="reviewsList"></div><form id="reviewForm" class="repair-form"><label>Display name (public)<input id="reviewName" required maxlength="50"></label><label>Rating<select id="reviewRating"><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Poor</option><option value="1">1 — Bad</option></select></label><label>Review<textarea id="reviewBody" required maxlength="500" rows="3"></textarea></label><p class="muted">Do not post contact details. Reviews are published after shop-owner approval.</p><button id="reviewSubmit" type="submit">Submit review</button><p id="reviewStatus" role="status"></p></form></dialog><dialog id="glassOrderDialog" aria-labelledby="glassOrderTitle"><div class="cart-head"><h2 id="glassOrderTitle">Phone details</h2><button id="glassClose" class="secondary" type="button" aria-label="Close">✕</button></div><p class="muted" id="glassIntro"></p><form id="glassForm"><div id="glassFields"></div><p id="glassShareNote" class="delivery-help" hidden></p><p id="glassStatus" role="status" class="muted"></p><div class="glass-order-actions"><button type="submit" id="glassShare" class="whatsapp" hidden>Share photos &amp; order</button><button type="button" id="glassWhatsApp" class="whatsapp">Order on WhatsApp</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<dialog id="spStoreReviewDialog" aria-labelledby="spStoreReviewHeading"><div class="cart-head"><h2 id="spStoreReviewHeading">Write a customer review</h2><button type="button" id="spReviewClose" class="secondary" aria-label="Close">✕</button></div>
+<form id="spStoreReviewForm">
+<label><span id="spReviewNameLabel">Display name (public)</span><input id="spStoreReviewName" required maxlength="50" autocomplete="nickname" placeholder="Your name"></label>
+<fieldset class="sp-rating-options"><legend id="spReviewRatingLabel">Your rating</legend><label><input type="radio" name="spStoreRating" value="1" aria-label="1 star" required><span aria-hidden="true">1 ★</span></label><label><input type="radio" name="spStoreRating" value="2" aria-label="2 stars" required><span aria-hidden="true">2 ★</span></label><label><input type="radio" name="spStoreRating" value="3" aria-label="3 stars" required><span aria-hidden="true">3 ★</span></label><label><input type="radio" name="spStoreRating" value="4" aria-label="4 stars" required><span aria-hidden="true">4 ★</span></label><label><input type="radio" name="spStoreRating" value="5" aria-label="5 stars" required><span aria-hidden="true">5 ★</span></label></fieldset>
+<label><span id="spReviewExperienceLabel">Experience</span><select id="spStoreReviewType"><option value="Shopping">Shopping</option><option value="Mobile repair">Mobile repair</option><option value="Delivery">Delivery</option><option value="Other">Other</option></select></label>
+<label><span id="spReviewBodyLabel">Your review</span><textarea required id="spStoreReviewBody" maxlength="500" rows="4" placeholder="Tell us about your experience"></textarea></label>
+<p class="muted" id="spReviewPrivacy">Your name and review will be public after shop-owner approval. Do not include phone numbers or private details.</p>
+<button type="submit" id="spReviewSend">Submit review</button><p id="spReviewSubmitStatus" role="status" aria-live="polite"></p>
+</form></dialog><dialog id="spWelcomeDialog" class="growth-dialog" aria-labelledby="spWelcomeHeading"><div class="cart-head"><h2 id="spWelcomeHeading">First Order Offer</h2><button class="secondary" id="spWelcomeClose" type="button" aria-label="Close">✕</button></div><h3 id="spWelcomeDialogAmount">10% OFF + ₹10 cashback</h3><p id="spWelcomeRules">Use the code FIRST10 in your WhatsApp order. First completed purchase only; shop verifies eligibility. Cashback of ₹10 is confirmed and paid by the shop after order completion. No stacking with other offers. Existing listed prices are unchanged until the shop confirms.</p><span class="growth-code">FIRST10</span><button id="spWelcomeClaim" type="button">Claim &amp; explore products</button><p id="spWelcomeStatus" role="status"></p></dialog>
+<dialog id="spReferDialog" class="growth-dialog" aria-labelledby="spReferHeading"><div class="cart-head"><h2 id="spReferHeading">Refer &amp; Earn</h2><button class="secondary" id="spReferClose" type="button" aria-label="Close">✕</button></div><p id="spReferRules">Share this referral link with friends. Their order will include your code. The shop verifies first completed orders and confirms rewards on WhatsApp. Keep your code for claims.</p><span class="growth-code" id="spReferCode"></span><label id="spReferLinkLabel" for="spReferLink">Your referral link</label><input id="spReferLink" readonly aria-label="Your referral link" style="width:100%"><button id="spReferCopy" type="button">Copy link</button><a id="spReferShare" class="btn whatsapp" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><a id="spReferClaim" class="btn secondary" target="_blank" rel="noopener noreferrer">Ask about my reward</a><p id="spReferStatus" role="status"></p></dialog>
+<dialog id="spRequestDialog" class="growth-dialog" aria-labelledby="spRequestTitle"><div class="cart-head"><h2 id="spRequestTitle">Submit request</h2><button type="button" id="spRequestClose" class="secondary" aria-label="Close">✕</button></div><form id="spRequestForm" class="repair-form"><div id="spRequestPreview" class="growth-note" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto"></div><label id="spRequestNameLabel">Your name<input id="spRequestName" maxlength="80" autocomplete="name" required></label><label id="spRequestPhoneLabel">Mobile number (10 digits)<input type="tel" id="spRequestPhone" pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric" autocomplete="tel-national" required></label><p class="muted" id="spRequestPrivacy">Your details will be sent to the shop for this request, not displayed publicly. The shop confirms availability, charges and payment. Photos are sent separately through WhatsApp.</p><button type="submit" id="spRequestSave">Submit request</button></form><p id="spRequestStatus" role="status" aria-live="polite"></p><a class="btn whatsapp" id="spRequestWhatsApp" hidden target="_blank" rel="noopener noreferrer">Continue to WhatsApp</a><button id="spRequestShare" type="button" hidden>Share photos &amp; request</button><button id="spRequestFallback" class="secondary" type="button" hidden>Continue without saving request</button></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.STORE_CONFIG = {url: "https://ebjdingkpboaeketmcxo.supabase.co", key: "sb_publishable_O66cT9URMI3BHmLgNaEh7Q_dSYzYqUF", whatsapp:"919705508587"};</script><script>// Owner settings: enable only after setting a genuine offer and fixed start/end dates.
+// Empty productNames applies to every in-stock product. No database prices are changed.
+let flashSales=[];
+const cfg=window.STORE_CONFIG, status=document.querySelector('#status'), grid=document.querySelector('#products'), search=document.querySelector('#search'), category=document.querySelector('#category');
+let items=[],selectedCategory="",catalogReady=false,savedOnly=false;
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
+const price=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(p);
+function readLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function saveLocal(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
+let saved=new Set(readLocal('sp_saved_v1',[])),cart=readLocal('sp_cart_v1',{});
+if(!cart||typeof cart!=='object'||Array.isArray(cart))cart={};
+const keyFor=p=>String(p.id??p.photo_path??p.name);
+function flashOfferPrice(p,d){
+ const base=Number(p.price);
+ return d.fixed_price!=null?Number(d.fixed_price):Math.round(base*(100-Number(d.percent_off)))/100;
+}
+function flashOfferFor(p,now=Date.now()){
+ if(!p.in_stock||!(Number(p.price)>0))return null;
+ return flashSales.find(d=>d.enabled===true&&String(d.product_id)===String(p.id)&&Date.parse(d.starts_at)<=now&&now<Date.parse(d.ends_at)&&Number(d.percent_off)>=1&&Number(d.percent_off)<=99&&flashOfferPrice(p,d)>0&&flashOfferPrice(p,d)<Number(p.price))||null;
+}
+const onSale=p=>!!flashOfferFor(p);
+let spDeals=[];
+const flashPrice=p=>{const d=flashOfferFor(p);return d?flashOfferPrice(p,d):Number(p.price)};
+function dailyDealFor(p,now=Date.now()){
+ if(!p.in_stock||!(Number(p.price)>0))return null;
+ return spDeals.find(d=>d.enabled===true&&String(d.product_id)===String(p.id)&&Date.parse(d.starts_at)<=now&&now<Date.parse(d.ends_at)&&Number(d.offer_price)>0&&Number(d.offer_price)<Number(p.price))||null;
+}
+const discounted=p=>onSale(p)||!!dailyDealFor(p);
+const currentPrice=p=>Math.min(flashPrice(p),Number(dailyDealFor(p)?.offer_price??p.price));
+const photoUrl=p=>db.storage.from('product-photos').getPublicUrl(p.photo_path).data.publicUrl;
+const contactUrl=msg=>'https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(spGrowthOrderMessage(msg));
+// Phone identification is required only for tempered glass / screen protectors.
+function needsPhoneModel(p){
+ return /tempered[\s_-]*glass|tempered|screen[\s_-]*(?:guard|protector)|display[\s_-]*protector/i.test([p.category,p.name].join(' '))||/^glass$/i.test(String(p.category||'').trim());
+}
+const glassText=(en,te)=>language==='te'?te:en;
+let glassRows=[],glassBaseMessage='',glassProductId=null;
+function releaseGlassPhotos(row){row.urls.forEach(url=>URL.revokeObjectURL(url));row.urls=[];row.files=[];}
+function resetGlass(){glassRows.forEach(releaseGlassPhotos);glassRows=[];$('#glassFields').replaceChildren();}
+function shareableGlassFiles(files){
+ try{return files.length>0&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files});}catch{return false}
+}
+function refreshGlassActions(){
+ const files=glassRows.flatMap(r=>r.files),canShare=shareableGlassFiles(files);
+ $('#glassShare').hidden=!canShare;
+ $('#glassShare').textContent=glassText('Share photos & order','ఫోటోలు మరియు ఆర్డర్ షేర్ చేయండి');
+ $('#glassWhatsApp').textContent=files.length?glassText('Open shop WhatsApp (attach photos)','షాప్ వాట్సాప్ ఓపెన్ చేసి ఫోటోలు పంపండి'):glassText('Order on WhatsApp','వాట్సాప్‌లో ఆర్డర్ చేయండి');
+ $('#glassShareNote').hidden=!files.length;
+ $('#glassShareNote').textContent=canShare?glassText('Choose WhatsApp and select SP Cell Point (+91 97055 08587). Or open the shop chat and attach the selected photos manually.','WhatsApp ఎంచుకుని SP Cell Point (+91 97055 08587) కు పంపండి. లేదా షాప్ చాట్ తెరిచి ఫోటోలు జత చేయండి.'):glassText('Photos cannot be attached automatically in this browser. Open the shop WhatsApp chat, tap the attachment button and select the photos again.','ఈ బ్రౌజర్‌లో ఫోటోలు ఆటోమేటిక్‌గా జత కావు. షాప్ వాట్సాప్ తెరిచి అటాచ్‌మెంట్ ద్వారా ఫోటోలు పంపండి.');
+}
+function openGlassOrder(products,message,productId=null){
+ const glass=products.filter(({p})=>needsPhoneModel(p));
+ if(!glass.length)return false;
+ resetGlass();glassBaseMessage=message;glassProductId=productId;
+ $('#glassOrderTitle').textContent=glassText('Tempered glass · Phone details','టెంపర్డ్ గ్లాస్ · మొబైల్ వివరాలు');
+ $('#glassIntro').textContent=glassText('Enter your mobile model OR choose a photo of your phone so we can select the correct glass.','సరైన గ్లాస్ కోసం మొబైల్ మోడల్ నమోదు చేయండి లేదా మీ ఫోన్ ఫోటో ఎంచుకోండి.');
+ $('#glassStatus').textContent='';
+ for(const {p,q} of glass){
+  const panel=el('section','glass-fields'),title=el('strong','',p.name+(q>1?' × '+q:'')),modelLabel=el('label','',glassText('Mobile model','మొబైల్ మోడల్')),model=el('input');
+  model.type='text';model.maxLength=160;model.placeholder=q>1?'e.g. Vivo T4 Pro, Redmi Note 13':'e.g. Vivo T4 Pro';model.autocomplete='off';modelLabel.append(model);
+  const photoLabel=el('label','',glassText('OR upload phone photo','లేదా ఫోన్ ఫోటో ఎంచుకోండి')),photo=el('input');photo.type='file';photo.accept='image/*';photo.multiple=true;photoLabel.append(photo);
+  const help=el('p','delivery-help',glassText('Choose up to 4 images (10 MB each). Show the phone front or model label; avoid personal information.','4 ఫోటోల వరకు (ఒక్కొక్కటి 10 MB) ఎంచుకోండి. ఫోన్ ముందు భాగం లేదా మోడల్ లేబుల్ కనిపించేలా పంపండి.'));
+  const preview=el('div','glass-previews'),fileNames=el('div','glass-files'),row={p,q,model,photo,files:[],urls:[],preview,fileNames};glassRows.push(row);
+  model.oninput=()=>{$('#glassStatus').textContent='';model.setCustomValidity('');};
+  photo.onchange=()=>{
+   releaseGlassPhotos(row);preview.replaceChildren();fileNames.textContent='';$('#glassStatus').textContent='';
+   const files=Array.from(photo.files||[]);
+   if(files.length>4||files.some(f=>!f.type.startsWith('image/')||f.size>10*1024*1024)){
+    photo.value='';$('#glassStatus').textContent=glassText('Select up to 4 image files, each no larger than 10 MB.','10 MB లోపు ఉన్న 4 ఫోటోల వరకు ఎంచుకోండి.');
+   }else{
+    row.files=files;
+    for(const f of files){const url=URL.createObjectURL(f);row.urls.push(url);const img=el('img');img.src=url;img.alt=f.name;img.onerror=()=>img.remove();preview.append(img);}
+    fileNames.textContent=files.map(f=>f.name).join(', ');model.setCustomValidity('');
+   }
+   refreshGlassActions();
+  };
+  panel.append(title,modelLabel,photoLabel,help,preview,fileNames);$('#glassFields').append(panel);
+ }
+ refreshGlassActions();$('#glassOrderDialog').showModal();return true;
+}
+function glassOrderMessage(manual=false){
+ for(const row of glassRows){
+  if(!row.model.value.trim()&&!row.files.length){
+   $('#glassStatus').textContent=glassText('Enter a mobile model or select a photo for '+row.p.name+'.',row.p.name+' కోసం మోడల్ లేదా ఫోటో ఇవ్వండి.');
+   row.model.focus();return null;
+  }
+ }
+ const details=glassRows.map(r=>r.p.name+(r.q>1?' × '+r.q:'')+' — Mobile model: '+(r.model.value.trim()||'Please identify from photo')+(r.files.length?' (phone photos '+(manual?'will be attached in chat':'included with order')+')':''));
+ return spGrowthOrderMessage(glassBaseMessage+'\n\nTempered glass phone details:\n'+details.join('\n'));
+}
+$('#glassClose').onclick=()=>$('#glassOrderDialog').close();
+$('#glassOrderDialog').addEventListener('close',resetGlass);
+$('#glassWhatsApp').onclick=()=>{
+ const message=glassOrderMessage(true);if(!message)return;
+ spOpenRequest('order',message,glassRows.flatMap(r=>r.files));
+ if(glassRows.some(r=>r.files.length))$('#glassStatus').textContent=glassText('Please attach the selected phone photos in the shop WhatsApp chat before sending.','పంపే ముందు షాప్ వాట్సాప్ చాట్‌లో ఎంచుకున్న ఫోటోలు జత చేయండి.');
+};
+$('#glassForm').onsubmit=async e=>{
+ e.preventDefault();const files=glassRows.flatMap(r=>r.files),message=glassOrderMessage();if(!message)return;
+ if(!shareableGlassFiles(files)){$('#glassStatus').textContent=glassText('Use the shop WhatsApp button and attach the photos in chat.','షాప్ వాట్సాప్ బటన్ ద్వారా ఫోటోలు జత చేయండి.');return;}
+ spOpenRequest('order',message,files);
+};
+let toastTimer;
+function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2400)}
+let sort=$('#sort'), savedFilter=$('#savedFilter');
+function render(){
+ if(!catalogReady)return;
+ grid.replaceChildren();
+ let rows=items.filter(p=>(!selectedCategory||p.category===selectedCategory)&&(!savedOnly||saved.has(keyFor(p)))&&[p.name,p.category,p.description].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
+ rows.sort((a,b)=>sort.value==='high'?currentPrice(b)-currentPrice(a):sort.value==='new'?Date.parse(b.created_at)-Date.parse(a.created_at):currentPrice(a)-currentPrice(b));
+ status.hidden=rows.length>0;status.textContent=items.length?'No matching products.':'Products will be added soon.';
+ $('#productHeading').textContent=savedOnly?'Saved products':selectedCategory||tr('products');$('#resultCount').textContent=rows.length+' product'+(rows.length===1?'':'s');
+ rows.forEach(p=>{
+ const card=el('article','card'),info=el('div','info'),id=keyFor(p);card.dataset.productId=String(p.id);
+ if(p.photo_path){const frame=el('a','photo-frame'),image=el('img');image.src=photoUrl(p);image.alt=p.name;image.loading='lazy';frame.href=image.src;frame.target='_blank';frame.rel='noopener noreferrer';frame.setAttribute('aria-label','View full photo of '+p.name);image.onerror=()=>frame.replaceWith(el('div','photo','Photo unavailable'));frame.append(image);card.append(frame)}else card.append(el('div','photo','Photo coming soon'));
+ const fav=el('button','favorite',saved.has(id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','Save '+p.name);fav.setAttribute('aria-pressed',String(saved.has(id)));fav.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);saveLocal('sp_saved_v1',[...saved]);if(savedOnly)render();else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)))} };
+ card.append(fav);
+ const quote=el('div','price',price(currentPrice(p)));
+ if(discounted(p)){quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')))}
+ info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
+ if(p.description)info.append(el('p','desc',p.description));
+ const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.disabled=!p.in_stock;add.onclick=()=>{cart[id]=Math.min(99,(Number(cart[id])||0)+1);saveLocal('sp_cart_v1',cart);updateCart();toast('Added to your cart')};
+ const order=el('a','btn whatsapp',p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else if(p.in_stock)order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details,add,order);info.append(buttons);card.append(info);grid.append(card);
+ });updateCart();updateBannerPhotos();renderPromotions();refreshOpenDetail();
+}
+function updateCart(){
+ const lines=$('#cartItems');lines.replaceChildren();let total=0,count=0,orderLines=[],entries=[];
+ $('#spFirstCartNote').hidden=!spFirstClaim;$('#spFirstClear').hidden=!spFirstClaim;$('#spFirstClear').textContent=spB('Remove first order offer request','మొదటి ఆర్డర్ ఆఫర్ తొలగించండి');$('#spFirstCartNote').textContent=spB('FIRST10 requested • 10% off + ₹10 cashback, eligibility and best offer confirmed by shop.','FIRST10 రిక్వెస్ట్ • 10% డిస్కౌంట్ + ₹10 క్యాష్‌బ్యాక్ షాప్ నిర్ధారిస్తుంది.');
+ if(!catalogReady){lines.append(el('p','muted','Loading catalog…'));$('#cartOrder').hidden=true;$('#cartDeliveryFields').hidden=true;return}
+ for(const [id,qty] of Object.entries(cart)){
+ const p=items.find(x=>keyFor(x)===id),q=Math.max(0,Math.min(99,Math.floor(Number(qty)||0)));
+ if(!p||!q){delete cart[id];continue}
+ const line=el('div','cart-line'),desc=el('div');desc.append(el('strong','',p.name),el('div','muted',p.in_stock?price(currentPrice(p))+' × '+q:'Out of stock — excluded from order'));
+ const remove=el('button','remove','Remove');remove.onclick=()=>{delete cart[id];saveLocal('sp_cart_v1',cart);updateCart()};desc.append(remove);
+ const controls=el('div','quantity');for(const [label,delta] of [['−',-1],['+',1]]){const b=el('button','',label);b.setAttribute('aria-label',(delta<0?'Decrease ':'Increase ')+p.name);b.disabled=delta>0&&(!p.in_stock||q>=99);b.onclick=()=>{cart[id]=q+delta;if(cart[id]<=0)delete cart[id];saveLocal('sp_cart_v1',cart);updateCart()};controls.append(b);if(delta<0)controls.append(el('strong','',String(q)))}
+ line.append(desc,controls);lines.append(line);count+=q;if(p.in_stock){total+=currentPrice(p)*q;entries.push({p,q});orderLines.push(p.name+' × '+q+' — '+price(currentPrice(p)*q))}
+ }
+ total=roundMoney(total);const deal=promoSavings(entries,total);$('#couponStatus').textContent=deal.discount>0?deal.label+' − '+price(deal.discount)+(appliedCode&&deal.comboWins?' (better than coupon)':''):appliedCode?'Coupon not applicable to this cart.':'';if(deal.discount>0){orderLines.push(deal.label+' — −'+price(deal.discount));total=roundMoney(total-deal.discount)}saveLocal('sp_cart_v1',cart);document.querySelectorAll('.cart-count').forEach(x=>x.textContent=count);$('#cartTotal').textContent=price(total);
+ if(!count)lines.append(el('p','muted','Your cart is empty. Browse the catalog to add products.'));
+ const order=$('#cartOrder'),hasOrder=orderLines.length>0;order.hidden=!hasOrder;$('#cartDeliveryFields').hidden=!hasOrder;
+ updateDeliveryFields();
+ const baseMessage='Hello Sri Parameswara Cell Point! I would like to order:\n'+orderLines.join('\n')+'\nEstimated products total: '+price(total);
+ order.href=entries.some(({p})=>needsPhoneModel(p))?'#glassOrderDialog':contactUrl(baseMessage+cartDeliveryMessage());
+ order.onclick=e=>{
+  if(!hasOrder){e.preventDefault();return}
+  const address=$('#cartAddress');
+  if($('#cartDelivery').value==='home'&&!address.value.trim()){
+   e.preventDefault();address.setCustomValidity('Please enter your delivery address.');address.reportValidity();address.focus();return;
+  }
+  if(entries.some(({p})=>needsPhoneModel(p))){e.preventDefault();openGlassOrder(entries,baseMessage+cartDeliveryMessage());return;}
+  e.preventDefault();spOpenRequest('order',baseMessage+cartDeliveryMessage());
+ };
+}
+function updateDeliveryFields(){
+ const home=$('#cartDelivery').value==='home';
+ $('#cartAddressWrap').hidden=!home;$('#cartAddress').required=home;
+ $('#cartAddress').setCustomValidity('');
+ $('#cartPayment').textContent=language==='te'?(home?'క్యాష్ ఆన్ డెలివరీ':'షాప్‌లో చెల్లించండి'):(home?'Cash on Delivery':'Pay at shop');
+}
+function cartDeliveryMessage(){
+ const home=$('#cartDelivery').value==='home';
+ return '\nDelivery method: '+(home?'Home delivery':'Collect from shop')+'\nPayment: '+(home?'Cash on Delivery (COD)':'Pay at shop')+(home?'\nDelivery address: '+$('#cartAddress').value.trim():'')+'\nPlease confirm stock, delivery availability, charges (if any), and final total.';
+}
+$('#cartDelivery').onchange=updateCart;
+$('#cartAddress').oninput=()=>{$('#cartAddress').setCustomValidity('');updateCart()};
+document.querySelectorAll('[data-action=cart]').forEach(b=>b.onclick=()=>{updateCart();$('#cartDialog').showModal()});
+$('#closeCart').onclick=()=>$('#cartDialog').close();$('#cartDialog').addEventListener('click',e=>{if(e.target===$('#cartDialog')&&e.clientX!==0){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+document.querySelector('[data-action=search]').onclick=()=>{search.scrollIntoView({block:'center'});search.focus({preventScroll:true})};
+sort.onchange=render;savedFilter.onclick=()=>{savedOnly=!savedOnly;savedFilter.setAttribute('aria-pressed',String(savedOnly));render()};
+function chooseCategory(c){selectedCategory=items.some(p=>p.category===c)?c:'';savedOnly=false;savedFilter.setAttribute('aria-pressed','false');search.value='';buildCategories();render();$('#catalog').scrollIntoView({block:'start'})}
+$('#clearFilters').onclick=()=>chooseCategory('');document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>chooseCategory(b.dataset.category));
+let slideIndex=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,slideTimer;
+const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('[data-slide]')];
+function showSlide(i){slideIndex=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.hidden=j!==slideIndex);dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===slideIndex)))}
+function restartSlides(){clearInterval(slideTimer);if(!paused)slideTimer=setInterval(()=>{if(!document.hidden&&!$('.hero').matches(':hover')&&!$('.hero').contains(document.activeElement))showSlide(slideIndex+1)},6000);$('#slidePause').textContent=paused?'▶':'Ⅱ';$('#slidePause').setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')}
+$('#slidePrev').onclick=()=>{showSlide(slideIndex-1);restartSlides()};$('#slideNext').onclick=()=>{showSlide(slideIndex+1);restartSlides()};dots.forEach(d=>d.onclick=()=>{showSlide(Number(d.dataset.slide));restartSlides()});$('#slidePause').onclick=()=>{paused=!paused;restartSlides()};showSlide(0);restartSlides();
+function updateBannerPhotos(){slides.forEach(s=>{const wanted=s.dataset.banner;const img=s.querySelector('img');if(img.dataset.loaded)return;const choices=items.filter(p=>p.photo_path&&p.in_stock&&(wanted==='all'||p.category===wanted));const p=choices[0];if(!p)return;img.dataset.loaded='yes';img.onload=()=>{img.hidden=false;s.querySelector('.banner-fallback').hidden=true};img.src=photoUrl(p);img.alt=p.name})}
+let flashSignature='',flashPricingSignature='',flashLoading=false;
+function tick(){
+ if(!catalogReady)return;
+ const now=Date.now(),active=items.map(p=>({p,d:flashOfferFor(p,now)})).filter(x=>x.d).sort((a,b)=>Date.parse(a.d.ends_at)-Date.parse(b.d.ends_at)||String(a.p.id).localeCompare(String(b.p.id)));
+ const prices=JSON.stringify(active.map(({p,d})=>[p.id,flashOfferPrice(p,d),d.fixed_price,d.percent_off]));
+ if(prices!==flashPricingSignature){flashPricingSignature=prices;render();}
+ $('#flash').hidden=!active.length;$('#flashNav').hidden=active.length<2;
+ const sig=JSON.stringify([language,active.map(({p,d})=>[p.id,p.name,p.photo_path,p.price,d.fixed_price,d.percent_off,d.ends_at,currentPrice(p)])]);
+ const track=$('#flashTrack');
+ if(sig!==flashSignature){
+  flashSignature=sig;track.replaceChildren();$('#saleTitle').textContent=spB('⚡ Flash Sales','⚡ ఫ్లాష్ సేల్స్');
+  for(const {p,d} of active){
+   const card=el('article','flash-tile'),info=el('div');
+   if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('div','flash-placeholder',spB('No photo','ఫోటో లేదు')));card.append(img);}else card.append(el('div','flash-placeholder',spB('No photo','ఫోటో లేదు')));
+   const cost=el('div','flash-cost',price(currentPrice(p)));cost.append(el('del','',price(p.price)));
+   const note=el('small','',currentPrice(p)<flashOfferPrice(p,d)?spB('Lower daily deal applies','తక్కువ డైలీ ధర వర్తిస్తుంది'):d.fixed_price!=null?spB('Special price','ప్రత్యేక ధర'):d.percent_off+'% OFF');
+   const timer=el('span','flash-timer');timer.dataset.deadline=d.ends_at;
+   const button=el('button','',spB('View / order','చూడండి / ఆర్డర్'));button.type='button';button.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
+   info.append(el('h3','',p.name),cost,note,el('small','',spB('Flash sale ends in','ఆఫర్ ముగియడానికి')),timer,button);card.append(info);track.append(card);
+  }
+ }
+ for(const timer of track.querySelectorAll('[data-deadline]')){const n=Math.max(0,Math.ceil((Date.parse(timer.dataset.deadline)-now)/1000));timer.textContent=[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');}
+}
+$('#flashPrev').onclick=()=>$('#flashTrack').scrollBy({left:-$('#flashTrack').clientWidth*.85,behavior:'smooth'});
+$('#flashNext').onclick=()=>$('#flashTrack').scrollBy({left:$('#flashTrack').clientWidth*.85,behavior:'smooth'});
+async function refreshSale(){
+ if(!db||flashLoading)return;flashLoading=true;
+ try{
+  const fields='product_id,enabled,percent_off,fixed_price,starts_at,ends_at';
+  let {data,error}=await db.from('sp_flash_sales').select(fields).eq('enabled',true);
+  // Temporary compatibility: display the old offer only while the new table is absent.
+  // Never restore old offers when the new table exists but has no active rows.
+  if(error&&['PGRST205','42P01'].includes(error.code)){
+   ({data,error}=await db.from('store_flash_sale').select(fields).eq('id',1).eq('enabled',true));
+  }
+  if(error)throw error;
+  flashSales=Array.isArray(data)?data:[];
+ }catch(error){console.warn('Flash Sales unavailable:',error?.message||error);flashSales=[];}
+ finally{flashLoading=false;tick();}
+}
+setInterval(tick,1000);
+setInterval(refreshSale,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSale()});
+
+
+let db;
+async function start(){
+ if(!window.supabase||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-')){status.textContent='Catalog setup is in progress.';return}
+ try{db=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sp-public-catalog-session"}});const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;items=data;catalogReady=true;buildCategories();render();tick();await refreshSale()}catch(e){status.textContent='Products could not load. Please try again later.'}
+}
+const prev=document.querySelector('#catPrev'),next=document.querySelector('#catNext');
+function categoryIcon(name){
+ const n=name.toLowerCase();
+ if(!name)return '▦';
+ if(/tempered|screen guard|glass|protector/.test(n))return '🛡️';
+ if(/cover|case|pouch/.test(n))return '📱';
+ if(/power.?bank/.test(n))return '🔋';
+ if(/cable|wire|usb|cord/.test(n))return '🔌';
+ if(/charg|adapt/.test(n))return '⚡';
+ if(/earbud|tws|airpod|earphone|neckband|headphone|headset|bluetooth/.test(n))return '🎧';
+ if(/speaker|sound|audio/.test(n))return '🔊';
+ if(/batter/.test(n))return '🔋';
+ if(/watch|wearable/.test(n))return '⌚';
+ if(/memory|pendrive|storage|sd card/.test(n))return '💾';
+ if(/sim|recharge|fiber|network/.test(n))return '📶';
+ if(/display|touch|screen|mobile|phone/.test(n))return '📱';
+ if(/repair|service|tool|spare/.test(n))return '🛠️';
+ if(/camera|lens/.test(n))return '📷';
+ if(/stand|holder|tripod/.test(n))return '📐';
+ return '📦';
+}
+function updateArrows(){
+ // When arrows are visible, account for their width before deciding if they are needed.
+ const full=category.parentElement.clientWidth;
+ const need=category.scrollWidth>full+2;
+ prev.hidden=next.hidden=!need;
+ if(need){prev.disabled=category.scrollLeft<=2;next.disabled=category.scrollLeft+category.clientWidth>=category.scrollWidth-2;}
+}
+function buildCategories(){
+ const choices=['',...new Set(items.map(p=>p.category).filter(c=>typeof c==='string'&&c.trim()))];
+ choices.splice(1,choices.length-1,...choices.slice(1).sort((a,b)=>a.localeCompare(b)));
+ category.replaceChildren();
+ choices.forEach(c=>{
+  const button=el('button','category-button');button.type='button';button.setAttribute('aria-pressed',String(c===selectedCategory));
+  const icon=el('span','category-icon',categoryIcon(c));icon.setAttribute('aria-hidden','true');
+  button.append(icon,el('span','category-label',c||'All'));
+  button.addEventListener('click',()=>{selectedCategory=c;for(const b of category.children)b.setAttribute('aria-pressed',String(b===button));render();button.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});});
+  category.append(button);
+ });
+ requestAnimationFrame(updateArrows);
+}
+prev.addEventListener('click',()=>category.scrollBy({left:-Math.max(150,category.clientWidth*.8),behavior:'smooth'}));
+next.addEventListener('click',()=>category.scrollBy({left:Math.max(150,category.clientWidth*.8),behavior:'smooth'}));
+category.addEventListener('scroll',updateArrows,{passive:true});window.addEventListener('resize',updateArrows);
+
+function normalizeCombos(raw){
+ const list=Array.isArray(raw)?raw:(raw&&typeof raw==='object'&&raw.first&&raw.second?[{...raw,id:'legacy-combo'}]:[]);
+ return list.filter(x=>x&&typeof x==='object'&&x.first&&x.second).map((x,i)=>({...x,id:String(x.id||'legacy-combo-'+i)}));
+}
+let promotions={coupon:{},combo:[]},appliedCode='';
+const roundMoney=n=>Math.round((n+Number.EPSILON)*100)/100;
+function comboProducts(promo){
+ if(!promo||promo.enabled!==true||String(promo.first)===String(promo.second))return null;
+ const a=items.find(p=>String(p.id)===String(promo.first)),b=items.find(p=>String(p.id)===String(promo.second)),amount=Number(promo.price);
+ if(!a||!b||!a.in_stock||!b.in_stock||discounted(a)||discounted(b)||!Number.isFinite(amount)||amount<=0||amount>=Number(a.price)+Number(b.price))return null;
+ return {id:promo.id,a,b,amount,saving:roundMoney(Number(a.price)+Number(b.price)-amount)};
+}
+function activeCombos(){return normalizeCombos(promotions.combo).map(comboProducts).filter(Boolean)}
+function promoSavings(entries,total,code=appliedCode){
+ const regular=entries.filter(e=>!discounted(e.p)),subtotal=roundMoney(regular.reduce((n,e)=>n+Number(e.p.price)*e.q,0)),c=promotions.coupon||{},pct=Number(c.percent),minimum=Number(c.minimum),couponValid=c.enabled===true&&typeof c.code==='string'&&c.code===code&&Number.isFinite(pct)&&pct>=1&&pct<=99&&Number.isFinite(minimum)&&minimum>=0&&subtotal>=minimum&&subtotal>0;
+ const couponSaving=couponValid?roundMoney(subtotal*pct/100):0;
+ const remaining=new Map(regular.map(e=>[String(e.p.id),e.q]));
+ let pairs=0,comboSaving=0;
+ // Highest saving per pair first; each unit can belong to just one combo.
+ for(const bundle of activeCombos().sort((a,b)=>b.saving-a.saving||a.id.localeCompare(b.id))){
+  const a=String(bundle.a.id),b=String(bundle.b.id),n=Math.min(remaining.get(a)||0,remaining.get(b)||0);
+  if(n>0){remaining.set(a,remaining.get(a)-n);remaining.set(b,remaining.get(b)-n);pairs+=n;comboSaving=roundMoney(comboSaving+n*bundle.saving)}
+ }
+ const comboWins=comboSaving>couponSaving,discount=Math.min(total,comboWins?comboSaving:couponSaving);
+ return {discount, label:discount>0?(comboWins?'Combo savings × '+pairs:'Coupon '+c.code):'',couponValid,comboWins,subtotal};
+}
+function renderPromotions(){
+ if(!catalogReady)return;
+ const c=promotions.coupon||{}, valid=c.enabled===true&&typeof c.code==='string'&&Number(c.percent)>=1&&Number(c.percent)<=99&&Number(c.minimum)>=0;
+ $('#couponBanner').hidden=!valid;if(valid)$('#couponBannerText').textContent=c.percent+'% OFF with '+c.code+(Number(c.minimum)>0?' · Minimum '+price(c.minimum)+' regular-price subtotal':'');
+ const bundles=activeCombos(),track=$('#comboTrack');$('#comboBanner').hidden=!bundles.length;$('#comboCount').textContent='('+bundles.length+')';
+ const signature=JSON.stringify([spFirstClaim,spIncomingReferral,bundles.map(b=>[b.id,b.a.id,b.a.name,b.a.photo_path,b.b.id,b.b.name,b.b.photo_path,b.amount,b.saving])]);
+ if(track.dataset.signature!==signature){
+  const previousScroll=track.scrollLeft;track.replaceChildren();
+  for(const bundle of bundles){
+   const card=el('article','promo-card combo-card'),photos=el('div','combo-photos');
+   for(const [i,p] of [bundle.a,bundle.b].entries()){
+    if(i)photos.append(el('strong','','+'));
+    if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('div','combo-photo-placeholder','Photo unavailable'));photos.append(img)}else photos.append(el('div','combo-photo-placeholder','No photo'));
+   }
+   const costs=el('div','combo-price');costs.append(el('b','',price(bundle.amount)),el('del','',price(Number(bundle.a.price)+Number(bundle.b.price))));
+   const add=el('button','','Add combo');add.type='button';add.onclick=()=>{
+    if(!activeCombos().some(b=>b.id===bundle.id)){toast('This offer is no longer available');renderPromotions();return}
+    if([bundle.a,bundle.b].some(p=>(Number(cart[keyFor(p)])||0)>=99)){toast('Cart quantity limit reached');return}
+    for(const p of [bundle.a,bundle.b])cart[keyFor(p)]=(Number(cart[keyFor(p)])||0)+1;
+    saveLocal('sp_cart_v1',cart);updateCart();toast('Combo added to cart');
+   };
+   const order=el('a','btn whatsapp','WhatsApp');order.href=contactUrl('Hello Sri Parameswara Cell Point! I would like to order the combo: '+bundle.a.name+' + '+bundle.b.name+' ('+price(bundle.amount)+'). Please confirm availability, final price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if([bundle.a,bundle.b].some(needsPhoneModel)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p:bundle.a,q:1},{p:bundle.b,q:1}],message)};}else order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};
+   const buttons=el('div','combo-buttons');buttons.append(add,order);card.append(photos,el('h3','',bundle.a.name+' + '+bundle.b.name),costs,el('div','combo-savings','Save '+price(bundle.saving)),buttons);track.append(card);
+  }
+  track.dataset.signature=signature;track.scrollLeft=previousScroll;
+ }
+ updateComboArrows();
+}
+function updateComboArrows(){const track=$('#comboTrack');$('#comboPrev').disabled=track.scrollLeft<=2;$('#comboNext').disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2}
+function moveCombo(direction){const track=$('#comboTrack'),card=track.firstElementChild;if(card)track.scrollBy({left:direction*(card.getBoundingClientRect().width+12),behavior:'smooth'})}
+$('#comboPrev').onclick=()=>moveCombo(-1);$('#comboNext').onclick=()=>moveCombo(1);$('#comboTrack').addEventListener('scroll',updateComboArrows,{passive:true});window.addEventListener('resize',updateComboArrows);
+$('#applyCoupon').onclick=()=>{appliedCode=$('#couponEntry').value.trim().toUpperCase();updateCart()};
+$('#removeCoupon').onclick=()=>{appliedCode='';$('#couponEntry').value='';updateCart()};
+let promoLoading=false;
+async function refreshPromotions(){
+ if(!db||promoLoading)return;promoLoading=true;
+ try{const {data,error}=await db.from('store_promotions').select('coupon,combo').eq('id',1).single();if(error)throw error;promotions={coupon:data.coupon||{},combo:normalizeCombos(data.combo)}}catch{promotions={coupon:{},combo:[]}}finally{promoLoading=false;renderPromotions();updateCart()}
+}
+setInterval(refreshPromotions,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPromotions()});
+$('#repairOpen').onclick=()=>$('#repairDialog').showModal();$('#repairClose').onclick=()=>$('#repairDialog').close();
+function updateRepairDelivery(){
+ const doorstep=$('#repairMode').value==='doorstep';
+ $('#repairAddressWrap').hidden=!doorstep;$('#repairAddress').required=doorstep;
+ $('#repairAddress').setCustomValidity('');
+}
+function invalidateRepairBooking(){$('#repairLink').hidden=true;$('#repairLink').removeAttribute('href');$('#repairStatus').textContent=''}
+$('#repairForm').addEventListener('input',()=>{$('#repairAddress').setCustomValidity('');invalidateRepairBooking()});
+$('#repairMode').onchange=()=>{updateRepairDelivery();invalidateRepairBooking()};
+$('#repairForm').onsubmit=e=>{
+ e.preventDefault();const model=$('#repairModel').value.trim(),issue=$('#repairIssue').value,notes=$('#repairNotes').value.trim(),date=$('#repairDate').value;
+ const doorstep=$('#repairMode').value==='doorstep',address=$('#repairAddress').value.trim();
+ if(!model)return;
+ if(doorstep&&!address){$('#repairAddress').setCustomValidity('Please enter your pickup address.');$('#repairAddress').reportValidity();return;}
+ const msg='Hello Sri Parameswara Cell Point! Repair booking request:\nMobile: '+model+'\nService: '+issue+'\nService option: '+(doorstep?'Doorstep pickup and return delivery':'Visit shop')+(doorstep?'\nPickup / return address: '+address:'')+(date?'\nPreferred date: '+date:'')+(notes?'\nDetails: '+notes:'')+'\nPlease confirm pickup / service availability, delivery charges (if any), repair estimate and timing.';
+ const a=$('#repairLink');a.href=contactUrl(msg);a.onclick=e=>{e.preventDefault();spOpenRequest('repair',msg)};a.hidden=false;$('#repairStatus').textContent=language==='te'?'మీ బుకింగ్ సిద్ధంగా ఉంది. వాట్సాప్ ద్వారా పంపండి.':'Your request is ready. Tap below to send it on WhatsApp.';
+};
+let installPrompt=null;
+let storeInstallAccepted=false;
+const installDisplay=matchMedia('(display-mode: standalone)');
+const storeShareUrl='https://spmobilehub.github.io/';
+function storeIsStandalone(){return installDisplay.matches||navigator.standalone===true}
+function refreshStoreActions(){
+ const installed=storeIsStandalone()||storeInstallAccepted;
+ $('#installApp').hidden=installed;
+ $('#storeActionNote').textContent=language==='te'?(installed?'మన స్టోర్ లింక్‌ను మీ స్నేహితులతో షేర్ చేయండి.':'స్టోర్‌ను హోమ్ స్క్రీన్‌లో పెట్టుకోండి లేదా మీ స్నేహితులతో షేర్ చేయండి.'):(installed?'Share our store with your friends.':'Add the store to your home screen or share it with friends.');
+ $('#installLabel').textContent=language==='te'?'స్టోర్ యాప్ ఇన్‌స్టాల్':'Install Store App';
+ $('#shareStoreLabel').textContent=language==='te'?'వాట్సాప్‌లో షేర్':'Share on WhatsApp';
+ const message=language==='te'?'శ్రీ పరమేశ్వర సెల్ పాయింట్ ఆన్‌లైన్ స్టోర్‌ను సందర్శించండి! మొబైల్ యాక్సెసరీస్, కాంబో ఆఫర్లు, ఫ్లాష్ సేల్స్ చూడండి. వాట్సాప్‌లో ఆర్డర్ చేయండి. 🛒':'Visit SP Mobile Hub Store! Explore mobile accessories, combo offers, flash sales and order on WhatsApp. 🛒';
+ $('#shareStore').href='https://wa.me/?text='+encodeURIComponent(message+'\n'+storeShareUrl);
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installApp').hidden=storeIsStandalone()||storeInstallAccepted});
+window.addEventListener('appinstalled',()=>{installPrompt=null;storeInstallAccepted=true;refreshStoreActions();toast(language==='te'?'స్టోర్ యాప్ ఇన్‌స్టాల్ అయ్యింది':'Store app installed')});
+if(installDisplay.addEventListener)installDisplay.addEventListener('change',()=>refreshStoreActions());
+else if(installDisplay.addListener)installDisplay.addListener(()=>refreshStoreActions());
+function showStoreInstallHelp(){
+ const te=language==='te';
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ $('#installHelpTitle').textContent=te?'స్టోర్ యాప్ ఇన్‌స్టాల్':'Install SP Mobile Hub Store';
+ $('#installInstructions').textContent=ios?(te?'Safari లో స్టోర్ ఓపెన్ చేసి Share → Add to Home Screen → Add నొక్కండి.':'Open the store in Safari, tap Share → Add to Home Screen → Add.'):(te?'Chrome మెనూ (⋮) → Install app లేదా Add to Home screen ఎంచుకోండి.':'Open Chrome’s menu (⋮), then choose Install app or Add to Home screen.');
+ $('#installBrowserNote').textContent=te?'WhatsApp లేదా Instagram లో ఓపెన్ చేస్తే, ముందుగా Chrome లేదా Safari లో ఓపెన్ చేయండి.':'If you opened the store inside WhatsApp or Instagram, open it in Chrome or Safari first. If installation is unavailable, you can still shop on the website.';
+ $('#storeCopyLink').textContent=te?'స్టోర్ లింక్ కాపీ చేయండి':'Copy store link';
+ $('#installCopyStatus').textContent='';
+ $('#installHelp').showModal();
+}
+$('#installApp').onclick=async()=>{
+ if(!installPrompt){showStoreInstallHelp();return}
+ const pending=installPrompt;installPrompt=null;$('#installApp').disabled=true;
+ try{await pending.prompt();const result=await pending.userChoice;if(result.outcome==='accepted'){storeInstallAccepted=true;refreshStoreActions()}}
+ catch{showStoreInstallHelp()}
+ finally{$('#installApp').disabled=false}
+};
+$('#installClose').onclick=()=>$('#installHelp').close();
+$('#storeCopyLink').onclick=async()=>{
+ try{if(!navigator.clipboard)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(storeShareUrl);$('#installCopyStatus').textContent=language==='te'?'లింక్ కాపీ అయ్యింది':'Store link copied. Open it in Chrome or Safari.'}
+ catch{$('#installCopyStatus').textContent=storeShareUrl}
+};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+// Only event type and optional product ID are sent. Sessions are approximate.
+async function trackEvent(event_type,product_id=null){if(!db)return false;try{const {error}=await db.from('store_events').insert({event_type,product_id});return !error}catch{return false}}
+let visitAttempted=false;
+async function trackVisit(){
+ if(visitAttempted)return;visitAttempted=true;
+ try{if(sessionStorage.getItem('sp_visit_v3'))return;}catch{}
+ if(await trackEvent('visit')){try{sessionStorage.setItem('sp_visit_v3','1')}catch{}}
+}
+let visitorCount=null,visitorUnavailable=false,visitorLoading=false;
+function renderVisitorCounter(){
+ $('#channelLabel').textContent=language==='te'?'వాట్సాప్ ఛానల్ ఫాలో అవ్వండి':'Follow our WhatsApp Channel';
+ $('#channelSubtitle').textContent=language==='te'?'కొత్త ఆఫర్లు & ప్రొడక్ట్స్':'New offers & product updates';
+ $('#visitorLabel').textContent=language==='te'?'స్టోర్ సందర్శనలు':'Store visits';
+ $('#visitorTotal').textContent=visitorCount===null?'—':new Intl.NumberFormat('en-IN').format(visitorCount);
+ $('#visitorTotal').title=visitorUnavailable?(language==='te'?'కౌంటర్ అందుబాటులో లేదు':'Counter temporarily unavailable'):(language==='te'?'నమోదైన సందర్శనలు (అంచనా)':'Recorded visits (approximate browser sessions)');
+}
+async function refreshVisitorCount(){
+ if(!db||visitorLoading||document.hidden)return;
+ visitorLoading=true;
+ try{
+  const {data,error}=await db.rpc('sp_public_visitor_count');
+  if(error||data===null)throw Error('Counter unavailable');
+  const n=Number(data);
+  if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid count');
+  visitorCount=n;visitorUnavailable=false;
+ }catch{visitorUnavailable=true;}
+ finally{visitorLoading=false;renderVisitorCounter();}
+}
+setInterval(refreshVisitorCount,90000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&catalogReady)refreshVisitorCount()});
+let detailProduct=null,restock=new Set(readLocal('sp_restock_v1',[]));
+const productLink=p=>{const u=new URL('./',location.href);u.searchParams.set('product',String(p.id));return u.href};
+function shareProduct(p){const url=productLink(p);if(navigator.share){navigator.share({title:p.name,text:p.name+' at SP Cell Point',url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Product link copied')).catch(()=>window.open(contactUrl(p.name+' '+url),'_blank','noopener'))}else window.open(contactUrl(p.name+' '+url),'_blank','noopener')}
+function restockToggle(p){const id=String(p.id);if(restock.has(id)){restock.delete(id);toast('Restock alert removed')}else{restock.add(id);toast('Saved! Check the store for restock alerts.')}saveLocal('sp_restock_v1',[...restock]);$('#detailRestock').textContent=restock.has(id)?'Remove restock alert':'Notify me when in stock'}
+function checkRestock(){const found=items.filter(p=>p.in_stock&&restock.has(String(p.id)));if(found.length){$('#restockText').textContent=found.map(p=>p.name).join(', ')+' now available.';$('#restockNotice').hidden=false;for(const p of found)restock.delete(String(p.id));saveLocal('sp_restock_v1',[...restock])}}
+$('#restockDismiss').onclick=()=>$('#restockNotice').hidden=true;
+function openDetails(p){
+ detailProduct=p;const box=$('#detailBody');box.replaceChildren();$('#detailTitle').textContent=p.name;
+ if(p.photo_path){const img=el('img','detail-image');img.src=photoUrl(p);img.alt=p.name;box.append(img)}
+ const detailPrice=el('div','price',price(currentPrice(p)));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),el('p','',p.description||'No extra description provided.'));
+ $('#detailAdd').disabled=!p.in_stock;$('#detailRestock').hidden=!!p.in_stock;$('#detailRestock').textContent=restock.has(String(p.id))?'Remove restock alert':'Notify me when in stock';
+ $('#detailOrder').href=needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
+ $('#reviewStatus').textContent='';$('#reviewForm').reset();$('#productDialog').showModal();trackEvent('product_view',String(p.id));loadProductReviews(p);
+}
+function refreshOpenDetail(){if(!detailProduct||!$('#productDialog').open||!$('#detailCurrentPrice'))return;const p=items.find(x=>String(x.id)===String(detailProduct.id));if(!p){$('#productDialog').close();return}detailProduct=p;$('#detailCurrentPrice').textContent=price(currentPrice(p));$('#detailAdd').disabled=!p.in_stock;$('#detailRestock').hidden=!!p.in_stock;$('#detailOrder').href=needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));}
+$('#detailClose').onclick=()=>$('#productDialog').close();
+$('#detailAdd').onclick=()=>{if(!detailProduct?.in_stock)return;const id=keyFor(detailProduct);cart[id]=Math.min(99,(Number(cart[id])||0)+1);saveLocal('sp_cart_v1',cart);updateCart();toast('Added to cart')};
+$('#detailShare').onclick=()=>detailProduct&&shareProduct(detailProduct);
+$('#detailRestock').onclick=()=>detailProduct&&restockToggle(detailProduct);
+function directProductMessage(p){return 'Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.';}
+$('#detailOrder').onclick=e=>{if(!detailProduct)return;if(needsPhoneModel(detailProduct)){e.preventDefault();openGlassOrder([{p:detailProduct,q:1}],directProductMessage(detailProduct),String(detailProduct.id));}else if(detailProduct.in_stock){e.preventDefault();spOpenRequest('order',directProductMessage(detailProduct))}else trackEvent('whatsapp_click',String(detailProduct.id));};
+async function loadProductReviews(p){const out=$('#reviewsList');out.replaceChildren(el('p','muted','Loading reviews…'));try{const {data,error}=await db.from('store_reviews').select('display_name,rating,body').eq('product_id',String(p.id)).eq('approved',true).order('created_at',{ascending:false}).limit(30);if(error)throw error;if(detailProduct!==p)return;out.replaceChildren();if(!data.length)out.append(el('p','muted','No published reviews yet.'));for(const r of data){const row=el('div','review-line');row.append(el('strong','',r.display_name+' · '+r.rating+'/5'),el('p','',r.body));out.append(row)}}catch{if(detailProduct===p)out.replaceChildren(el('p','muted','Reviews currently unavailable.'))}}
+$('#reviewForm').onsubmit=async e=>{e.preventDefault();if(!detailProduct)return;const p=detailProduct,b=$('#reviewSubmit');b.disabled=true;try{const display_name=$('#reviewName').value.trim(),body=$('#reviewBody').value.trim();if(!display_name||!body)throw Error('Enter your display name and review.');const {error}=await db.from('store_reviews').insert({product_id:String(p.id),display_name,rating:Number($('#reviewRating').value),body});if(error)throw error;$('#reviewForm').reset();$('#reviewStatus').textContent='Review submitted for owner approval.'}catch(e){$('#reviewStatus').textContent='Could not submit: '+e.message}finally{b.disabled=false}};
+let language=readLocal('sp_language_v1','en');
+const labels={en:{shop:'Shop by category',products:'Explore products',all:'View all',search:'Search products, models, accessories…',install:'↓ Install Store App',repair:'🛠 Book mobile repair',new:'New arrivals',save:'♡ Saved',details:'Details',add:'+ Add to cart',order:'WhatsApp order',ask:'Ask availability',stock:'✓ In stock',out:'Out of stock'},te:{shop:'కేటగిరీలు',products:'ప్రొడక్ట్స్ చూడండి',all:'అన్నీ చూడండి',search:'ప్రొడక్ట్స్, మోడల్స్ వెతకండి…',install:'↓ స్టోర్ యాప్ ఇన్‌స్టాల్',repair:'🛠 మొబైల్ రిపేర్ బుకింగ్',new:'కొత్త ప్రొడక్ట్స్',save:'♡ సేవ్ చేసినవి',details:'వివరాలు',add:'+ కార్ట్‌లో చేర్చండి',order:'వాట్సాప్ ఆర్డర్',ask:'స్టాక్ అడగండి',stock:'✓ స్టాక్ ఉంది',out:'స్టాక్ లేదు'}};
+const tr=k=>(labels[language]||labels.en)[k]||k;
+let servicesPaused=false;
+$('#serviceTickerToggle').onclick=()=>{
+ servicesPaused=!servicesPaused;
+ $('#serviceTicker').classList.toggle('is-paused',servicesPaused);
+ $('#serviceTickerToggle').setAttribute('aria-pressed',String(servicesPaused));
+ $('#serviceTickerToggle').setAttribute('aria-label',servicesPaused?'Play services banner':'Pause services banner');
+ $('#serviceTickerToggle').textContent=servicesPaused?'▶':'Ⅱ';
+};
+let spDiscountPaused=false;
+$('#spDiscountToggle').onclick=()=>{
+ spDiscountPaused=!spDiscountPaused;
+ $('#spDiscountTicker').classList.toggle('is-paused',spDiscountPaused);
+ $('#spDiscountToggle').setAttribute('aria-pressed',String(spDiscountPaused));
+ $('#spDiscountToggle').setAttribute('aria-label',spDiscountPaused?'Play discount banner':'Pause discount banner');
+ $('#spDiscountToggle').textContent=spDiscountPaused?'▶':'Ⅱ';
+};
+function applyServiceLanguage(){
+ document.querySelectorAll('[data-sp-discount]').forEach(x=>x.textContent=language==='te'?'🎉 ప్రతి ప్రొడక్ట్‌పై 10% డిస్కౌంట్':'🎉 10% OFF ON EVERY PRODUCT');
+ document.querySelectorAll('[data-sp-discount-note]').forEach(x=>x.textContent=language==='te'?'వాట్సాప్‌లో ఆర్డర్ చేసేటప్పుడు డిస్కౌంట్ పొందండి':'Claim your discount when ordering on WhatsApp');
+ const te=language==='te';
+ const words=te?{cod:'క్యాష్ ఆన్ డెలివరీ',repair:'మొబైల్ రిపేర్ — ఇంటి వద్ద పికప్ & డెలివరీ',accessories:'మొబైల్ యాక్సెసరీస్ — హోమ్ డెలివరీ'}:{cod:'Cash on Delivery',repair:'Mobile Repair — Doorstep Pickup & Delivery',accessories:'Mobile Accessories — Home Delivery'};
+ document.querySelectorAll('[data-service-text]').forEach(x=>x.textContent=words[x.dataset.serviceText]);
+ const texts={
+  cartDeliveryLabel:['Delivery method','డెలివరీ విధానం'],cartAddressLabel:['Delivery address (with area / landmark)','డెలివరీ చిరునామా (ఏరియా / ల్యాండ్‌మార్క్)'],
+  cartPaymentLabel:['Payment method','చెల్లింపు విధానం'],cartDeliveryNote:['Delivery availability, charges (if any) and final total will be confirmed on WhatsApp.','డెలివరీ అవకాశం, చార్జీలు (ఉంటే), మొత్తం ధర వాట్సాప్‌లో నిర్ధారిస్తాము.'],
+  repairModeLabel:['Service option','సర్వీస్ విధానం'],repairAddressLabel:['Pickup / return address (with area / landmark)','పికప్ / రిటర్న్ చిరునామా (ఏరియా / ల్యాండ్‌మార్క్)'],
+  repairDeliveryNote:['We will confirm pickup availability, return delivery, estimated charges and timing on WhatsApp.','పికప్, డెలివరీ, అంచనా ధర మరియు సమయాన్ని వాట్సాప్‌లో నిర్ధారిస్తాము.'],
+  repairDateLabel:['Preferred service date (optional)','కావాల్సిన తేదీ (ఐచ్ఛికం)']
+ };
+ for(const [id,pair] of Object.entries(texts))$('#'+id).textContent=pair[te?1:0];
+ $('#cartDelivery').options[0].textContent=te?'హోమ్ డెలివరీ':'Home delivery';
+ $('#cartDelivery').options[1].textContent=te?'షాప్‌లో తీసుకోండి':'Collect from shop';
+ $('#repairMode').options[0].textContent=te?'ఇంటి వద్ద పికప్ & డెలివరీ':'Doorstep pickup & delivery';
+ $('#repairMode').options[1].textContent=te?'షాప్‌కు రండి':'Visit our shop';
+ $('#repairOpen').textContent=te?'మొబైల్ రిపేర్ · ఇంటి వద్ద పికప్ & డెలివరీ':'Book Mobile Repair · Doorstep Pickup & Delivery';
+ $('#cartOrder').textContent=te?'వాట్సాప్‌లో ఆర్డర్ చేయండి':'Order on WhatsApp';
+ updateDeliveryFields();updateRepairDelivery();
+}
+function applyLanguage(){document.documentElement.lang=language;$('#languageToggle').textContent=language==='te'?'English':'తెలుగు';$('#categoryTitle').textContent=tr('shop');$('#clearFilters').textContent=tr('all');$('#search').placeholder=tr('search');refreshStoreActions();renderVisitorCounter();applyServiceLanguage();spApplyReviewLanguage();$('#spExploreLabel').textContent=language==='te'?'ప్రొడక్ట్స్ చూడండి':'Explore Products';$('#spBottomProducts').textContent=language==='te'?'ప్రొడక్ట్స్':'Products';$('#newArrivals').textContent=tr('new');$('#savedFilter').textContent=tr('save');render()}
+$('#languageToggle').onclick=()=>{language=language==='te'?'en':'te';saveLocal('sp_language_v1',language);applyLanguage();spGrowthLanguage()};
+
+/* Keep store-level feedback separate from existing product reviews and catalog. */
+const spReviewWords={
+en:{title:'Customer Reviews',subtitle:'Share your experience with our store.',write:'Write a review',heading:'Write a customer review',name:'Display name (public)',rating:'Your rating',experience:'Experience',body:'Your review',privacy:'Your name and review will be public after shop-owner approval. Do not include phone numbers or private details.',submit:'Submit review',loading:'Loading reviews…',empty:'No published reviews yet. Be the first to review our store!',unavailable:'Reviews are currently unavailable. Please try again later.',success:'Thank you! Your review was submitted for shop-owner approval.',error:'Could not submit your review. Please try again later.',invalid:'Enter your name, rating and review.',sending:'Submitting…',count:n=>n+' '+(n===1?'review':'reviews'),types:['Shopping','Mobile repair','Delivery','Other']},
+te:{title:'కస్టమర్ రివ్యూలు',subtitle:'మా స్టోర్‌తో మీ అనుభవాన్ని పంచుకోండి.',write:'రివ్యూ రాయండి',heading:'మీ రివ్యూ రాయండి',name:'మీ పేరు (పబ్లిక్)',rating:'మీ రేటింగ్',experience:'సేవ రకం',body:'మీ అభిప్రాయం',privacy:'షాప్ యజమాని ఆమోదించిన తర్వాత మీ పేరు, రివ్యూ అందరికీ కనిపిస్తాయి. ఫోన్ నంబర్లు లేదా వ్యక్తిగత వివరాలు రాయవద్దు.',submit:'రివ్యూ పంపండి',loading:'రివ్యూలు లోడ్ అవుతున్నాయి…',empty:'ఇంకా రివ్యూలు లేవు. మొదటి రివ్యూ మీరే ఇవ్వండి!',unavailable:'ప్రస్తుతం రివ్యూలు అందుబాటులో లేవు. మళ్లీ ప్రయత్నించండి.',success:'ధన్యవాదాలు! మీ రివ్యూ ఆమోదం కోసం పంపబడింది.',error:'రివ్యూ పంపలేకపోయాము. మళ్లీ ప్రయత్నించండి.',invalid:'పేరు, రేటింగ్, అభిప్రాయం నమోదు చేయండి.',sending:'పంపుతున్నాము…',count:n=>n+' రివ్యూలు',types:['కొనుగోలు','మొబైల్ రిపేర్','డెలివరీ','ఇతర']}}
+let spReviewState='loading',spReviewData=[],spReviewStats=null,spReviewBusy=false,spReviewSendBusy=false,spReviewSubmitMessage='';
+const spWords=()=>spReviewWords[language]||spReviewWords.en;
+function spApplyReviewLanguage(){
+ const w=spWords(), ids={spReviewTitle:'title',spReviewSubtitle:'subtitle',spWriteReview:'write',spStoreReviewHeading:'heading',spReviewNameLabel:'name',spReviewRatingLabel:'rating',spReviewExperienceLabel:'experience',spReviewBodyLabel:'body',spReviewPrivacy:'privacy',spReviewJump:'title'};
+ for(const [id,k] of Object.entries(ids)) $('#'+id).textContent=w[k];
+ $('#spReviewSend').textContent=spReviewSendBusy?w.sending:w.submit;
+ $('#spReviewSubmitStatus').textContent=spReviewSubmitMessage?w[spReviewSubmitMessage]:'';
+ [...$('#spStoreReviewType').options].forEach((o,i)=>o.textContent=w.types[i]);
+ spRenderReviews();
+}
+function spRenderReviews(){
+ const w=spWords(),out=$('#spReviewCards'),msg=$('#spReviewListStatus');
+ out.replaceChildren();
+ msg.textContent=spReviewState==='ready'?(spReviewData.length?'':w.empty):w[spReviewState];
+ msg.hidden=!msg.textContent;
+ $('#spReviewSummary').hidden=!spReviewStats||!Number(spReviewStats.review_count);
+ if(spReviewStats&&Number(spReviewStats.review_count)){
+  const avg=Number(spReviewStats.average_rating);
+  $('#spReviewAverage').textContent=avg.toFixed(1)+'/5';
+  $('#spReviewStars').textContent='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
+  $('#spReviewCount').textContent=w.count(Number(spReviewStats.review_count));
+ }
+ for(const r of spReviewData){
+  const card=el('article','sp-review-card'),rating=Math.max(1,Math.min(5,Number(r.rating))),stars=el('div','sp-review-stars','★'.repeat(rating)+'☆'.repeat(5-rating));
+  stars.setAttribute('aria-label',rating+' out of 5 stars');
+  const typeIndex=['Shopping','Mobile repair','Delivery','Other'].indexOf(r.experience);
+  card.append(stars,el('strong','',r.display_name),el('small','',w.types[typeIndex]||w.types[3]),el('p','',r.body));out.append(card);
+ }
+}
+async function spLoadReviews(){
+ if(spReviewBusy)return;
+ if(!db){spReviewState='unavailable';spRenderReviews();return}
+ spReviewBusy=true;
+ try{
+  const [list,stats]=await Promise.all([
+   db.from('store_customer_feedback').select('display_name,rating,body,experience,created_at').eq('approved',true).order('created_at',{ascending:false}).limit(30),
+   db.rpc('store_customer_feedback_summary')
+  ]);
+  if(list.error)throw list.error;
+  spReviewData=list.data||[];spReviewStats=stats.error?null:(Array.isArray(stats.data)?stats.data[0]:stats.data);spReviewState='ready';
+ }catch{spReviewState='unavailable';spReviewData=[];spReviewStats=null}
+ finally{spReviewBusy=false;spRenderReviews()}
+}
+$('#spWriteReview').onclick=()=>{if(!$('#spStoreReviewDialog').open)$('#spStoreReviewDialog').showModal()};
+$('#spReviewClose').onclick=()=>$('#spStoreReviewDialog').close();
+$('#spStoreReviewForm').onsubmit=async e=>{
+ e.preventDefault();if(spReviewSendBusy)return;
+ const form=e.currentTarget,name=$('#spStoreReviewName').value.trim(),body=$('#spStoreReviewBody').value.trim(),rating=Number(new FormData(form).get('spStoreRating'));
+ if(!name||!body||!Number.isInteger(rating)||rating<1||rating>5){spReviewSubmitMessage='invalid';spApplyReviewLanguage();return}
+ spReviewSendBusy=true;$('#spReviewSend').disabled=true;spReviewSubmitMessage='sending';spApplyReviewLanguage();
+ try{
+  if(!db)throw Error('Unavailable');
+  const {error}=await db.from('store_customer_feedback').insert({display_name:name,rating,body,experience:$('#spStoreReviewType').value});
+  if(error)throw error;
+  form.reset();spReviewSubmitMessage='success';
+ }catch{spReviewSubmitMessage='error'}
+ finally{spReviewSendBusy=false;$('#spReviewSend').disabled=false;spApplyReviewLanguage()}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoadReviews()});
+
+let dark=readLocal('sp_dark_v1',false)===true;
+function applyTheme(){document.documentElement.classList.toggle('dark',dark);$('#themeToggle').textContent=dark?'☀ Light':'☾ Dark'}
+$('#themeToggle').onclick=()=>{dark=!dark;saveLocal('sp_dark_v1',dark);applyTheme()};
+$('#newArrivals').onclick=()=>{selectedCategory='';savedOnly=false;savedFilter.setAttribute('aria-pressed','false');search.value='';sort.value='new';buildCategories();render();$('#catalog').scrollIntoView()};
+
+/* SP growth features — preserve catalog, prices, and existing promotion logic. */
+const spReferralPattern=/^SP-[A-F0-9]{16}$/;
+let spOwnReferral=readLocal('sp_referral_own_v1','');
+if(!spReferralPattern.test(spOwnReferral)){const b=new Uint8Array(8);crypto.getRandomValues(b);spOwnReferral='SP-'+Array.from(b,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();saveLocal('sp_referral_own_v1',spOwnReferral)}
+let spIncomingReferral=readLocal('sp_referral_in_v1','');
+const spUrlReferral=(new URLSearchParams(location.search).get('ref')||'').toUpperCase();
+if(spReferralPattern.test(spUrlReferral)&&spUrlReferral!==spOwnReferral){spIncomingReferral=spUrlReferral;saveLocal('sp_referral_in_v1',spIncomingReferral)}
+if(!spReferralPattern.test(spIncomingReferral)||spIncomingReferral===spOwnReferral)spIncomingReferral='';
+let spFirstClaim=readLocal('sp_first_claim_v1',false)===true;
+function spGrowthOrderMessage(msg){
+ if(!/I would like to order|I am interested in|Tempered glass phone details/i.test(msg))return msg;
+ if(spFirstClaim&&!msg.includes('FIRST10'))msg+='\nFirst order offer request: FIRST10 — 10% off + ₹10 cashback. Please verify first completed purchase and offer eligibility; no stacking.';
+ if(spIncomingReferral&&!msg.includes('Referral code:'))msg+='\nReferral code: '+spIncomingReferral;
+ return msg;
+}
+const spB=(en,te)=>language==='te'?te:en;
+function spGrowthLanguage(){
+ const strings={
+ spDealTitle:['Deal of the Day','ఈ రోజు ఆఫర్లు'],
+ spWelcomeTitle:['First Order Offer','మొదటి ఆర్డర్ ఆఫర్'],spWelcomeAmount:['10% OFF + ₹10 cashback','10% డిస్కౌంట్ + ₹10 క్యాష్‌బ్యాక్'],
+ spWelcomeText:['New customers only. Shop confirms eligibility and cashback after a completed order. Not combined with other discounts.','కొత్త కస్టమర్లకు మాత్రమే. ఆర్డర్ పూర్తయ్యాక షాప్ అర్హత, క్యాష్‌బ్యాక్ నిర్ధారిస్తుంది. ఇతర ఆఫర్లు కలపబడవు.'],
+ spWelcomeOpen:['Claim first order offer','మొదటి ఆర్డర్ ఆఫర్ పొందండి'],spWelcomeHeading:['First Order Offer','మొదటి ఆర్డర్ ఆఫర్'],spWelcomeDialogAmount:['10% OFF + ₹10 cashback','10% డిస్కౌంట్ + ₹10 క్యాష్‌బ్యాక్'],
+ spWelcomeRules:['Use the code FIRST10 in your WhatsApp order. First completed purchase only; shop verifies eligibility. Cashback of ₹10 is confirmed and paid by the shop after order completion. No stacking with other offers. Existing listed prices are unchanged until the shop confirms.','వాట్సాప్ ఆర్డర్‌లో FIRST10 కోడ్ ఉపయోగించండి. మొదటి కొనుగోలు పూర్తయ్యాక షాప్ అర్హత నిర్ధారించి ₹10 క్యాష్‌బ్యాక్ ఇస్తుంది. ఇతర ఆఫర్లు కలపబడవు. ధరను షాప్ నిర్ధారిస్తుంది.'],
+ spWelcomeClaim:['Claim & explore products','ఆఫర్ తీసుకుని ప్రొడక్ట్స్ చూడండి'],spReferTitle:['Refer & Earn','స్నేహితులను రిఫర్ చేయండి'],
+ spReferText:["Share your personal referral link. Ask the shop about rewards after a friend's first completed order.",'మీ రిఫరల్ లింక్ షేర్ చేయండి. స్నేహితుడి మొదటి ఆర్డర్ పూర్తయ్యాక రివార్డ్ కోసం షాప్‌ను సంప్రదించండి.'],
+ spReferOpen:['Share referral link','రిఫరల్ లింక్ షేర్ చేయండి'],spReferHeading:['Refer & Earn','రిఫర్ చేసి సంపాదించండి'],
+ spReferRules:['Share this referral link with friends. Their order will include your code. The shop verifies first completed orders and confirms rewards on WhatsApp. Keep your code for claims.','స్నేహితులకు ఈ లింక్ పంపండి. వారి ఆర్డర్‌లో మీ కోడ్ ఉంటుంది. మొదటి ఆర్డర్ పూర్తయ్యాక షాప్ రివార్డ్ నిర్ధారిస్తుంది. మీ కోడ్ గుర్తుంచుకోండి.'],
+ spReferLinkLabel:['Your referral link','మీ రిఫరల్ లింక్'],spReferCopy:['Copy link','లింక్ కాపీ'],spReferShare:['Share on WhatsApp','వాట్సాప్‌లో షేర్'],spReferClaim:['Ask about my reward','రివార్డ్ అడగండి'],
+ spPickupTitle:['Doorstep Repair','ఇంటి వద్ద మొబైల్ రిపేర్'],spPickupText:['Book mobile repair pickup and return delivery at your address.','మీ చిరునామాలో మొబైల్ పికప్, రిపేర్, తిరిగి డెలివరీ బుక్ చేయండి.'],spPickupOpen:['Book pickup','పికప్ బుక్ చేయండి'],
+ spTrendingTitle:['Trending Products','ట్రెండింగ్ ప్రొడక్ట్స్'],spTrendingSub:['Most viewed by store visitors','స్టోర్‌లో ఎక్కువగా చూసిన ప్రొడక్ట్స్']
+ };
+ for(const [id,pair] of Object.entries(strings))$('#'+id).textContent=pair[language==='te'?1:0];
+ spRenderTrending();spRenderDaily();
+}
+$('#spWelcomeOpen').onclick=()=>{$('#spWelcomeStatus').textContent=spFirstClaim?spB('Offer request will be included in your order.','ఆఫర్ మీ ఆర్డర్‌లో ఉంటుంది.'):'';$('#spWelcomeDialog').showModal()};
+$('#spWelcomeClose').onclick=()=>$('#spWelcomeDialog').close();
+$('#spFirstClear').onclick=()=>{spFirstClaim=false;saveLocal('sp_first_claim_v1',false);render()};
+$('#spWelcomeClaim').onclick=()=>{spFirstClaim=true;saveLocal('sp_first_claim_v1',true);$('#spWelcomeDialog').close();render();$('#catalog').scrollIntoView({behavior:'smooth'});toast(spB('FIRST10 added to your WhatsApp order request','FIRST10 మీ ఆర్డర్‌కు జోడించబడింది'))};
+$('#spReferOpen').onclick=()=>{
+ const link=new URL(storeShareUrl);link.searchParams.set('ref',spOwnReferral);
+ $('#spReferCode').textContent=spOwnReferral;$('#spReferLink').value=link.href;
+ $('#spReferShare').href='https://wa.me/?text='+encodeURIComponent('Visit SP Mobile Hub Store! Use my referral link: '+link.href);
+ $('#spReferClaim').href=contactUrl('Hello SP Cell Point! Please check my referral reward for code '+spOwnReferral+'.');
+ $('#spReferStatus').textContent='';$('#spReferDialog').showModal();
+};
+$('#spReferClose').onclick=()=>$('#spReferDialog').close();
+$('#spReferCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#spReferLink').value);$('#spReferStatus').textContent=spB('Link copied','లింక్ కాపీ అయింది')}catch{$('#spReferLink').select();$('#spReferStatus').textContent=spB('Select and copy the link above','పైన లింక్ కాపీ చేయండి')}};
+$('#spPickupOpen').onclick=()=>{$('#repairMode').value='doorstep';updateRepairDelivery();invalidateRepairBooking();$('#repairDialog').showModal()};
+let spDailySignature='',spDailyPriceSignature='',spTrendingRows=[],spTrendingSignature='',spTrendingBusy=false,spDealBusy=false;
+function spRenderDaily(){
+ if(!catalogReady)return;
+ const now=Date.now(),deals=items.map(p=>({p,d:dailyDealFor(p,now)})).filter(x=>x.d).sort((a,b)=>Date.parse(a.d.ends_at)-Date.parse(b.d.ends_at)||String(a.p.id).localeCompare(String(b.p.id)));
+ const pricing=JSON.stringify(deals.map(({p,d})=>[p.id,d.offer_price,flashPrice(p)]));
+ if(pricing!==spDailyPriceSignature){spDailyPriceSignature=pricing;render();}
+ const section=$('#spDailyDeal'),track=$('#spDealTrack');section.hidden=!deals.length;$('.daily-nav').hidden=deals.length<2;
+ const signature=JSON.stringify([language,deals.map(({p,d})=>[p.id,p.name,p.photo_path,p.price,d.offer_price,d.ends_at,flashPrice(p)])]);
+ if(signature!==spDailySignature){
+  spDailySignature=signature;track.replaceChildren();
+  for(const {p,d} of deals){
+   const card=el('article','growth-deal'),info=el('div');
+   if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('div','no-photo',spB('No photo','ఫోటో లేదు')));card.append(img);}else card.append(el('div','no-photo',spB('No photo','ఫోటో లేదు')));
+   const quote=el('div','growth-price',price(currentPrice(p)));quote.append(el('del','',price(p.price)));
+   const note=el('p','',flashPrice(p)<Number(d.offer_price)?spB('Lower flash price applies now','ప్రస్తుతం ఫ్లాష్ ధర వర్తిస్తుంది'):spB('Save ','ఆదా ')+price(Number(p.price)-Number(d.offer_price)));
+   const timer=el('span','growth-timer');timer.dataset.deadline=d.ends_at;const view=el('button','',spB('View / order','చూడండి / ఆర్డర్'));view.type='button';view.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
+   info.append(el('h3','',p.name),quote,note,el('small','',spB('Daily deal ends in','ఆఫర్ ముగియడానికి')),el('br'),timer,view);card.append(info);track.append(card);
+  }
+ }
+ for(const timer of track.querySelectorAll('[data-deadline]')){const n=Math.max(0,Math.ceil((Date.parse(timer.dataset.deadline)-now)/1000));timer.textContent=[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');}
+}
+$('#spDealPrev').onclick=()=>$('#spDealTrack').scrollBy({left:-$('#spDealTrack').clientWidth*.85,behavior:'smooth'});
+$('#spDealNext').onclick=()=>$('#spDealTrack').scrollBy({left:$('#spDealTrack').clientWidth*.85,behavior:'smooth'});
+async function spLoadDeals(){
+ if(!db||!catalogReady||spDealBusy||document.hidden)return;spDealBusy=true;
+ try{const {data,error}=await db.from('sp_daily_deals').select('product_id,enabled,offer_price,starts_at,ends_at').eq('enabled',true);if(error)throw error;spDeals=Array.isArray(data)?data:[];}catch{spDeals=[];}finally{spDealBusy=false;spRenderDaily();}
+}
+setInterval(spLoadDeals,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoadDeals()});
+function spRenderTrending(){
+ if(!catalogReady)return;
+ const rows=spTrendingRows.map(r=>items.find(p=>String(p.id)===String(r.product_id)&&p.in_stock)).filter(Boolean).slice(0,8);
+ $('#spTrending').hidden=!rows.length;
+ const sig=JSON.stringify([language,rows.map(p=>[p.id,p.name,p.photo_path,currentPrice(p)])]);if(sig===spTrendingSignature)return;
+ spTrendingSignature=sig;const track=$('#spTrendingTrack');track.replaceChildren();
+ for(const p of rows){const card=el('article','growth-product');if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.remove();card.append(img)}const b=el('button','secondary',spB('View product','చూడండి'));b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id));if(fresh)openDetails(fresh)};card.append(el('h3','',p.name),el('p','',price(currentPrice(p))),b);track.append(card)}
+}
+async function spLoadTrending(){if(!db||!catalogReady||spTrendingBusy||document.hidden)return;spTrendingBusy=true;try{const {data,error}=await db.rpc('sp_public_trending_products');if(error)throw error;spTrendingRows=Array.isArray(data)?data:[];spRenderTrending()}catch{spTrendingRows=[];spRenderTrending()}finally{spTrendingBusy=false}}
+setInterval(()=>{spRenderDaily();spRenderTrending()},1000);
+setInterval(spLoadTrending,90000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoadTrending()});
+
+
+/* Request capture: customer explicitly submits before WhatsApp; no payment inferred. */
+let spRequest=null,spRequestBusy=false;
+function spOpenRequest(kind,message,files=[]){
+ if(!message||spRequestBusy)return;
+ spRequest={id:crypto.randomUUID(),kind,message:spGrowthOrderMessage(message),files:[...files],saved:false};
+ const te=language==='te';
+ $('#spRequestTitle').textContent=kind==='repair'?(te?'రిపేర్ బుకింగ్ పంపండి':'Submit repair booking'):(te?'ఆర్డర్ రిక్వెస్ట్ పంపండి':'Submit order request');
+ $('#spRequestPreview').textContent=spRequest.message;
+ $('#spRequestForm').reset();$('#spRequestForm').hidden=false;$('#spRequestSave').disabled=false;
+ $('#spRequestNameLabel').firstChild.textContent=te?'మీ పేరు':'Your name';
+ $('#spRequestPhoneLabel').firstChild.textContent=te?'మొబైల్ నంబర్ (10 అంకెలు)':'Mobile number (10 digits)';
+ $('#spRequestPrivacy').textContent=te?'మీ వివరాలు షాప్‌కు మాత్రమే పంపబడతాయి. ధర, స్టాక్, చెల్లింపు షాప్ నిర్ధారిస్తుంది. ఫోటోలు వాట్సాప్‌లో పంపండి.':'Your details are only sent to the shop for this request. Availability, charges and payment are confirmed by the shop. Send photos separately via WhatsApp.';
+ $('#spRequestSave').textContent=te?'రిక్వెస్ట్ పంపండి':'Submit request';
+ $('#spRequestStatus').textContent='';$('#spRequestWhatsApp').hidden=true;$('#spRequestWhatsApp').removeAttribute('href');
+ $('#spRequestShare').hidden=true;$('#spRequestFallback').hidden=true;$('#spRequestDialog').showModal();
+}
+function spRequestMessage(r,name,phone,saved){
+ return r.message+'\nCustomer: '+name+'\nMobile: '+phone+(saved?'\nRequest ID: '+r.id:'\nRequest not saved online — please enter manually.');
+}
+function spRequestReady(r,name,phone,saved){
+ r.saved=saved;r.fullMessage=spRequestMessage(r,name,phone,saved);
+ const a=$('#spRequestWhatsApp');a.href=contactUrl(r.fullMessage);a.hidden=false;
+ a.textContent=language==='te'?'వాట్సాప్‌లో కొనసాగించండి':'Continue to WhatsApp';
+ $('#spRequestShare').hidden=!shareableGlassFiles(r.files);
+ $('#spRequestStatus').textContent=(saved?(language==='te'?'రిక్వెస్ట్ సేవ్ అయింది. ID: ':'Request saved. ID: ')+r.id:(language==='te'?'ఆన్‌లైన్‌లో సేవ్ కాలేదు. వాట్సాప్‌లో పంపండి.':'Not saved online; send via WhatsApp.'))+(r.files.length?' '+(language==='te'?'ఫోటోలు వాట్సాప్‌లో జత చేయండి.':'Attach photos in the shop WhatsApp chat, or use Share photos.'):'');
+ $('#spRequestForm').hidden=true;$('#spRequestFallback').hidden=true;
+}
+$('#spRequestClose').onclick=()=>{if(!spRequestBusy)$('#spRequestDialog').close()};
+$('#spRequestDialog').addEventListener('cancel',e=>{if(spRequestBusy)e.preventDefault()});
+$('#spRequestDialog').addEventListener('close',()=>{spRequest=null});
+$('#spRequestForm').onsubmit=async e=>{
+ e.preventDefault();if(!spRequest||spRequestBusy||spRequest.saved)return;
+ const r=spRequest,name=$('#spRequestName').value.trim(),phone=$('#spRequestPhone').value.trim();
+ if(!name||!/^[0-9]{10}$/.test(phone))return;
+ if(r.message.length>12000){$('#spRequestStatus').textContent='Order too long for online submission. Please split it or continue through WhatsApp.';$('#spRequestFallback').hidden=false;return}
+ spRequestBusy=true;$('#spRequestSave').disabled=true;$('#spRequestFallback').hidden=true;
+ $('#spRequestStatus').textContent=language==='te'?'సేవ్ అవుతోంది…':'Saving request…';
+ try{if(!db)throw Error('Unavailable');const {data,error}=await db.rpc('sp_submit_customer_request',{p_id:r.id,p_kind:r.kind,p_customer_name:name,p_phone:phone,p_details:r.message});if(error||String(data)!==r.id)throw Error('Could not confirm saving');spRequestReady(r,name,phone,true)}
+ catch{$('#spRequestStatus').textContent=language==='te'?'సేవ్ అయినట్లు నిర్ధారణ రాలేదు. మళ్లీ ప్రయత్నించండి లేదా వాట్సాప్ పంపండి.':'Could not confirm saving. Retry safely or continue through WhatsApp (may require manual entry).';$('#spRequestFallback').hidden=false}
+ finally{spRequestBusy=false;$('#spRequestSave').disabled=false}
+};
+$('#spRequestFallback').onclick=()=>{if(!spRequest||spRequestBusy||!$('#spRequestForm').reportValidity())return;spRequestReady(spRequest,$('#spRequestName').value.trim(),$('#spRequestPhone').value.trim(),false)};
+$('#spRequestWhatsApp').onclick=()=>trackEvent('whatsapp_click');
+$('#spRequestShare').onclick=async()=>{const r=spRequest;if(!r?.fullMessage||!shareableGlassFiles(r.files))return;try{await navigator.share({files:r.files,text:r.fullMessage});trackEvent('whatsapp_click')}catch(e){if(e.name!=='AbortError')$('#spRequestStatus').textContent='Share failed. Open WhatsApp and attach photos manually.'}};
+
+applyTheme();applyLanguage();spGrowthLanguage();
+let catalogRefreshing=false;
+async function refreshStock(){if(!catalogReady||catalogRefreshing||!db||document.hidden)return;catalogRefreshing=true;try{const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(!error&&Array.isArray(data)&&JSON.stringify(data)!==JSON.stringify(items)){items=data;if(selectedCategory&&!items.some(p=>p.category===selectedCategory))selectedCategory='';buildCategories();render();checkRestock();}}catch{}finally{catalogRefreshing=false}}
+setInterval(refreshStock,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock()});
+
+search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit().finally(refreshVisitorCount);spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script src="./loyalty-customer.js"></script><script>
+(()=>{
+  const $id=id=>document.getElementById(id);
+  const status=$id('spGoogleStatus'), login=$id('spGoogleLogin'), logout=$id('spGoogleLogout');
+  if(!window.supabase||!window.STORE_CONFIG){status.textContent='Google sign-in unavailable. Shop as guest.';return;}
+  const cfg=window.STORE_CONFIG;
+  const client=window.supabase.createClient(cfg.url,cfg.key,{auth:{
+    storageKey:'sp-store-google-customer-v1',flowType:'pkce',persistSession:true,
+    autoRefreshToken:true,detectSessionInUrl:true
+  }});
+  function readOrCreate(storage,key){
+    try{const old=storage.getItem(key);if(old&&/^[0-9a-f-]{36}$/i.test(old))return old;
+      const id=crypto.randomUUID();storage.setItem(key,id);return id;
+    }catch{return crypto.randomUUID();}
+  }
+  const browserId=readOrCreate(localStorage,'sp_visitor_browser_v1');
+  let visitId=readOrCreate(sessionStorage,'sp_visitor_session_v1');
+  let currentUser=null, previousId=null, pending=null, recordedKey=null;
+  function rotateVisit(){
+    visitId=crypto.randomUUID();recordedKey=null;
+    try{sessionStorage.setItem('sp_visitor_session_v1',visitId);}catch{}
+  }
+  async function record(){
+    const identity=currentUser?.id||'guest', key=visitId+':'+identity;
+    if(recordedKey===key||pending===key)return;
+    pending=key;
+    try{
+      const {error}=await client.rpc('sp_record_customer_visit_v1',{p_browser_id:browserId,p_visit_id:visitId});
+      if(error)throw error;recordedKey=key;
+    }catch(e){console.warn('Visitor history unavailable:',e.message);}
+    finally{if(pending===key)pending=null;}
+  }
+  function show(session){
+    const u=session?.user;
+    const google=u&&(u.app_metadata?.provider==='google'||u.app_metadata?.providers?.includes('google'));
+    currentUser=google?u:null;
+    if(previousId&&previousId!==currentUser?.id)rotateVisit();
+    previousId=currentUser?.id||null;
+    login.hidden=!!currentUser;
+    logout.hidden=!currentUser;
+    status.textContent=currentUser?'Signed in as '+(currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||'Google customer'):'Guest shopping available.';
+    void record();
+  }
+  login.onclick=async()=>{
+    login.disabled=true;
+    status.textContent='Opening Google sign-in…';
+    try{
+      const redirectTo=location.origin+location.pathname;
+      const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
+      if(error)throw error;
+    }catch(e){status.textContent='Google sign-in could not start. Try again or shop as guest.';login.disabled=false;console.warn(e.message);}
+  };
+  logout.onclick=async()=>{
+    logout.disabled=true;
+    try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;show(null);}
+    catch{status.textContent='Could not sign out. Please retry.';}
+    finally{logout.disabled=false;}
+  };
+  client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>show(session),0);});
+  client.auth.getSession().then(({data,error})=>{if(error){status.textContent='Sign-in unavailable. Shop as guest.';return;} show(data.session);}).catch(()=>{status.textContent='Sign-in unavailable. Shop as guest.';});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void record();});
+})();
+
+</script></body></html>
