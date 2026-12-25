@@ -96,7 +96,7 @@
 </section>
 
 <section class="panel ops-panel sp-admin-active" id="spOperations" data-sp-admin-page="orders"><div class="ops-head"><h2>Orders, Repairs &amp; Monthly Revenue</h2><button type="button" class="secondary" id="spOpsRefresh">Refresh</button></div><p class="ops-note">New requests are not confirmed orders. Record the real amount received, after any discount/cashback, when an order or repair is completed. Revenue is not profit.</p>
-<div class="ops-filters"><label>Month (IST)<input id="spOpsMonth" type="month" required></label><label>List filter<select id="spOpsFilter"><option value="month">Selected month: received or paid</option><option value="open">All open requests</option><option value="order">Orders in selected month</option><option value="repair">Repairs in selected month</option></select></label><button type="button" id="spOpsManualToggle" class="secondary">+ Add manual record</button></div>
+<div class="ops-filters"><label>Month (IST)<input id="spOpsMonth" type="month" required></label><label>List filter<select id="spOpsFilter"><option value="month">Selected month: received or paid</option><option value="open">All open requests</option><option value="upi">All UPI payment submissions</option><option value="order">Orders in selected month</option><option value="repair">Repairs in selected month</option></select></label><button type="button" id="spOpsManualToggle" class="secondary">+ Add manual record</button></div>
 <div class="ops-metrics" id="spOpsMetrics"><div class="ops-card"><small>Order requests</small><b id="spOpsOrders">—</b></div><div class="ops-card"><small>Repair bookings</small><b id="spOpsRepairs">—</b></div><div class="ops-card income"><small>Total monthly revenue</small><b id="spOpsIncome">—</b></div><div class="ops-card"><small>New / confirmed</small><b id="spOpsPending">—</b></div><div class="ops-card"><small>Completed / cancelled</small><b id="spOpsComplete">—</b></div><div class="ops-card income"><small>Orders / repair revenue</small><b id="spOpsBreakdown">—</b></div></div>
 <p id="spOpsStatus" role="status" aria-live="polite" class="ops-note"></p>
 <form id="spOpsManual" class="form" hidden><h3 class="full">Add offline or WhatsApp request</h3><label>Type<select id="spManualKind"><option value="order">Product order</option><option value="repair">Mobile repair</option></select></label><label>Received date (IST)<input id="spManualDate" type="date" required></label><label>Customer name<input id="spManualName" required maxlength="80"></label><label>10-digit phone<input id="spManualPhone" type="tel" pattern="[0-9]{10}" required maxlength="10"></label><label class="full">Products / repair details<textarea id="spManualDetails" required maxlength="12000" rows="3"></textarea></label><div class="full actions"><button type="submit" id="spManualSave">Save request</button><button type="button" class="secondary" id="spManualCancel">Cancel</button></div></form>
@@ -413,6 +413,19 @@ function spOpsRenderRecord(r){
    await spLoadOps();$('spOpsStatus').textContent='Request updated.';
   }catch{$('spOpsStatus').textContent='Could not save request. Check database setup and owner access.';save.disabled=false}
  };
+ const proof=Array.isArray(r.sp_upi_payment_proofs)?r.sp_upi_payment_proofs[0]:r.sp_upi_payment_proofs;
+ if(proof){
+  const panel=node('section','','ops-record');panel.style.background='#edf5ff';
+  const label=node('h3',proof.verified_at?'UPI • Payment confirmed':'UPI • Pending bank verification');
+  panel.append(label,node('p','Customer reported: '+spOpsCurrency(proof.claimed_amount)+' · UTR: '+proof.utr),node('p','Submitted: '+spDateFormat(proof.submitted_at),'muted'));
+  const view=node('button','View payment screenshot','secondary');view.type='button';const img=node('img');img.alt='Customer payment receipt';img.hidden=true;img.style.cssText='display:none;max-width:100%;max-height:640px;object-fit:contain;margin:10px auto';panel.append(view,img);
+  view.onclick=async()=>{if(!owner)return;view.disabled=true;try{if(img.src){img.hidden=!img.hidden;img.style.display=img.hidden?'none':'block';view.textContent=img.hidden?'View payment screenshot':'Hide screenshot';return;}const {data,error}=await db.from('sp_upi_payment_proofs').select('screenshot').eq('request_id',r.id).single();if(error||!data||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(data.screenshot))throw Error('Unavailable');img.src=data.screenshot;img.hidden=false;img.style.display='block';view.textContent='Hide screenshot';}catch{$('spOpsStatus').textContent='Could not load private receipt.'}finally{view.disabled=false}};
+  if(proof.verified_at){panel.append(node('p','Verified received: '+spOpsCurrency(proof.verified_amount)+' · '+spDateFormat(proof.verified_at)));if(r.status!=='completed')amount.value=String(proof.verified_amount);}
+  else{const lab=node('label','Actual amount received (₹)'),received=node('input');received.type='number';received.min='.01';received.step='.01';received.value=String(proof.claimed_amount);lab.append(received);const verify=node('button','Confirm payment after bank check');verify.type='button';panel.append(lab,verify);
+   verify.onclick=async()=>{if(!owner||!received.reportValidity()||!(Number(received.value)>0))return;if(!confirm('Confirm only after checking the successful UPI credit, exact amount and UTR in your own bank or Google Pay Business account. Screenshot alone is not proof. Continue?'))return;verify.disabled=true;try{const {data:{user}}=await db.auth.getUser();if(!user)throw Error('Not signed in');const {data,error}=await db.from('sp_upi_payment_proofs').update({verified_at:new Date().toISOString(),verified_amount:Number(received.value),verified_by:user.id}).eq('request_id',r.id).is('verified_at',null).select('request_id').single();if(error||!data)throw Error('Verification failed');await spLoadOps();$('spOpsStatus').textContent='UPI payment confirmed. Record the final net revenue and actual payment date when completing the order.';}catch{$('spOpsStatus').textContent='Could not confirm payment; check if this UTR was already confirmed.';verify.disabled=false}};
+  }
+  card.append(panel);
+ }
  const amountText=node('p',r.status==='completed'?'Received: '+spOpsCurrency(r.paid_amount)+(r.paid_at?' · '+spISTDate(r.paid_at):''):'Payment not recorded','ops-note');
  card.append(title,tag,meta,ref,amountText,details,wa,form);return card;
 }
@@ -421,9 +434,9 @@ async function spLoadOps(){
  $('spOpsStatus').textContent='Loading requests…';$('spOpsRecords').replaceChildren();
  $('spOpsPrev').disabled=true;$('spOpsNext').disabled=true;
  try{
-  let q=db.from('sp_customer_requests').select('id,kind,customer_name,phone,details,source,created_at,status,paid_amount,paid_at',{count:'exact'});
   const mode=$('spOpsFilter').value;
-  if(mode==='open')q=q.in('status',['new','confirmed']);else{q=q.or('and(created_at.gte.'+bounds.lo+',created_at.lt.'+bounds.hi+'),and(paid_at.gte.'+bounds.lo+',paid_at.lt.'+bounds.hi+')');if(mode==='order'||mode==='repair')q=q.eq('kind',mode)}
+  let q=db.from('sp_customer_requests').select('id,kind,customer_name,phone,details,source,created_at,status,paid_amount,paid_at,sp_upi_payment_proofs'+(mode==='upi'?'!inner':'')+'(claimed_amount,utr,submitted_at,verified_at,verified_amount)',{count:'exact'});
+  if(mode==='open')q=q.in('status',['new','confirmed']);else if(mode!=='upi'){q=q.or('and(created_at.gte.'+bounds.lo+',created_at.lt.'+bounds.hi+'),and(paid_at.gte.'+bounds.lo+',paid_at.lt.'+bounds.hi+')');if(mode==='order'||mode==='repair')q=q.eq('kind',mode)}
   const [summary,list]=await Promise.all([db.rpc('sp_monthly_request_summary',{p_month:bounds.month}),q.order('created_at',{ascending:false}).range(spOpsPage*spOpsLimit,(spOpsPage+1)*spOpsLimit-1)]);
   if(generation!==spOpsGeneration||!owner)return;if(summary.error||list.error)throw Error('Data unavailable');
   const x=Array.isArray(summary.data)?summary.data[0]:summary.data;if(!x)throw Error('No summary');
