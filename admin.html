@@ -22,12 +22,68 @@
 #spAdminProductCount{margin:7px 0;font-size:13px}
 @media(max-width:850px){.sp-admin-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.sp-admin-nav-btn{min-height:67px;padding:9px;gap:7px}.sp-admin-nav-icon{width:28px;height:28px;font-size:17px}.sp-admin-nav-btn strong{font-size:13px}.sp-admin-nav-btn small{font-size:10px}.sp-admin-quick-nav{gap:7px}.sp-admin-header-actions{gap:6px}.sp-admin-header-actions>a{font-size:12px}.sp-admin-header-actions button{padding:7px 8px;font-size:11px}#dashboard> .actions h1{flex-basis:100%}#dashboard> .actions .secondary{font-size:12px;padding:9px 10px}.line button{font-size:13px;padding:9px 12px}#spProductsPanel .actions{align-items:center;justify-content:space-between}#spProductsPanel .actions h2{flex:1}.sp-account-reset{white-space:nowrap}}
-</style><style id="spOpsStyle">.ops-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ops-head h2{margin:0}.ops-filters{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0}.ops-filters label{min-width:135px;flex:1}.ops-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ops-card{background:#f5f8ff;border:1px solid #dae6f7;border-radius:12px;padding:13px}.ops-card small{display:block;color:#526580}.ops-card b{display:block;font-size:22px;overflow-wrap:anywhere}.ops-card.income{background:#e9f6ee;border-color:#c9e5d4;color:#17613d}.ops-panel .ops-record{border:1px solid #d8e2ef;border-radius:12px;padding:12px;margin:10px 0;background:#fff;overflow-wrap:anywhere}.ops-record h3{margin:0;font-size:16px}.ops-record p{margin:5px 0}.ops-badge{display:inline-block;border-radius:999px;padding:3px 9px;background:#e7eefc;color:#164da5;font-size:12px;font-weight:700}.ops-badge.completed{background:#e4f4e9;color:#15633c}.ops-badge.cancelled{background:#fce9e9;color:#a12121}.ops-record details{margin:10px 0;font-size:14px}.ops-record pre{white-space:pre-wrap;font:inherit;font-size:13px;overflow-wrap:anywhere;background:#f4f7fc;padding:10px;border-radius:8px}.ops-row-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.ops-row-form button{grid-column:1/-1}.ops-pages{display:flex;justify-content:space-between;align-items:center;gap:8px}.ops-note{font-size:13px;color:#566983}.ops-panel [hidden]{display:none!important}@media(max-width:570px){.ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-row-form{grid-template-columns:1fr 1fr}.ops-card b{font-size:19px}.ops-filters{align-items:stretch}.ops-filters button{width:100%}}</style><link rel="stylesheet" href="./loyalty.css"></head><body>
+</style><style id="spOpsStyle">.ops-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ops-head h2{margin:0}.ops-filters{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0}.ops-filters label{min-width:135px;flex:1}.ops-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ops-card{background:#f5f8ff;border:1px solid #dae6f7;border-radius:12px;padding:13px}.ops-card small{display:block;color:#526580}.ops-card b{display:block;font-size:22px;overflow-wrap:anywhere}.ops-card.income{background:#e9f6ee;border-color:#c9e5d4;color:#17613d}.ops-panel .ops-record{border:1px solid #d8e2ef;border-radius:12px;padding:12px;margin:10px 0;background:#fff;overflow-wrap:anywhere}.ops-record h3{margin:0;font-size:16px}.ops-record p{margin:5px 0}.ops-badge{display:inline-block;border-radius:999px;padding:3px 9px;background:#e7eefc;color:#164da5;font-size:12px;font-weight:700}.ops-badge.completed{background:#e4f4e9;color:#15633c}.ops-badge.cancelled{background:#fce9e9;color:#a12121}.ops-record details{margin:10px 0;font-size:14px}.ops-record pre{white-space:pre-wrap;font:inherit;font-size:13px;overflow-wrap:anywhere;background:#f4f7fc;padding:10px;border-radius:8px}.ops-row-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}.ops-row-form button{grid-column:1/-1}.ops-pages{display:flex;justify-content:space-between;align-items:center;gap:8px}.ops-note{font-size:13px;color:#566983}.ops-panel [hidden]{display:none!important}@media(max-width:570px){.ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-row-form{grid-template-columns:1fr 1fr}.ops-card b{font-size:19px}.ops-filters{align-items:stretch}.ops-filters button{width:100%}}</style><link rel="stylesheet" href="./loyalty.css"><style id="spVisitorDashboardV2">
+#spVisitorPanel .visitor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#spVisitorPanel .visitor-head h2{margin:0;font-size:22px}
+#spVisitorPanel .visitor-head p{margin:4px 0 0;color:#65758d;font-size:13px}
+#spVisitorSummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+#spVisitorSummary .visitor-stat{border:1px solid #dce6f4;border-radius:13px;padding:13px;background:#f5f8fe;min-width:0}
+#spVisitorSummary .visitor-stat span{display:block;font-size:12px;color:#5d708c}
+#spVisitorSummary .visitor-stat strong{display:block;font-size:25px;color:#173d86;font-variant-numeric:tabular-nums;line-height:1.35}
+#spVisitorPanel .visitor-filters{display:grid;grid-template-columns:minmax(160px,2fr) minmax(125px,1fr) minmax(125px,1fr);gap:10px;margin:12px 0}
+#spVisitorPanel .visitor-filters label{font-size:12px;color:#54657d;min-width:0}
+#spVisitorPanel .visitor-filters input,#spVisitorPanel .visitor-filters select{width:100%;margin-top:5px;background:#fff;border:1px solid #cbd8e9;border-radius:9px;padding:9px;color:#13243b;font-size:14px}
+#spVisitorPanel .visitor-table-wrap{border:1px solid #dce6f4;border-radius:12px;overflow-x:auto}
+#spVisitorPanel .visitor-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+#spVisitorPanel .visitor-table th{color:#526887;background:#edf3fc;padding:11px 9px;font-size:12px;white-space:nowrap;text-align:left}
+#spVisitorPanel .visitor-table td{padding:12px 9px;border-top:1px solid #e4ebf5;vertical-align:middle;overflow-wrap:anywhere}
+#spVisitorPanel .visitor-table tbody tr:nth-child(even){background:#f9fbff}
+#spVisitorPanel .visitor-person strong{display:block;font-size:14px;overflow-wrap:anywhere}
+#spVisitorPanel .visitor-person small{display:block;font-size:12px;color:#61718a;overflow-wrap:anywhere;max-width:240px}
+#spVisitorPanel .visitor-tag{display:inline-block;border-radius:999px;padding:4px 9px;background:#e9eff8;color:#526887;font-size:12px;font-weight:650;white-space:nowrap}
+#spVisitorPanel .visitor-tag.google{background:#e6f3eb;color:#176d40}
+#spVisitorPanel .visitor-city{font-weight:650;color:#184987}
+#spVisitorPanel .visitor-missing{color:#748299;font-size:12px}
+#spVisitorPanel .visitor-date{white-space:nowrap;font-size:12px;color:#415675}
+#spVisitorPanel .visitor-num{font-weight:750;text-align:center;font-variant-numeric:tabular-nums}
+#spVisitorPanel .visitor-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+#spVisitorPanel .visitor-pages .actions{gap:6px}
+#spVisitorPanel .visitor-pages button{padding:7px 11px;font-size:13px}
+#spVisitorPanel .visitor-device{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #dce6f4;padding-top:14px;margin-top:18px}
+#spVisitorPanel .visitor-device p{margin:0;flex:1;min-width:180px;font-size:12px}
+@media(max-width:700px){
+ #spVisitorSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #spVisitorSummary .visitor-stat{padding:11px}
+ #spVisitorPanel .visitor-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #spVisitorPanel .visitor-filters label:first-child{grid-column:1/-1}
+ #spVisitorPanel .visitor-table-wrap{border:0;overflow:visible}
+ #spVisitorPanel .visitor-table,#spVisitorPanel .visitor-table tbody{display:block}
+ #spVisitorPanel .visitor-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #spVisitorPanel .visitor-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1px solid #dce6f4;border-radius:12px;padding:12px;margin-bottom:9px;background:white}
+ #spVisitorPanel .visitor-table td{display:block;border:0;padding:0;min-width:0;text-align:left}
+ #spVisitorPanel .visitor-table td:first-child{grid-column:1/-1;padding-bottom:6px;border-bottom:1px solid #e7edf5}
+ #spVisitorPanel .visitor-table td:not(:first-child)::before{content:attr(data-label);display:block;color:#73829a;font-size:11px;font-weight:500;margin-bottom:2px}
+ #spVisitorPanel .visitor-date{white-space:normal}
+}
+</style></head><body>
 <header class="header"><div class="wrap nav"><div class="brand"><span class="mark">SP</span><span>SP Mobile Hub<small>Store Admin</small></span></div><div class="sp-admin-header-actions"><button type="button" id="spAdminMenuJump" class="secondary" hidden>Menu ↑</button><a href="./">View store ↗</a></div></div></header>
 <main class="wrap"><div class="status" id="notice" role="status">Checking configuration…</div><section id="login" class="panel" hidden><h1>Owner sign in</h1><form id="loginForm" class="form"><label class="full">Email<input id="email" type="email" autocomplete="username" required></label><label class="full">Password<input id="password" type="password" autocomplete="current-password" required></label><div><button>Sign in</button></div></form><p><a class="sp-reset-link" href="./reset.html">Forgot password?</a></p></section>
 <section id="dashboard" hidden><div class="actions"><h1 class="grow">Admin Dashboard</h1><a class="btn secondary sp-account-reset" href="./reset.html">Change password</a><button class="secondary" id="logout">Sign out</button></div>
 <nav id="spAdminQuickNav" class="sp-admin-quick-nav" aria-label="Admin sections"><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="orders" aria-pressed="true"><span class="sp-admin-nav-icon" aria-hidden="true">📋</span><span><strong>Orders & Repairs</strong><small lang="te">ఆర్డర్లు · రిపేర్లు · ఆదాయం</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="products" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">📦</span><span><strong>Products</strong><small lang="te">ప్రొడక్ట్స్ · స్టాక్</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="flash" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">⚡</span><span><strong>Flash Sale</strong><small lang="te">ఫ్లాష్ సేల్</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="daily" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🏷️</span><span><strong>Daily Deals</strong><small lang="te">రోజువారీ ఆఫర్లు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="combo" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🎁</span><span><strong>Coupons & Combos</strong><small lang="te">కూపన్స్ · కాంబో</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="visitors" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">👥</span><span><strong>Visitors & Analytics</strong><small lang="te">విజిటర్స్ · రికార్డులు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="rewards" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🎟️</span><span><strong>Rewards & QR</strong><small lang="te">రివార్డ్స్ కార్డులు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="reviews" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">⭐</span><span><strong>Reviews</strong><small lang="te">కస్టమర్ రివ్యూలు</small></span></button></nav>
-<section class="panel" id="spVisitorPanel" data-sp-admin-page="visitors"><div class="actions"><h2 class="grow">Customer Visitor History</h2><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div><strong id="spVisitorSummary">—</strong><div style="margin:13px 0;padding:12px;border:1px solid #dbe4f1;border-radius:12px"><button type="button" id="spExcludeOwnerBrowser" class="secondary">Exclude This Device</button><p id="spExcludeOwnerStatus" class="muted" role="status" style="margin:6px 0 0">Use on your own mobile and PC. Excludes this browser's existing and future visitor history.</p></div><p id="spVisitorStatus" class="muted" role="status"></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;white-space:nowrap;text-align:left" cellpadding="8"><thead><tr><th>Customer</th><th>Email</th><th>Type</th><th>First visit</th><th>Last visit (IST)</th><th>Visits</th></tr></thead><tbody id="spVisitorRows"></tbody></table></div></section>
+<section class="panel" id="spVisitorPanel" data-sp-admin-page="visitors">
+<div class="visitor-head"><div><h2>Customer Visitor History</h2><p>Visitor activity · Indian Standard Time</p></div><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div>
+<div id="spVisitorSummary" aria-label="Visitor totals"></div>
+<div class="visitor-filters">
+<label>Search visitors<input type="search" id="spVisitorSearch" placeholder="Name, email or city"></label>
+<label>Visitor type<select id="spVisitorType"><option value="all">All visitors</option><option value="google">Google registered</option><option value="guest">Guest</option></select></label>
+<label>City shared<select id="spVisitorCity"><option value="all">All cities</option><option value="shared">City shared</option><option value="missing">Not shared</option></select></label>
+</div>
+<p id="spVisitorStatus" class="muted" role="status" style="margin:8px 0;font-size:13px"></p>
+<div class="visitor-table-wrap"><table class="visitor-table"><thead><tr><th>Customer</th><th>Type</th><th>Last visit city</th><th>First visit</th><th>Last visit (IST)</th><th>Visits</th></tr></thead><tbody id="spVisitorRows"></tbody></table></div>
+<div class="visitor-pages"><small class="muted" id="spVisitorPage"></small><div class="actions"><button type="button" id="spVisitorPrev" class="secondary">Previous</button><button type="button" id="spVisitorNext" class="secondary">Next</button></div></div>
+<p class="muted" style="font-size:12px;margin:12px 0 0">Location is the city or town voluntarily shared during the latest visit. Earlier or unshared visits show “Not shared”. Showing up to 200 recent visitor identities.</p>
+<div class="visitor-device"><button type="button" id="spExcludeOwnerBrowser" class="secondary">Exclude This Device</button><p id="spExcludeOwnerStatus" class="muted" role="status">Use on your own mobile and PC. Excludes this browser's existing and future visitor history.</p></div>
+</section>
 <section id="rewardAdmin" class="panel" data-sp-admin-page="rewards">
 <h2>Digital Rewards / QR Stamps</h2><p class="muted">Four eligible paid purchases earn one free standard tempered glass. Only the signed-in owner can issue or redeem stamps.</p>
 <div class="rewardQrRow"><img src="./SP_Rewards_QR.png" alt="Scan to open SP Rewards"><div><p>Customer registration QR</p><a class="btn secondary" href="./SP_Rewards_QR.png" target="_blank" rel="noopener">Open QR to print</a> <a class="btn secondary" href="./#loyalty" target="_blank" rel="noopener">Open card page</a></div></div>
@@ -349,41 +405,73 @@ $('spOpsManual').onsubmit=async e=>{e.preventDefault();if(!owner)return;const na
  catch{$('spOpsStatus').textContent='Could not save manual record. Refresh before retrying to check for duplicates.'}finally{b.disabled=false}
 };
 
-let spVisitorGeneration=0;
+let spVisitorGeneration=0,spVisitors=[],spVisitorPage=0;
+const spVisitorPageSize=10;
+const spVisitorDate=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'});
+function spVisitorStats(row){
+ const out=$('spVisitorSummary');out.replaceChildren();
+ for(const [label,value] of [['Visitor identities',row?.total_visitors??0],['Total visits',row?.total_visits??0],['Google registered',row?.total_signed_in??0],['Latest city shared',row?.total_shared??0]]){
+  const item=node('div','','visitor-stat');item.append(node('span',label),node('strong',String(value)));out.append(item);
+ }
+}
 function spClearVisitors(){
-  spVisitorGeneration++;
-  $('spVisitorRows').replaceChildren();
-  $('spVisitorSummary').textContent='—';
-  $('spVisitorStatus').textContent='';
+ spVisitorGeneration++;spVisitors=[];spVisitorPage=0;
+ $('spVisitorRows').replaceChildren();$('spVisitorSummary').replaceChildren();
+ $('spVisitorStatus').textContent='';$('spVisitorPage').textContent='';
+ $('spVisitorSearch').value='';$('spVisitorType').value='all';$('spVisitorCity').value='all';
+ $('spVisitorPrev').disabled=true;$('spVisitorNext').disabled=true;
+}
+function spRenderVisitors(){
+ if(!owner)return;
+ const q=$('spVisitorSearch').value.trim().toLocaleLowerCase(),type=$('spVisitorType').value,city=$('spVisitorCity').value;
+ const filtered=spVisitors.filter(r=>
+  (!q||[r.customer_name,r.customer_email,r.latest_city].some(v=>String(v||'').toLocaleLowerCase().includes(q))) &&
+  (type==='all'||(type==='google')===r.signed_in) &&
+  (city==='all'||(city==='shared')===!!r.latest_city)
+ );
+ const pages=Math.max(1,Math.ceil(filtered.length/spVisitorPageSize));
+ spVisitorPage=Math.min(spVisitorPage,pages-1);
+ const start=spVisitorPage*spVisitorPageSize,out=$('spVisitorRows');out.replaceChildren();
+ function cell(tr,label,content,cls){
+  const td=node('td','',cls);td.dataset.label=label;
+  if(typeof content==='string')td.textContent=content;else td.append(content);
+  tr.append(td);
+ }
+ for(const r of filtered.slice(start,start+spVisitorPageSize)){
+  const tr=node('tr','');
+  const person=node('div','','visitor-person');person.append(node('strong',r.customer_name||'Guest'));
+  if(r.customer_email)person.append(node('small',r.customer_email));
+  cell(tr,'Customer',person);
+  cell(tr,'Type',node('span',r.signed_in?'Google':'Guest',r.signed_in?'visitor-tag google':'visitor-tag'));
+  cell(tr,'Last visit city',node('span',r.latest_city||'Not shared',r.latest_city?'visitor-city':'visitor-missing'));
+  cell(tr,'First visit',spVisitorDate.format(new Date(r.first_visit)),'visitor-date');
+  cell(tr,'Last visit (IST)',spVisitorDate.format(new Date(r.last_visit)),'visitor-date');
+  cell(tr,'Visits',String(r.visit_count),'visitor-num');out.append(tr);
+ }
+ $('spVisitorStatus').textContent=filtered.length?('Showing '+(start+1)+'–'+Math.min(start+spVisitorPageSize,filtered.length)+' of '+filtered.length+' matching visitor identities'):(spVisitors.length?'No matching visitors. Change the filters.':'No visits recorded yet.');
+ $('spVisitorPage').textContent='Page '+(spVisitorPage+1)+' of '+pages;
+ $('spVisitorPrev').disabled=spVisitorPage===0;$('spVisitorNext').disabled=spVisitorPage>=pages-1;
 }
 async function spLoadVisitors(){
-  if(!owner)return;
-  spRenderExclusion();
-  const gen=++spVisitorGeneration;
-  $('spVisitorStatus').textContent='Loading visitor records…';
-  try{
-    const {data,error}=await db.rpc('sp_admin_customer_visitors_v1');
-    if(error)throw error;
-    if(!owner||gen!==spVisitorGeneration)return;
-    const list=Array.isArray(data)?data:[];
-    $('spVisitorRows').replaceChildren();
-    $('spVisitorSummary').textContent=(list[0]?.total_visitors||0)+' customer visitor identities · '+(list[0]?.total_visits||0)+' visits';
-    const format=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'});
-    for(const row of list){
-      const tr=document.createElement('tr');
-      for(const value of [row.customer_name,row.customer_email||'—',row.signed_in?'Google':'Guest',format.format(new Date(row.first_visit)),format.format(new Date(row.last_visit)),row.visit_count]){
-        const td=document.createElement('td');td.textContent=String(value);tr.append(td);
-      }
-      $('spVisitorRows').append(tr);
-    }
-    $('spVisitorStatus').textContent=list.length?'Showing up to 200 most recent visitor identities. Times: IST.':'No visits recorded yet.';
-  }catch(e){
-    if(!owner||gen!==spVisitorGeneration)return;
-    $('spVisitorRows').replaceChildren();$('spVisitorSummary').textContent='—';
-    $('spVisitorStatus').textContent='Visitor history unavailable. Check owner access and run visitor_history.sql in Supabase.';
-    console.warn(e.message);
-  }
+ if(!owner)return;
+ spRenderExclusion();
+ const gen=++spVisitorGeneration;
+ $('spVisitorStatus').textContent='Loading visitor records…';
+ try{
+  const {data,error}=await db.rpc('sp_admin_customer_visitors_v2');
+  if(error)throw error;
+  if(!owner||gen!==spVisitorGeneration)return;
+  spVisitors=Array.isArray(data)?data:[];spVisitorStats(spVisitors[0]);spRenderVisitors();
+ }catch(e){
+  if(!owner||gen!==spVisitorGeneration)return;
+  spVisitors=[];spVisitorPage=0;$('spVisitorRows').replaceChildren();$('spVisitorSummary').replaceChildren();
+  $('spVisitorPage').textContent='';$('spVisitorPrev').disabled=true;$('spVisitorNext').disabled=true;
+  $('spVisitorStatus').textContent='Visitor history unavailable: '+e.message;
+ }
 }
+for(const id of ['spVisitorSearch','spVisitorType','spVisitorCity'])$(id).addEventListener(id==='spVisitorSearch'?'input':'change',()=>{spVisitorPage=0;spRenderVisitors()});
+$('spVisitorPrev').onclick=()=>{if(spVisitorPage>0){spVisitorPage--;spRenderVisitors()}};
+$('spVisitorNext').onclick=()=>{spVisitorPage++;spRenderVisitors()};
 function spRenderExclusion(){
   let excluded=false;
   try{excluded=localStorage.getItem('sp_exclude_owner_browser_v1')==='1';}catch{}

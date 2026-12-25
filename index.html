@@ -190,6 +190,10 @@
 <div id="restockNotice" class="promo-card" hidden><div><strong>Back in stock!</strong><p id="restockText"></p></div><button id="restockDismiss">Dismiss</button></div>
 <section class="growth" id="spDailyDeal" hidden aria-labelledby="spDealTitle"><div class="daily-heading"><h2 id="spDealTitle">Deal of the Day</h2><div class="daily-nav"><button type="button" id="spDealPrev" aria-label="Previous deal">‹</button><button type="button" id="spDealNext" aria-label="Next deal">›</button></div></div><div class="daily-track" id="spDealTrack"></div></section>
 <section id="spTrending" class="growth" aria-labelledby="spTrendingTitle" hidden><div class="section-head"><div><h2 id="spTrendingTitle">Trending Products</h2><small id="spTrendingSub">Most viewed by store visitors</small></div></div><div id="spTrendingTrack" class="growth-track" tabindex="0"></div></section>
+<aside id="spVisitCityOffer" hidden style="border:1px solid #d6e3f7;border-radius:12px;padding:12px;margin:12px 0;background:var(--panel,#f4f8ff);color:inherit">
+<form id="spVisitCityForm"><label for="spVisitCityInput"><strong>Share your city or town (optional)</strong></label><p style="margin:4px 0 8px;font-size:12px;color:inherit">Your city will appear in the shop owner's visitor history. No GPS or street address. Shopping is available without sharing.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="spVisitCityInput" type="text" maxlength="80" required placeholder="e.g. Sircilla, Telangana" autocomplete="off" style="flex:1;min-width:150px;max-width:100%"><button type="submit" id="spVisitCitySave">Share city</button><button type="button" class="secondary" id="spVisitCitySkip">Skip</button></div>
+<p id="spVisitCityStatus" role="status" style="font-size:12px;margin:5px 0 0"></p></form></aside>
 <section id="catalog" aria-label="Product catalog"><div class="section-head"><h2 id="categoryTitle">Shop by category</h2><button class="clear-button" id="clearFilters" type="button">View all</button></div>
 <div id="categories" class="category-controls"><button class="category-arrow" id="catPrev" type="button" aria-label="Scroll categories left" hidden>‹</button><div id="category" class="category-strip" role="group" aria-label="Product categories"></div><button class="category-arrow" id="catNext" type="button" aria-label="Scroll categories right" hidden>›</button></div>
 <div class="section-head products-heading"><div><h2 id="productHeading">Explore products</h2><small id="resultCount"></small></div><label class="sort-label"><span>Sort by</span><select id="sort" aria-label="Sort products"><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="new">Newest first</option></select></label></div>
@@ -221,7 +225,7 @@
 <p id="spGoogleStatus" role="status" style="margin:8px 0 12px;font-size:14px">Guest shopping available.</p>
 <p class="sp-account-privacy">Sign-in is optional. Your Google name and email, visit dates and counts are saved for the store owner when you sign in. Guest visits use a random browser ID. You can shop without signing in.</p>
 <div class="sp-account-actions"><button type="button" id="spGoogleLogin">Sign in with Google</button><button type="button" id="spGoogleLogout" class="secondary" hidden>Sign out</button></div>
-</dialog><footer class="footer wrap">Sri Parameswara Cell Point · <a href="tel:+919705508587">97055 08587</a> · <a href="https://kingofgajula.github.io/">Personal website</a><div class="sp-guest-notice">Guest visits use a random browser ID. <button type="button" id="spGooglePrivacy">Account &amp; privacy</button></div></footer>
+</dialog><footer class="footer wrap">Sri Parameswara Cell Point · <a href="tel:+919705508587">97055 08587</a> · <a href="https://kingofgajula.github.io/">Personal website</a><div class="sp-guest-notice">Guest visits use a random browser ID. <button type="button" id="spGooglePrivacy">Account &amp; privacy</button> <button type="button" id="spVisitCityOpen" hidden>Share visit city</button></div></footer>
 <nav class="bottom-nav" aria-label="Store navigation"><a href="#home"><span>⌂</span>Home</a><a href="#catalog"><span>▦</span><span id="spBottomProducts" class="sp-bottom-products-label">Products</span></a><button data-action="search"><span>⌕</span>Search</button><button data-action="cart"><span>🛒 <b class="cart-count">0</b></span>Cart</button><a href="#contact"><span>☏</span>Contact</a></nav>
 <dialog id="cartDialog" aria-labelledby="cartTitle"><div class="cart-head"><h2 id="cartTitle">Your cart</h2><button id="closeCart" class="secondary" aria-label="Close cart">✕</button></div><div id="cartItems"></div><div class="cart-foot"><label>Coupon code<div class="coupon-entry"><input id="couponEntry" placeholder="Enter code"><button id="applyCoupon">Apply</button><button id="removeCoupon" class="secondary">Clear</button></div></label><p id="couponStatus" role="status"></p><p id="spFirstCartNote" class="growth-note" hidden></p><button class="secondary" type="button" id="spFirstClear" hidden>Remove first order offer request</button><div class="total">Estimated total <strong id="cartTotal">₹0</strong></div><div class="delivery-fields" id="cartDeliveryFields" hidden><label><span id="cartDeliveryLabel">Delivery method</span><select id="cartDelivery"><option value="home">Home delivery</option><option value="pickup">Collect from shop</option></select></label><label id="cartAddressWrap"><span id="cartAddressLabel">Delivery address (with area / landmark)</span><textarea id="cartAddress" rows="3" maxlength="350" placeholder="House / street, area, landmark" autocomplete="street-address"></textarea></label><div class="delivery-payment"><span id="cartPaymentLabel">Payment method</span><strong id="cartPayment">Cash on Delivery</strong></div><p id="cartDeliveryNote" class="delivery-help">Delivery availability, charges (if any) and final total will be confirmed on WhatsApp.</p></div><a id="cartOrder" class="btn whatsapp" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></div></dialog><dialog id="repairDialog" aria-labelledby="repairTitle"><div class="cart-head"><h2 id="repairTitle">Book mobile repair</h2><button id="repairClose" class="secondary" aria-label="Close">✕</button></div><form id="repairForm" class="repair-form"><label>Mobile model<input id="repairModel" required maxlength="100" placeholder="e.g. Vivo T4 Pro"></label><label>Repair service<select id="repairIssue"><option>Display replacement</option><option>Battery replacement</option><option>Charging issue</option><option>Camera / lens issue</option><option>Software issue</option><option>Other repair</option></select></label><label><span id="repairModeLabel">Service option</span><select id="repairMode"><option value="doorstep">Doorstep pickup &amp; delivery</option><option value="shop">Visit our shop</option></select></label><label id="repairAddressWrap"><span id="repairAddressLabel">Pickup / return address (with area / landmark)</span><textarea id="repairAddress" rows="3" maxlength="350" placeholder="House / street, area, landmark" autocomplete="street-address" required></textarea></label><p class="muted" id="repairDeliveryNote">We will confirm pickup availability, return delivery, estimated charges and timing on WhatsApp.</p><label><span id="repairDateLabel">Preferred service date (optional)</span><input id="repairDate" type="date"></label><label>Problem details (optional)<textarea id="repairNotes" maxlength="300" rows="3"></textarea></label><button type="submit">Prepare booking</button></form><p id="repairStatus" class="muted" aria-live="polite"></p><a id="repairLink" class="btn whatsapp" target="_blank" rel="noopener noreferrer" hidden>Send booking on WhatsApp</a></dialog>
 <dialog id="installHelp" aria-labelledby="installHelpTitle"><div class="cart-head"><h2 id="installHelpTitle">Install SP Mobile Hub Store</h2><button type="button" class="secondary" id="installClose" aria-label="Close">✕</button></div><p id="installInstructions">Open the browser menu and select Install app or Add to Home screen.</p><p id="installBrowserNote" class="muted">If you opened the store inside WhatsApp or Instagram, open it in Chrome or Safari first.</p><button type="button" class="secondary" id="storeCopyLink">Copy store link</button><p id="installCopyStatus" role="status" class="muted"></p></dialog>
@@ -956,8 +960,32 @@ search.addEventListener("input",render);buildCategories();start().then(async()=>
   const browserId=readOrCreate(localStorage,'sp_visitor_browser_v1');
   let visitId=readOrCreate(sessionStorage,'sp_visitor_session_v1');
   let currentUser=null, previousId=null, pending=null, recordedKey=null;
+  const cityOffer=$id('spVisitCityOffer'),cityButton=$id('spVisitCityOpen'),cityStatus=$id('spVisitCityStatus');
+  const cityDecisionKey=()=> 'sp_city_choice_v1_'+visitId;
+  function cityChoice(){try{return sessionStorage.getItem(cityDecisionKey())}catch{return null}}
+  function rememberCityChoice(v){try{sessionStorage.setItem(cityDecisionKey(),v)}catch{}}
+  let cityDismissed=false,cityBusy=false;
+  function syncCityOffer(){
+    const excluded=spOwnerBrowserExcluded();cityButton.hidden=excluded;
+    if(excluded){cityOffer.hidden=true;return}
+    cityOffer.hidden=cityDismissed||!!cityChoice();
+  }
+  cityButton.onclick=()=>{if(spOwnerBrowserExcluded())return;cityOffer.hidden=false;cityOffer.scrollIntoView({behavior:'smooth',block:'center'});$id('spVisitCityInput').focus({preventScroll:true})};
+  $id('spVisitCitySkip').onclick=()=>{rememberCityChoice('skipped');cityDismissed=true;cityOffer.hidden=true};
+  $id('spVisitCityForm').onsubmit=async e=>{
+    e.preventDefault();if(cityBusy||spOwnerBrowserExcluded())return;
+    const city=$id('spVisitCityInput').value.trim();
+    if(city.length<2||city.length>80||!/^[-\p{L}\p{M} .,()/]+$/u.test(city)){cityStatus.textContent='Enter only your city or town, not an address or phone number.';return}
+    const sharedVisit=visitId;cityBusy=true;$id('spVisitCitySave').disabled=true;cityStatus.textContent='Sharing city…';
+    try{
+      const {data,error}=await client.rpc('sp_share_visitor_city_v1',{p_browser_id:browserId,p_visit_id:sharedVisit,p_city:city});
+      if(error)throw error;if(data!==true)throw Error('City could not be saved for this visit.');
+      if(sharedVisit===visitId){rememberCityChoice('shared');cityDismissed=true;cityButton.textContent='Update visit city';cityOffer.hidden=true;cityStatus.textContent='City shared.';}
+    }catch(e){cityStatus.textContent=e.message||'Could not share city. You can skip and shop.'}
+    finally{cityBusy=false;$id('spVisitCitySave').disabled=false}
+  };
   function rotateVisit(){
-    visitId=crypto.randomUUID();recordedKey=null;
+    visitId=crypto.randomUUID();recordedKey=null;cityDismissed=false;
     try{sessionStorage.setItem('sp_visitor_session_v1',visitId);}catch{}
   }
   async function record(){
@@ -981,7 +1009,7 @@ search.addEventListener("input",render);buildCategories();start().then(async()=>
     login.hidden=!!currentUser;
     logout.hidden=!currentUser;
     status.textContent=currentUser?'Signed in as '+(currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||'Google customer'):'Guest shopping available.';
-    void record();
+    void record();syncCityOffer();
   }
   login.onclick=async()=>{
     login.disabled=true;
