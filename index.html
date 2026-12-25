@@ -160,7 +160,44 @@
 .growth-offers.sp-doorstep-top{grid-template-columns:minmax(0,1fr);margin:10px 0}
 .growth-offers.sp-bottom-offers{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){.growth-offers.sp-bottom-offers{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="./loyalty.css"></style><link rel="stylesheet" href="./loyalty.css"></head></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
+</style><link rel="stylesheet" href="./loyalty.css"></style><link rel="stylesheet" href="./loyalty.css"><style>
+#products.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#products .card{overflow:hidden}
+.sp-product-hero{display:grid;grid-template-columns:52% 48%;min-width:0;background:#eef3fa;border-bottom:1px solid #dce5f1;min-height:185px}
+.sp-product-hero .sp-spec-photo{position:relative;display:block;width:100%;height:100%;min-height:185px;aspect-ratio:auto;background:#fff;overflow:hidden;border-radius:0}
+.sp-product-hero .sp-spec-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
+.sp-product-hero .sp-spec-photo .photo{height:100%;aspect-ratio:auto;text-align:center;padding:10px}
+.sp-product-spec-panel{background:#f1f5fa;padding:13px 11px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0;gap:9px;color:#102d55}
+.sp-spec-title{color:#12376a;letter-spacing:.035em;font-weight:800;line-height:1.15;font-size:12px;text-transform:uppercase}
+.sp-spec-list{margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.sp-spec-row{margin:0;border-top:1px solid #d9e3f1;padding-top:6px;min-width:0}
+.sp-spec-row dt{font-size:10px;font-weight:650;color:#5b7290;line-height:1.25;overflow-wrap:anywhere}
+.sp-spec-row dd{font-size:13px;font-weight:750;margin:2px 0 0;line-height:1.28;overflow-wrap:anywhere;color:#102d55}
+#products .card .favorite{right:calc(48% + 7px);top:7px}
+#products .card:has(.sp-ready-banner) .favorite{right:8px}
+.sp-ready-banner{grid-template-columns:1fr;min-height:0}
+.sp-ready-banner .sp-spec-photo{aspect-ratio:4/3;min-height:0;height:auto}
+.sp-product-hero-detail{border:1px solid #dce5f1;border-radius:14px;overflow:hidden;margin:0 0 13px;min-height:212px}
+.sp-product-hero-detail .sp-spec-photo{min-height:212px}
+.sp-product-hero-detail.sp-ready-banner .sp-spec-photo{min-height:0}
+.sp-product-hero-detail .sp-spec-title{font-size:13px}
+.sp-product-hero-detail .sp-spec-row dd{font-size:14px}
+.sp-detail-specs{padding:14px;background:#f5f8fc;border:1px solid #dce5f1;border-radius:12px;margin:12px 0;min-width:0}
+.sp-detail-specs h3{font-size:16px;margin:0 0 10px;color:#143363}
+.sp-detail-summary{margin:0 0 10px;font-size:14px;line-height:1.45}
+.sp-detail-specs .sp-spec-list{gap:0}
+.sp-detail-specs .sp-spec-row{display:grid;grid-template-columns:minmax(90px,35%) minmax(0,1fr);gap:8px;padding:9px 0;align-items:start}
+.sp-detail-specs .sp-spec-row dt{font-size:12px;color:#526985}
+.sp-detail-specs .sp-spec-row dd{font-size:13px;margin:0}
+.sp-spec-note{font-size:12px;line-height:1.45;color:#526985;margin:10px 0 0}
+.dark .sp-product-hero,.dark .sp-product-hero-detail{border-color:#354867}
+.dark .sp-product-spec-panel,.dark .sp-detail-specs{background:#223451;border-color:#3f5270;color:#edf3ff}
+.dark .sp-spec-title,.dark .sp-spec-row dd,.dark .sp-detail-specs h3{color:#edf3ff}
+.dark .sp-spec-row dt,.dark .sp-detail-specs .sp-spec-row dt,.dark .sp-spec-note{color:#b8c9e4}
+.dark .sp-spec-row{border-color:#405675}
+@media(max-width:900px){#products.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#products.grid{grid-template-columns:minmax(0,1fr);gap:13px}.sp-product-hero{min-height:180px;grid-template-columns:52% 48%}.sp-ready-banner{grid-template-columns:1fr;min-height:0}.sp-product-spec-panel{padding:12px 11px}.sp-spec-row dd{font-size:13px}.sp-product-hero .sp-spec-photo{min-height:180px}.sp-ready-banner .sp-spec-photo{min-height:0}.sp-product-hero-detail .sp-spec-photo{min-height:180px}.sp-product-hero-detail.sp-ready-banner .sp-spec-photo{min-height:0}}
+</style></head></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="./"><img class="mark" src="https://raw.githubusercontent.com/kingofgajula/kingofgajula.github.io/main/sp-mobile-hub-logo.png" alt="SP Mobile Hub logo" width="58" height="58" style="width:clamp(37px,8vw,58px);height:clamp(37px,8vw,58px);object-fit:contain;flex-shrink:0;background:#fff;box-shadow:none;display:block"><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="sp-header-signin" id="spGoogleOpen" type="button" aria-haspopup="dialog" aria-controls="spGoogleAccount">Sign in</button><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap">
 <div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Pause</button></div>
@@ -346,6 +383,35 @@ $('#glassForm').onsubmit=async e=>{
 let toastTimer;
 function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2400)}
 let sort=$('#sort'), savedFilter=$('#savedFilter');
+
+/* SP product sheets: original photo and structured, package-labelled details */
+function spReadProductSpecs(p){
+ const lines=String(p.description||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),fields=[],notes=[],summary=[];
+ for(const line of lines){const m=line.match(/^([^:]{1,32}):\s*(.+)$/);if(!m){summary.push(line);continue;}if(m[1].toLowerCase()==='note')notes.push(m[2]);else fields.push({label:m[1],value:m[2]});}
+ if(!fields.length&&p.category)fields.push({label:'Type',value:p.category});
+ return {summary:summary.join(' '),fields,notes};
+}
+function spSpecRows(fields,limit){
+ const list=el('dl','sp-spec-list');for(const f of fields.slice(0,limit)){const line=el('div','sp-spec-row');line.append(el('dt','',f.label),el('dd','',f.value));list.append(line);}return list;
+}
+function spProductHero(p,detail=false){
+ const banner=p.photo_path==='2336cd1b-303a-410d-b761-378d12307932.png';
+ const hero=el('div','sp-product-hero'+(banner?' sp-ready-banner':'')+(detail?' sp-product-hero-detail':''));
+ const frame=el(p.photo_path?'a':'div','photo-frame sp-spec-photo');
+ if(p.photo_path){const url=photoUrl(p),image=el('img');image.src=url;image.alt=p.name;image.loading=detail?'eager':'lazy';frame.href=url;frame.target='_blank';frame.rel='noopener noreferrer';frame.setAttribute('aria-label','View full photo of '+p.name);image.onerror=()=>frame.replaceChildren(el('div','photo','Photo unavailable'));frame.append(image);}
+ else frame.append(el('div','photo','Photo coming soon'));
+ hero.append(frame);
+ if(!banner){const d=spReadProductSpecs(p),panel=el('div','sp-product-spec-panel');panel.append(el('div','sp-spec-title','Key specifications'),spSpecRows(d.fields,3));hero.append(panel);}
+ return hero;
+}
+function spProductDetailSpecs(p){
+ const d=spReadProductSpecs(p),section=el('section','sp-detail-specs');section.setAttribute('aria-label','Product specifications');
+ if(d.summary)section.append(el('p','sp-detail-summary',d.summary));
+ section.append(el('h3','','Product specifications'),spSpecRows(d.fields,99));
+ for(const note of d.notes)section.append(el('p','sp-spec-note',note));
+ return section;
+}
+
 function render(){
  if(!catalogReady)return;
  grid.replaceChildren();
@@ -355,13 +421,13 @@ function render(){
  $('#productHeading').textContent=savedOnly?'Saved products':selectedCategory||tr('products');$('#resultCount').textContent=rows.length+' product'+(rows.length===1?'':'s');
  rows.forEach(p=>{
  const card=el('article','card'),info=el('div','info'),id=keyFor(p);card.dataset.productId=String(p.id);
- if(p.photo_path){const frame=el('a','photo-frame'),image=el('img');image.src=photoUrl(p);image.alt=p.name;image.loading='lazy';frame.href=image.src;frame.target='_blank';frame.rel='noopener noreferrer';frame.setAttribute('aria-label','View full photo of '+p.name);image.onerror=()=>frame.replaceWith(el('div','photo','Photo unavailable'));frame.append(image);card.append(frame)}else card.append(el('div','photo','Photo coming soon'));
+ card.append(spProductHero(p));
  const fav=el('button','favorite',saved.has(id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','Save '+p.name);fav.setAttribute('aria-pressed',String(saved.has(id)));fav.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);saveLocal('sp_saved_v1',[...saved]);if(savedOnly)render();else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)))} };
  card.append(fav);
  const quote=el('div','price',price(currentPrice(p)));
  if(discounted(p)){quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')))}
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
- if(p.description)info.append(el('p','desc',p.description));
+ const sheet=spReadProductSpecs(p);if(sheet.summary)info.append(el('p','desc',sheet.summary));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.disabled=!p.in_stock;add.onclick=()=>{cart[id]=Math.min(99,(Number(cart[id])||0)+1);saveLocal('sp_cart_v1',cart);updateCart();toast('Added to your cart')};
  const order=el('a','btn whatsapp',p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else if(p.in_stock)order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details,add,order);info.append(buttons);card.append(info);grid.append(card);
  });updateCart();updateBannerPhotos();renderPromotions();refreshOpenDetail();
@@ -665,8 +731,8 @@ function checkRestock(){const found=items.filter(p=>p.in_stock&&restock.has(Stri
 $('#restockDismiss').onclick=()=>$('#restockNotice').hidden=true;
 function openDetails(p){
  detailProduct=p;const box=$('#detailBody');box.replaceChildren();$('#detailTitle').textContent=p.name;
- if(p.photo_path){const img=el('img','detail-image');img.src=photoUrl(p);img.alt=p.name;box.append(img)}
- const detailPrice=el('div','price',price(currentPrice(p)));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),el('p','',p.description||'No extra description provided.'));
+ box.append(spProductHero(p,true));
+ const detailPrice=el('div','price',price(currentPrice(p)));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
  $('#detailAdd').disabled=!p.in_stock;$('#detailRestock').hidden=!!p.in_stock;$('#detailRestock').textContent=restock.has(String(p.id))?'Remove restock alert':'Notify me when in stock';
  $('#detailOrder').href=needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
  $('#reviewStatus').textContent='';$('#reviewForm').reset();$('#productDialog').showModal();trackEvent('product_view',String(p.id));loadProductReviews(p);
