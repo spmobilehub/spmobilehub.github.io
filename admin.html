@@ -2,7 +2,7 @@
 <header class="header"><div class="wrap nav"><div class="brand"><span class="mark">SP</span><span>Store Admin<small>Sri Parameswara Cell Point</small></span></div><a href="./">View store ↗</a></div></header>
 <main class="wrap"><div class="status" id="notice" role="status">Checking configuration…</div><section id="login" class="panel" hidden><h1>Owner sign in</h1><form id="loginForm" class="form"><label class="full">Email<input id="email" type="email" autocomplete="username" required></label><label class="full">Password<input id="password" type="password" autocomplete="current-password" required></label><div><button>Sign in</button></div></form></section>
 <section id="dashboard" hidden><div class="actions"><h1 class="grow">Manage products</h1><button class="secondary" id="logout">Sign out</button></div>
-<section class="panel" id="spVisitorPanel"><div class="actions"><h2 class="grow">Customer Visitor History</h2><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div><strong id="spVisitorSummary">—</strong><p id="spHistoricalVisitorTotal" class="muted" role="status">Recorded store sessions (all time): —</p><p id="spVisitorStatus" class="muted" role="status"></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;white-space:nowrap;text-align:left" cellpadding="8"><thead><tr><th>Customer</th><th>Email</th><th>Type</th><th>First visit</th><th>Last visit (IST)</th><th>Visits</th></tr></thead><tbody id="spVisitorRows"></tbody></table></div></section>
+<section class="panel" id="spVisitorPanel"><div class="actions"><h2 class="grow">Customer Visitor History</h2><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div><strong id="spVisitorSummary">—</strong><div style="margin:13px 0;padding:12px;border:1px solid #dbe4f1;border-radius:12px"><button type="button" id="spExcludeOwnerBrowser" class="secondary">Exclude This Device</button><p id="spExcludeOwnerStatus" class="muted" role="status" style="margin:6px 0 0">Use on your own mobile and PC. Excludes this browser's existing and future visitor history.</p></div><p id="spVisitorStatus" class="muted" role="status"></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;white-space:nowrap;text-align:left" cellpadding="8"><thead><tr><th>Customer</th><th>Email</th><th>Type</th><th>First visit</th><th>Last visit (IST)</th><th>Visits</th></tr></thead><tbody id="spVisitorRows"></tbody></table></div></section>
 <section id="rewardAdmin" class="panel">
 <h2>Digital Rewards / QR Stamps</h2><p class="muted">Four eligible paid purchases earn one free standard tempered glass. Only the signed-in owner can issue or redeem stamps.</p>
 <div class="rewardQrRow"><img src="./SP_Rewards_QR.png" alt="Scan to open SP Rewards"><div><p>Customer registration QR</p><a class="btn secondary" href="./SP_Rewards_QR.png" target="_blank" rel="noopener">Open QR to print</a> <a class="btn secondary" href="./#loyalty" target="_blank" rel="noopener">Open card page</a></div></div>
@@ -237,7 +237,7 @@ $('comboForm').onsubmit=e=>{
 async function loadInsights(){
  const out=$('insights');out.replaceChildren(node('p','Loading stats…','muted'));
  try{const {data,error}=await db.rpc('store_event_summary');if(error)throw error;out.replaceChildren();
- for(const [event,label] of [['visit','Store sessions'],['product_view','Product details viewed'],['whatsapp_click','WhatsApp clicks']]){
+ for(const [event,label] of [['product_view','Product details viewed'],['whatsapp_click','WhatsApp clicks']]){
  const total=data.filter(x=>x.event_type===event).reduce((n,x)=>n+Number(x.event_count),0);out.append(node('div',label+': '+total,'status'))}
  const top=data.filter(x=>x.event_type==='product_view'&&x.product_id).sort((a,b)=>Number(b.event_count)-Number(a.event_count)).slice(0,5);
  if(top.length){out.append(node('strong','Most viewed products'));for(const x of top)out.append(node('div',(rows.find(p=>String(p.id)===x.product_id)?.name||'Removed product')+' — '+x.event_count,'muted'))}
@@ -328,19 +328,13 @@ let spVisitorGeneration=0;
 function spClearVisitors(){
   spVisitorGeneration++;
   $('spVisitorRows').replaceChildren();
-  $('spVisitorSummary').textContent='—';$('spHistoricalVisitorTotal').textContent='Recorded store sessions (all time): —';
+  $('spVisitorSummary').textContent='—';
   $('spVisitorStatus').textContent='';
 }
 async function spLoadVisitors(){
   if(!owner)return;
+  spRenderExclusion();
   const gen=++spVisitorGeneration;
-  $('spHistoricalVisitorTotal').textContent='Recorded store sessions (all time): loading…';
-  db.rpc('sp_admin_total_store_visits_v1').then(({data,error})=>{
-    if(!owner||gen!==spVisitorGeneration)return;
-    if(error){$('spHistoricalVisitorTotal').textContent='All-time sessions unavailable: run private_visitors.sql.';return;}
-    $('spHistoricalVisitorTotal').textContent='Recorded store sessions (all time): '+String(data??0);
-  }).catch(()=>{if(owner&&gen===spVisitorGeneration)$('spHistoricalVisitorTotal').textContent='All-time sessions unavailable.';});
-
   $('spVisitorStatus').textContent='Loading visitor records…';
   try{
     const {data,error}=await db.rpc('sp_admin_customer_visitors_v1');
@@ -348,7 +342,7 @@ async function spLoadVisitors(){
     if(!owner||gen!==spVisitorGeneration)return;
     const list=Array.isArray(data)?data:[];
     $('spVisitorRows').replaceChildren();
-    $('spVisitorSummary').textContent=(list[0]?.total_visitors||0)+' visitor identities · '+(list[0]?.total_visits||0)+' visits';
+    $('spVisitorSummary').textContent=(list[0]?.total_visitors||0)+' customer visitor identities · '+(list[0]?.total_visits||0)+' visits';
     const format=new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'});
     for(const row of list){
       const tr=document.createElement('tr');
@@ -365,6 +359,33 @@ async function spLoadVisitors(){
     console.warn(e.message);
   }
 }
+function spRenderExclusion(){
+  let excluded=false;
+  try{excluded=localStorage.getItem('sp_exclude_owner_browser_v1')==='1';}catch{}
+  $('spExcludeOwnerBrowser').textContent=excluded?'Device Excluded ✓':'Exclude This Device';
+  $('spExcludeOwnerBrowser').disabled=excluded;
+  $('spExcludeOwnerStatus').textContent=excluded?'This browser is excluded from visitor counts. Repeat on each of your other browsers.':'Use on your own mobile and PC. Excludes this browser’s existing and future visitor history.';
+}
+$('spExcludeOwnerBrowser').onclick=async()=>{
+  if(!owner)return;
+  const button=$('spExcludeOwnerBrowser'), status=$('spExcludeOwnerStatus');
+  button.disabled=true;status.textContent='Saving exclusion…';
+  try{
+    const key='sp_visitor_browser_v1';
+    let browserId=localStorage.getItem(key);
+    if(!browserId||!(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(browserId))){
+      browserId=crypto.randomUUID();localStorage.setItem(key,browserId);
+    }
+    const {error}=await db.rpc('sp_admin_exclude_visitor_browser_v1',{p_browser_id:browserId});
+    if(error)throw error;
+    localStorage.setItem('sp_exclude_owner_browser_v1','1');
+    spRenderExclusion();
+    await spLoadVisitors();
+  }catch(e){
+    status.textContent='Exclusion could not be confirmed. Run exclude_owner_visits.sql in Supabase and retry.';
+    button.disabled=false;console.warn(e.message);
+  }
+};
 $('spVisitorRefresh').onclick=spLoadVisitors;
 
 if(!window.supabase||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-'))say('Database not connected yet. Follow the setup guide.');else{db=window.supabase.createClient(cfg.url,cfg.key);gate().catch(e=>say(e.message))}

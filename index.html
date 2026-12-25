@@ -595,7 +595,10 @@ $('#storeCopyLink').onclick=async()=>{
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 // Only event type and optional product ID are sent. Sessions are approximate.
-async function trackEvent(event_type,product_id=null){if(!db)return false;try{const {error}=await db.from('store_events').insert({event_type,product_id});return !error}catch{return false}}
+function spOwnerBrowserExcluded(){
+ try{return localStorage.getItem('sp_exclude_owner_browser_v1')==='1';}catch{return false;}
+}
+async function trackEvent(event_type,product_id=null){if(!db||spOwnerBrowserExcluded())return false;try{const {error}=await db.from('store_events').insert({event_type,product_id});return !error}catch{return false}}
 let visitAttempted=false;
 async function trackVisit(){
  if(visitAttempted)return;visitAttempted=true;
@@ -914,6 +917,7 @@ search.addEventListener("input",render);buildCategories();start().then(async()=>
     try{sessionStorage.setItem('sp_visitor_session_v1',visitId);}catch{}
   }
   async function record(){
+    if(spOwnerBrowserExcluded())return;
     const identity=currentUser?.id||'guest', key=visitId+':'+identity;
     if(recordedKey===key||pending===key)return;
     pending=key;
