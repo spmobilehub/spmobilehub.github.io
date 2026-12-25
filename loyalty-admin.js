@@ -3,7 +3,7 @@
 
   const $=id=>document.getElementById(id);
   const say=t=>$('rewardAdminStatus').textContent=t;
-  let card=null,busy=false,pending=null;
+  let card=null,busy=false,pending=null,selectedRequest=null;
 
   const random=()=>Array.from(
     crypto.getRandomValues(new Uint8Array(32)),
@@ -119,7 +119,8 @@
         pending=null;
       }
 
-      card=null;
+      card=null;selectedRequest=null;
+      $('rewardReceipt').value='';
       clearRecovery();
       render();
 
@@ -154,6 +155,7 @@
         operation,
         card:card.card_id,
         receipt,
+        request:operation==='stamp'?selectedRequest:null,
         event:crypto.randomUUID(),
         key:operation==='reset'?random():null
       };
@@ -162,13 +164,14 @@
     const p=pending;
     const phone=card.phone;
 
-    const data=await rpc('sp_reward_owner_action',{
-      p_card:p.card,
-      p_event:p.event,
-      p_operation:p.operation,
-      p_receipt:p.receipt||null,
-      p_new_key:p.key
-    });
+    const data=operation==='stamp'
+      ?await rpc('sp_reward_owner_stamp_v1',{
+        p_card:p.card,p_event:p.event,p_receipt:p.receipt,p_request:p.request
+      })
+      :await rpc('sp_reward_owner_action',{
+        p_card:p.card,p_event:p.event,p_operation:p.operation,
+        p_receipt:p.receipt||null,p_new_key:p.key
+      });
 
     if(!data)throw Error('Could not confirm action. Retry same action.');
 
@@ -181,6 +184,8 @@
       $('rewardRecoveryCode').value=p.key;
     }else if(operation==='stamp'){
       $('rewardReceipt').value='';
+      selectedRequest=null;
+      void refreshRequests();
     }
 
     const msg=operation==='stamp'
@@ -227,20 +232,96 @@
   };
 
   const dashboard=$('dashboard');
+  // Owner-only pending requests list. No private access codes are displayed.
+  const queue=document.createElement('section');
+  queue.className='rewardAdminResult';
+  queue.setAttribute('aria-labelledby','rewardRequestTitle');
+  const title=document.createElement('h3');
+  title.id='rewardRequestTitle';title.textContent='Pending stamp requests';
+  const refresh=document.createElement('button');
+  refresh.type='button';refresh.className='secondary';refresh.textContent='Refresh requests';
+  const status=document.createElement('p');
+  status.setAttribute('role','status');status.textContent='Open Rewards & QR to load requests.';
+  const list=document.createElement('div');
+  queue.append(title,refresh,status,list);
+  $('rewardAdmin').append(queue);
+  let queueGeneration=0,queueBusy=false;
+  function clearRequests(){
+    queueGeneration++;queueBusy=false;list.replaceChildren();
+    status.textContent='Sign in to view stamp requests.';
+  }
+  function active(){
+    return owner&&!dashboard.hidden&&!document.hidden
+      &&$('rewardAdmin').classList.contains('sp-admin-active');
+  }
+  async function refreshRequests(){
+    if(!owner||dashboard.hidden||queueBusy)return;
+    const gen=++queueGeneration;
+    queueBusy=true;refresh.disabled=true;
+    try{
+      const data=await rpc('sp_reward_owner_requests_v1',{});
+      if(gen!==queueGeneration||!owner||dashboard.hidden)return;
+      if(!Array.isArray(data))throw Error('Unexpected response.');
+      list.replaceChildren();
+      status.textContent=data.length
+        ?data.length+(data.length===100?'+':'')+' pending request'+(data.length===1?'':'s')
+        :'No pending stamp requests.';
+      for(const r of data){
+        const item=document.createElement('div');
+        item.className='line';
+        const info=document.createElement('div');info.className='grow';
+        const name=document.createElement('strong');name.textContent=r.name+' · '+r.phone;
+        const detail=document.createElement('p');detail.className='muted';
+        detail.textContent=r.stamps+' stamps · '+new Date(r.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+        info.append(name,detail);
+        const open=document.createElement('button');
+        open.type='button';open.textContent='Open card';
+        open.onclick=()=>lock(async()=>{
+          if(gen!==queueGeneration||!owner||dashboard.hidden)return;
+          if(pending){
+            if(!confirm('Previous action may have completed. Check its history. Continue?'))return;
+            pending=null;
+          }
+          selectedRequest=null;card=null;clearRecovery();render();
+          $('rewardReceipt').value='';$('rewardAdminPhone').value=r.phone;
+          const found=await find(r.phone);
+          if(!found||found.card_id!==r.card_id){card=null;render();throw Error('Card does not match this request.');}
+          selectedRequest=r.request_id;
+          say('Request selected. Verify paid bill, enter bill number and Add 1 stamp.');
+          $('rewardAdminResult').scrollIntoView({behavior:'smooth',block:'start'});
+          $('rewardReceipt').focus({preventScroll:true});
+        });
+        item.append(info,open);list.append(item);
+      }
+    }catch(e){
+      if(gen===queueGeneration&&owner&&!dashboard.hidden)
+        status.textContent='Could not load requests: '+e.message;
+    }finally{
+      if(gen===queueGeneration){queueBusy=false;refresh.disabled=false;}
+    }
+  }
+  refresh.onclick=()=>refreshRequests();
+  const tab=document.querySelector('[data-sp-admin-tab="rewards"]');
+  if(tab)tab.addEventListener('click',()=>refreshRequests());
+  document.addEventListener('visibilitychange',()=>{if(active())void refreshRequests()});
+  setInterval(()=>{if(active())void refreshRequests()},15000);
+
 
   new MutationObserver(()=>{
     if(dashboard.hidden){
       card=null;
-      pending=null;
+      pending=null;selectedRequest=null;
+      clearRequests();refresh.disabled=false;
       clearRecovery();
       $('rewardAdminPhone').value='';
       $('rewardReceipt').value='';
       say('Search by registered mobile number.');
       render();
-    }
+    }else if(active())void refreshRequests();
   }).observe(dashboard,{
     attributes:true,
     attributeFilter:['hidden']
   });
+  if(active())void refreshRequests();
 
 })();

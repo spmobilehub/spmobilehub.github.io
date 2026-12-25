@@ -116,6 +116,20 @@
     });
   }
 
+  // Requesting does not award a stamp; the shop verifies a paid bill.
+  const requestButton=document.createElement('button');
+  requestButton.type='button';
+  requestButton.textContent='Request a stamp';
+  requestButton.id='rewardRequestStamp';
+  $('rewardRefresh').insertAdjacentElement('afterend',requestButton);
+  async function requestStamp(){
+    if(!card||!valid(key))throw Error('Open your rewards card first.');
+    const data=await rpc('sp_reward_request_v1',{p_key:key});
+    if(!data||data.status!=='pending')throw Error('Request not confirmed. Try again.');
+    say('Stamp request sent. Show your paid bill to the shop.');
+  }
+  requestButton.onclick=()=>lock(requestStamp);
+
   $('rewardRegister').onsubmit=e=>{
     e.preventDefault();
     lock(async()=>{
@@ -141,8 +155,8 @@
       card=data;
       storageSet(k);
       render();
-      say('Rewards card created. Save your private code.');
       $('rewardRegister').reset();
+      try{await requestStamp()}catch(e){say('Card created. Request not sent: '+e.message+'. Use Request a stamp to retry.');}
     });
   };
 
