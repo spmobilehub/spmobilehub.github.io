@@ -1,5 +1,5 @@
 // Network-first storefront. Never cache authenticated admin pages, API calls or product prices.
-const CACHE='sp-store-shell-v4';
+const CACHE='sp-store-shell-v5';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./manifest.webmanifest','./sp-app-192.png','./sp-app-512.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sp-store-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
