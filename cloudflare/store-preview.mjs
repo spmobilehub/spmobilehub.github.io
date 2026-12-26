@@ -1,18 +1,20 @@
 // Preview uses the existing storefront/admin HTML and the new D1 API.
-// Deliberately does not replace / or /admin.html before live verification.
+// The same D1 client supports both GitHub Pages frontend and Cloudflare-hosted pages.
 export function installD1Client(){
- const ownerPage=location.pathname==='/d1-dashboard';
+ const ownerPage=['/admin','/admin.html','/d1-dashboard','/d1-dashboard.html','/cloudflare-admin.html'].includes(location.pathname);
+ const apiBase=location.origin==='https://spmobilehub.github.io'?'https://spmobilehub-github-io.kingofgajula.workers.dev':location.origin;
+ const previewOnly=new URLSearchParams(location.search).get('preview')==='1';
  let token=null;
  const browserId=()=>{try{let id=localStorage.getItem('sp_visitor_browser_v1');if(!/^[0-9a-f-]{36}$/i.test(id||'')){id=crypto.randomUUID();localStorage.setItem('sp_visitor_browser_v1',id)}return id}catch{return null}};
  async function call(path,method='POST',payload){
   try{
    const headers={'content-type':'application/json'};if(ownerPage&&token)headers.authorization='Bearer '+token;
-   const response=await fetch(path,{method,headers,cache:'no-store',...(payload===undefined?{}:{body:JSON.stringify(payload)})});
+   const response=await fetch(new URL(path,apiBase),{method,headers,credentials:'omit',cache:'no-store',...(payload===undefined?{}:{body:JSON.stringify(payload)})});
    const result=await response.json();if(!response.ok||result.error){if(response.status===401&&path!=='/api/admin/login')token=null;throw Error(result.error?.message||result.error||'Database request failed')}
    return result;
   }catch(e){return {data:null,error:{message:e.message||'Connection unavailable'}}}
  }
- const request=q=>call('/api/d1-store','POST',{...q,owner:ownerPage,browserId:browserId()});
+ const request=q=>{if(previewOnly&&!ownerPage&&((q.op==='insert'&&q.table==='store_events')||(q.op==='rpc'&&['sp_record_customer_visit_v1','sp_share_visitor_city_v1','sp_share_visitor_name_v1'].includes(q.name))))return Promise.resolve({data:true,error:null});return call('/api/d1-store','POST',{...q,owner:ownerPage,browserId:browserId()});};
  class Query{
   constructor(table){this.q={table,op:'select',filters:[]}}
   select(columns='*',options={}){this.q.columns=columns;this.q.count=options.count;return this}
@@ -35,8 +37,8 @@ export function installD1Client(){
   async getUser(){if(!token)return{data:{user:null},error:null};const r=await request({op:'session'});return{data:{user:r.data||null},error:r.error}},
   async signOut(){token=null;return{error:null}}
  };
- window.spD1={createClient:()=>({from:t=>new Query(t),rpc:(name,params)=>request({op:'rpc',name,params}),auth}),saveProduct:async p=>call('/api/admin/products','PUT',p),savePhoto:async p=>call('/api/admin/product-photo','PUT',p),browserId,request};
- window.STORE_CONFIG={url:location.origin,key:'d1',whatsapp:'919705508587'};
+ window.spD1={createClient:()=>({from:t=>new Query(t),rpc:(name,params)=>request({op:'rpc',name,params}),auth}),saveProduct:async p=>call('/api/admin/products','PUT',p),savePhoto:async p=>call('/api/admin/product-photo','PUT',p),browserId,request,photoUrl:p=>{const path=p.photo||('./product-images/'+encodeURIComponent(p.photo_path||'')+'.webp');return path.startsWith('/api/images/')?new URL(path,apiBase).href:path;}};
+ window.STORE_CONFIG={url:apiBase,key:'d1',whatsapp:'919705508587'};
 }
 // Account registration is intentionally not faked. Guest may voluntarily provide a name/city.
 export function guestVisitors(){
@@ -58,11 +60,12 @@ export function guestVisitors(){
  void record();
 }
 // Existing shop design stays intact; only backend, reward markup and auth flow are replaced.
-export function transformPage(html,admin){
+export function transformPage(html,admin,preview=true){
+ if(html.includes('name="sp-backend" content="cloudflare-d1"'))return html;
  const replace=(pattern,value)=>{const out=html.replace(pattern,value);if(out===html)throw Error('Preview template no longer matches');html=out};
  replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2"><\/script><script>window\.STORE_CONFIG = \{[^<]*\};<\/script>/,()=>'<script>('+installD1Client.toString()+')();<'+ '/script>');
- html=html.replaceAll('window.supabase','window.spD1').replaceAll('href="./"','href="/d1-store"').replaceAll(/<link rel="stylesheet" href="\.\/loyalty\.css">/g,'');
- replace(/function spPhotoUrl\(p\)\{[^\n]*\}/,"function spPhotoUrl(p){return p.photo||('./product-images/'+encodeURIComponent(p.photo_path||'')+'.webp');}");
+ html=html.replaceAll('window.supabase','window.spD1').replaceAll('href="./"',preview?'href="/d1-store"':'href="/"').replaceAll(/<link rel="stylesheet" href="\.\/loyalty\.css">/g,'');
+ replace(/function spPhotoUrl\(p\)\{[^\n]*\}/,"function spPhotoUrl(p){return window.spD1.photoUrl(p);}");
  if(admin){
   replace(/<section id="rewardAdmin"[^>]*>[\s\S]*?<\/section>/,'');
   replace(/<button[^>]*data-sp-admin-tab="rewards"[^>]*>[\s\S]*?<\/button>/,'');
@@ -110,7 +113,8 @@ export function transformPage(html,admin){
   replace(/function spReadProof\(file\)\{[^\n]*\}/,`async function spReadProof(file){if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2097152)throw Error('Choose a PNG, JPG or WebP screenshot up to 2 MB.');const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas');const ratio=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*ratio));c.height=Math.max(1,Math.round(im.naturalHeight*ratio));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);for(const q of [.95,.85,.72]){const result=c.toDataURL('image/jpeg',q);if(result.length<=850000)return result}throw Error('Screenshot is too large. Crop unnecessary space and retry.')}finally{URL.revokeObjectURL(url)}}`);
  }
  let label=admin?'Cloudflare D1 admin preview':'Cloudflare D1 store preview';
- html=html.replace('</body>',`<div style="position:fixed;bottom:4px;left:4px;z-index:3;background:#fff3cd;color:#614a00;padding:4px 7px;font:11px system-ui;border-radius:5px">${label}</div></body>`);
+ html=html.replace('</head>','<meta name="sp-backend" content="cloudflare-d1"></head>');
+ if(preview)html=html.replace('</body>',`<div style="position:fixed;bottom:4px;left:4px;z-index:3;background:#fff3cd;color:#614a00;padding:4px 7px;font:11px system-ui;border-radius:5px">${label}</div></body>`);
  return html;
 }
 export async function previewPage(req,e,admin){

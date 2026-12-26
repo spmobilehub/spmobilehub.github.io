@@ -3,6 +3,7 @@ import { products, snapshotAt } from './catalog-seed.mjs';
 import { handleAdmin,handleImage,publicProduct } from './admin-api.mjs';
 import { handleStore } from './store-api.mjs';
 import { previewPage } from './store-preview.mjs';
+import { withStoreCors } from './store-cors.mjs';
 const CREATE="CREATE TABLE IF NOT EXISTS sp_catalog_products (id TEXT PRIMARY KEY, name TEXT NOT NULL, price REAL NOT NULL, category TEXT NOT NULL, in_stock INTEGER NOT NULL CHECK(in_stock IN(0,1)), photo_path TEXT, description TEXT, created_at TEXT, sp_year_end_price REAL)";
 const META="CREATE TABLE IF NOT EXISTS sp_catalog_mirror_meta (key TEXT PRIMARY KEY,value TEXT NOT NULL)";
 const INSERT="INSERT OR IGNORE INTO sp_catalog_products (id,name,price,category,in_stock,photo_path,description,created_at,sp_year_end_price) VALUES (?,?,?,?,?,?,?,?,?)";
@@ -17,9 +18,9 @@ async function seedOnce(db){
 function headers(){return {'content-type':'application/json; charset=utf-8','access-control-allow-origin':'*','cache-control':'no-store','x-content-type-options':'nosniff'};}
 export default {async fetch(request,env){
  const u=new URL(request.url);
- if(u.pathname==='/api/d1-store')return handleStore(request,env,seedOnce);
+ if(u.pathname==='/api/d1-store')return withStoreCors(request,()=>handleStore(request,env,seedOnce));
  if(['/d1-store','/d1-dashboard'].includes(u.pathname)&&['GET','HEAD'].includes(request.method))return previewPage(request,env,u.pathname==='/d1-dashboard');
- if(u.pathname.startsWith('/api/admin/'))return handleAdmin(request,env,seedOnce);
+ if(u.pathname.startsWith('/api/admin/'))return withStoreCors(request,()=>handleAdmin(request,env,seedOnce));
  if(u.pathname.startsWith('/api/images/'))return handleImage(request,env);
  if(u.pathname!=='/api/catalog'){if(u.pathname.startsWith('/api/'))return new Response('Not found',{status:404});return env.ASSETS.fetch(request);}
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers(),'access-control-allow-methods':'GET, HEAD, OPTIONS'}});

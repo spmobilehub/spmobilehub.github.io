@@ -75,3 +75,23 @@ for(const [f,admin] of [['index.html',false],['admin.html',true]]){
 }
 console.log('PASS: local D1 API and page transform checks (no real customer data)');
 export {e,seed};
+// Cross-origin GitHub Pages integration must not expose owner operations to other websites.
+const {withStoreCors}=await import('../cloudflare/store-cors.mjs');
+const githubOrigin='https://spmobilehub.github.io';
+const preflight=await withStoreCors(new Request(origin+'/api/d1-store',{method:'OPTIONS',headers:{origin:githubOrigin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,authorization'}}),()=>{throw Error('Preflight must not execute handler')});
+assert.equal(preflight.status,204);
+assert.equal(preflight.headers.get('access-control-allow-origin'),githubOrigin);
+assert.equal(preflight.headers.get('access-control-allow-credentials'),null);
+const ghRequest=new Request(origin+'/api/d1-store',{method:'POST',headers:{origin:githubOrigin,'content-type':'application/json'},body:JSON.stringify({op:'select',table:'products'})});
+const ghResult=await withStoreCors(ghRequest,()=>handleStore(ghRequest,e,seed));
+assert.equal(ghResult.status,200);assert.equal(ghResult.headers.get('access-control-allow-origin'),githubOrigin);
+assert.equal((await ghResult.json()).data[0].id,pid);
+const forged=new Request(origin+'/api/d1-store',{method:'POST',headers:{origin:'https://not-the-store.example','content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({op:'select',table:'sp_customer_requests'})});
+assert.equal((await withStoreCors(forged,()=>{throw Error('Disallowed origin must not execute handler')})).status,403);
+const privateRequest=new Request(origin+'/api/d1-store',{method:'POST',headers:{origin:githubOrigin,'content-type':'application/json'},body:JSON.stringify({op:'select',table:'sp_customer_requests',owner:true})});
+const unauthorized=await withStoreCors(privateRequest,()=>handleStore(privateRequest,e,seed));
+assert.equal(unauthorized.status,401);
+assert.equal(unauthorized.headers.get('access-control-allow-origin'),githubOrigin);
+const signedIn=new Request(origin+'/api/d1-store',{method:'POST',headers:{origin:githubOrigin,'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({op:'select',table:'sp_customer_requests',owner:true})});
+assert.equal((await withStoreCors(signedIn,()=>handleStore(signedIn,e,seed))).status,200);
+console.log('PASS: GitHub Pages CORS, private endpoint authorization and origin rejection');

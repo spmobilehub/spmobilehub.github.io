@@ -1,5 +1,6 @@
 // Store D1 preview API. No client-supplied SQL, private tables never exposed to guests.
 import { auth, publicProduct } from './admin-api.mjs';
+import { isTrustedStoreOrigin } from './store-cors.mjs';
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const bad=(message,status=400)=>Object.assign(new Error(message),{status});
 const assert=(v,msg='Invalid request')=>{if(!v)throw bad(msg)};
@@ -168,7 +169,7 @@ async function rpc(db,q,owner,req,e){
 }
 export async function handleStore(req,e,seedOnce){
  if(req.method!=='POST')return json({error:'Method not allowed'},405);
- if(req.headers.get('origin')&&req.headers.get('origin')!==new URL(req.url).origin)return json({error:'Cross-origin requests are not allowed'},403);
+ if(!isTrustedStoreOrigin(req))return json({error:'Cross-origin requests are not allowed'},403);
  try{
   const owner=await auth(req,e),length=Number(req.headers.get('content-length')||0);if(length>1000000)throw bad('Request too large',413);
   const raw=await req.text();if(raw.length>1000000)throw bad('Request too large',413);
