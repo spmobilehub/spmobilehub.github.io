@@ -1,5 +1,6 @@
 // Public, read-only D1 product mirror. No customer data or secrets are stored here.
 import { products, snapshotAt } from './catalog-seed.mjs';
+import { handleAdmin,handleImage,publicProduct } from './admin-api.mjs';
 const CREATE="CREATE TABLE IF NOT EXISTS sp_catalog_products (id TEXT PRIMARY KEY, name TEXT NOT NULL, price REAL NOT NULL, category TEXT NOT NULL, in_stock INTEGER NOT NULL CHECK(in_stock IN(0,1)), photo_path TEXT, description TEXT, created_at TEXT, sp_year_end_price REAL)";
 const META="CREATE TABLE IF NOT EXISTS sp_catalog_mirror_meta (key TEXT PRIMARY KEY,value TEXT NOT NULL)";
 const INSERT="INSERT OR IGNORE INTO sp_catalog_products (id,name,price,category,in_stock,photo_path,description,created_at,sp_year_end_price) VALUES (?,?,?,?,?,?,?,?,?)";
@@ -14,6 +15,8 @@ async function seedOnce(db){
 function headers(){return {'content-type':'application/json; charset=utf-8','access-control-allow-origin':'*','cache-control':'no-store','x-content-type-options':'nosniff'};}
 export default {async fetch(request,env){
  const u=new URL(request.url);
+ if(u.pathname.startsWith('/api/admin/'))return handleAdmin(request,env,seedOnce);
+ if(u.pathname.startsWith('/api/images/'))return handleImage(request,env);
  if(u.pathname!=='/api/catalog'){if(u.pathname.startsWith('/api/'))return new Response('Not found',{status:404});return env.ASSETS.fetch(request);}
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers(),'access-control-allow-methods':'GET, HEAD, OPTIONS'}});
  if(request.method!=='GET'&&request.method!=='HEAD')return new Response(JSON.stringify({error:'Method not allowed'}),{status:405,headers:{...headers(),allow:'GET, HEAD, OPTIONS'}});
@@ -21,7 +24,7 @@ export default {async fetch(request,env){
   let version;try{version=await env.DB.prepare("SELECT value FROM sp_catalog_mirror_meta WHERE key='seed-v1'").first();}catch(e){if(!String(e.message).includes('no such table'))throw e;}
   if(!version){await seedOnce(env.DB);}
   const result=await env.DB.prepare(SELECT).all();const meta=await env.DB.prepare("SELECT value FROM sp_catalog_mirror_meta WHERE key='seed-v1'").first();
-  const body={source:'cloudflare-d1',snapshotAt:meta?.value||snapshotAt,products:result.results.map(p=>({...p,in_stock:!!p.in_stock,photo:'./product-images/'+encodeURIComponent(p.photo_path)+'.webp'}))};
+  const body={source:'cloudflare-d1',snapshotAt:meta?.value||snapshotAt,products:result.results.map(publicProduct)};
   return new Response(request.method==='HEAD'?null:JSON.stringify(body),{headers:headers()});
  }catch(e){console.error('Catalog D1 read failed',e?.message);return new Response(JSON.stringify({error:'Catalog temporarily unavailable'}),{status:503,headers:headers()});}
 }};
