@@ -296,7 +296,7 @@ function flashOfferPrice(p,d){
 }
 function flashOfferFor(p,now=Date.now()){
  if(!p.in_stock||!(Number(p.price)>0))return null;
- return flashSales.find(d=>d.enabled===true&&String(d.product_id)===String(p.id)&&Date.parse(d.starts_at)<=now&&now<Date.parse(d.ends_at)&&Number(d.percent_off)>=1&&Number(d.percent_off)<=99&&flashOfferPrice(p,d)>0&&flashOfferPrice(p,d)<Number(p.price))||null;
+ return flashSales.find(d=>d.enabled===true&&String(d.product_id)===String(p.id)&&Date.parse(d.starts_at)<=now&&now<Date.parse(d.ends_at)&&Number(d.percent_off)>=1&&Number(d.percent_off)<=99&&flashOfferPrice(p,d)>0&&(d.fixed_price!=null?flashOfferPrice(p,d)<=Number(p.price):flashOfferPrice(p,d)<Number(p.price)))||null;
 }
 const onSale=p=>!!flashOfferFor(p);
 let spDeals=[];
@@ -506,7 +506,7 @@ function tick(){
   for(const {p,d} of active){
    const card=el('article','flash-tile'),info=el('div');
    if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('div','flash-placeholder',spB('No photo','ఫోటో లేదు')));card.append(img);}else card.append(el('div','flash-placeholder',spB('No photo','ఫోటో లేదు')));
-   const cost=el('div','flash-cost',price(currentPrice(p)));cost.append(el('del','',price(p.price)));
+   const cost=el('div','flash-cost',price(currentPrice(p)));if(currentPrice(p)<Number(p.price))cost.append(el('del','',price(p.price)));
    const note=el('small','',currentPrice(p)<flashOfferPrice(p,d)?spB('Lower daily deal applies','తక్కువ డైలీ ధర వర్తిస్తుంది'):d.fixed_price!=null?spB('Special price','ప్రత్యేక ధర'):d.percent_off+'% OFF');
    const timer=el('span','flash-timer');timer.dataset.deadline=d.ends_at;
    const button=el('button','',spB('View / order','చూడండి / ఆర్డర్'));button.type='button';button.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
