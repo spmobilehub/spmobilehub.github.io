@@ -1,0 +1,1 @@
+/* Retired loyalty feature. Empty compatibility asset for existing deployment paths. */
