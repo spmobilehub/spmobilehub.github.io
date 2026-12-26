@@ -309,7 +309,8 @@ const spYearEndReferences=Object.freeze({"6d451675-d179-4f5e-8fa7-455d0e382093":
 const spYearEndActive=()=>Date.now()<spYearEndDeadline;
 const spYearEndEligible=p=>spYearEndActive()&&Object.hasOwn(spYearEndReferences,String(p.id))&&Number(p.price)===spYearEndReferences[String(p.id)];
 const spEndNine=n=>n>=9?Math.floor((n-9+1e-8)/10)*10+9:n;
-const spYearEndPrice=p=>spYearEndEligible(p)?Math.round((spEndNine(Number(p.price)*0.8)*1.2-9)/10)*10+9:Number(p.price);
+const spYearEndFixedCoverPrices=Object.freeze({'0e2eb78b-e3e8-4c55-8f73-3d4264841d03':99,'ae32a2ef-4e27-4c95-8a70-bfd599383232':199});
+const spYearEndPrice=p=>spYearEndEligible(p)?(spYearEndFixedCoverPrices[String(p.id)]??Math.round((spEndNine(Number(p.price)*0.8)*1.2-9)/10)*10+9):Number(p.price);
 function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 YEAR END SPECIAL PRICE');b.setAttribute('title','Year-end special price through 31 December 2026 (IST)');return b;}
 let spYearEndLastActive=spYearEndActive();
 function flashOfferPrice(p,d){
