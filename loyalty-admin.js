@@ -304,7 +304,7 @@
   const tab=document.querySelector('[data-sp-admin-tab="rewards"]');
   if(tab)tab.addEventListener('click',()=>refreshRequests());
   document.addEventListener('visibilitychange',()=>{if(active())void refreshRequests()});
-  setInterval(()=>{if(active())void refreshRequests()},15000);
+  setInterval(()=>{if(active())void refreshRequests()},60000);
 
 
   new MutationObserver(()=>{
