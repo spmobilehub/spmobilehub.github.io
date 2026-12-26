@@ -196,7 +196,7 @@ let flashReady=false,flashRows=[],flashEditing=null,flashBusy=false;
 function flashPreview(){
  const p=rows.find(p=>String(p.id)===$('flashProduct').value),d=Number($('flashDiscount').value),fixed=$('flashMode').value==='fixed',f=Number($('flashFixed').value),amount=fixed?f:Math.round(Number(p?.price)*(100-d))/100;
  $('fixedField').hidden=!fixed;$('percentField').hidden=fixed;$('flashFixed').disabled=!fixed;$('flashDiscount').disabled=fixed;$('flashFixed').required=fixed;
- $('flashPreview').textContent=p&&amount>0&&amount<Number(p.price)&&(fixed?true:Number.isInteger(d)&&d>=1&&d<=99)?money(p.price)+' → '+money(amount):'Choose an in-stock product and enter a valid lower price.';
+ $('flashPreview').textContent=p&&amount>0&&(fixed?amount<=Number(p.price):amount<Number(p.price)&&Number.isInteger(d)&&d>=1&&d<=99)?(amount===Number(p.price)?money(amount)+' · Special price':money(p.price)+' → '+money(amount)):'Choose an in-stock product and enter a valid offer price.';
 }
 for(const id of ['flashProduct','flashDiscount','flashFixed','flashMode'])$(id).addEventListener('input',flashPreview);
 function fillFlashSelect(selected=''){
@@ -214,7 +214,7 @@ function renderFlashList(){
  const list=$('flashList');list.replaceChildren();
  if(!flashRows.length)list.append(node('p','No saved flash sales.','muted'));
  for(const d of flashRows){
-  const p=rows.find(x=>String(x.id)===String(d.product_id)),now=Date.now(),amount=d.fixed_price!=null?Number(d.fixed_price):Math.round(Number(p?.price)*(100-Number(d.percent_off)))/100,state=!d.enabled?'Stopped':Date.parse(d.ends_at)<=now?'Expired':!p?.in_stock||!(amount>0&&amount<Number(p.price))?'Unavailable':Date.parse(d.starts_at)>now?'Scheduled':'Active';
+  const p=rows.find(x=>String(x.id)===String(d.product_id)),now=Date.now(),amount=d.fixed_price!=null?Number(d.fixed_price):Math.round(Number(p?.price)*(100-Number(d.percent_off)))/100,state=!d.enabled?'Stopped':Date.parse(d.ends_at)<=now?'Expired':!p?.in_stock||!(amount>0&&(d.fixed_price!=null?amount<=Number(p.price):amount<Number(p.price)))?'Unavailable':Date.parse(d.starts_at)>now?'Scheduled':'Active';
   const line=node('div','','combo-admin-row'),info=node('div','','combo-info'),actions=node('div','','actions');
   info.append(node('strong',p?.name||'Deleted product'),node('div',(d.fixed_price!=null?money(d.fixed_price):d.percent_off+'% OFF')+' · '+state,'muted'),node('div',toIST(d.starts_at).replace('T',' ')+' → '+toIST(d.ends_at).replace('T',' ')+' IST','muted'));
   const edit=node('button','Edit','secondary'),stop=node('button','Stop','secondary'),del=node('button','Delete','danger');edit.disabled=del.disabled=flashBusy;stop.disabled=flashBusy||!d.enabled;
@@ -238,7 +238,7 @@ $('flashRefresh').onclick=loadFlash;$('flashClear').onclick=()=>{if(!flashBusy)c
 $('flashForm').onsubmit=e=>{
  e.preventDefault();if(!owner||!flashReady||flashBusy)return;
  const id=flashEditing||$('flashProduct').value,p=rows.find(p=>String(p.id)===id),fixed=$('flashMode').value==='fixed'?Number($('flashFixed').value):null,discount=fixed===null?Number($('flashDiscount').value):Math.max(1,Math.min(99,Math.round((1-fixed/Number(p?.price))*100))),amount=fixed===null?Math.round(Number(p?.price)*(100-discount))/100:fixed,start=fromIST($('flashStart').value),end=fromIST($('flashEnd').value);
- if(!p?.in_stock||!Number.isFinite(amount)||amount<=0||amount>=Number(p.price)||!Number.isInteger(discount)||discount<1||discount>99||!Number.isFinite(+start)||!Number.isFinite(+end)||end<=start||end<=Date.now()){flashSay('Choose an in-stock product, a lower price or valid discount, and a future end time.');return}
+ if(!p?.in_stock||!Number.isFinite(amount)||amount<=0||(fixed===null?amount>=Number(p.price):amount>Number(p.price))||!Number.isInteger(discount)||discount<1||discount>99||!Number.isFinite(+start)||!Number.isFinite(+end)||end<=start||end<=Date.now()){flashSay('Choose an in-stock product, a fixed price at or below the regular price or a valid discount, and a future end time.');return}
  if(!flashEditing&&flashRows.some(x=>String(x.product_id)===id)){flashSay('This product already has a flash sale. Use Edit on its saved row.');return}
  const payload={product_id:id,enabled:true,percent_off:discount,fixed_price:fixed,starts_at:start.toISOString(),ends_at:end.toISOString()},editing=flashEditing;
  mutateFlash(()=>editing?db.from('sp_flash_sales').update(payload).eq('product_id',editing).select('product_id').single():db.from('sp_flash_sales').insert(payload).select('product_id').single(),'Flash sale saved. You can add another product.');
