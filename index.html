@@ -570,8 +570,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSal
 
 let db;
 async function start(){
- if(!window.supabase||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-')){status.textContent='Catalog setup is in progress.';return}
- try{db=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sp-public-catalog-session"}});const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;items=data;catalogReady=true;buildCategories();render();tick();await refreshSale()}catch(e){status.textContent='Products could not load. Please try again later.'}
+ if(!window.supabase||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-')){location.replace('./backup-catalog.html');return}
+ try{db=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sp-public-catalog-session"}});const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;items=data;catalogReady=true;buildCategories();render();tick();await refreshSale()}catch(e){location.replace('./backup-catalog.html');}
 }
 const prev=document.querySelector('#catPrev'),next=document.querySelector('#catNext');
 function categoryIcon(name){
