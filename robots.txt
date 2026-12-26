@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin(1).html
+Disallow: /cloudflare-admin.html
+Disallow: /d1-admin.html
+Disallow: /reset.html
+Disallow: /backup-catalog.html
+Sitemap: https://spmobilehub.github.io/sitemap.xml
