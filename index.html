@@ -197,7 +197,17 @@
 .dark .sp-spec-row{border-color:#405675}
 @media(max-width:900px){#products.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#products.grid{grid-template-columns:minmax(0,1fr);gap:13px}.sp-product-hero{min-height:180px;grid-template-columns:52% 48%}.sp-ready-banner{grid-template-columns:1fr;min-height:0}.sp-product-spec-panel{padding:12px 11px}.sp-spec-row dd{font-size:13px}.sp-product-hero .sp-spec-photo{min-height:180px}.sp-ready-banner .sp-spec-photo{min-height:0}.sp-product-hero-detail .sp-spec-photo{min-height:180px}.sp-product-hero-detail.sp-ready-banner .sp-spec-photo{min-height:0}}
-</style></head></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
+</style><style id="spPremiumCatalogV2">
+#products.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#products .card{min-width:0;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(16,45,85,.065)}
+.sp-ready-banner .sp-spec-photo{aspect-ratio:4/3;min-height:0;height:auto;background:#f0f5fb}
+.sp-ready-banner .sp-spec-photo img{padding:0;object-fit:contain;object-position:center;max-width:100%;max-height:100%}
+#products .card:has(.sp-ready-banner) .favorite{right:5px;top:5px;opacity:.92}
+.sp-product-hero-detail.sp-ready-banner{max-width:100%;min-height:0}
+.flash-tile img,.flash-tile .flash-placeholder{width:112px;height:84px;object-fit:contain}
+.flash-tile{flex-basis:min(350px,89%)}
+@media(max-width:760px){#products.grid{grid-template-columns:minmax(0,1fr);gap:16px}#products .card{border-radius:16px}}
+</style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="./"><img class="mark" src="https://raw.githubusercontent.com/kingofgajula/kingofgajula.github.io/main/sp-mobile-hub-logo.png" alt="SP Mobile Hub logo" width="58" height="58" style="width:clamp(37px,8vw,58px);height:clamp(37px,8vw,58px);object-fit:contain;flex-shrink:0;background:#fff;box-shadow:none;display:block"><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="sp-header-signin" id="spGoogleOpen" type="button" aria-haspopup="dialog" aria-controls="spGoogleAccount">Sign in</button><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap">
 <div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Pause</button></div>
@@ -425,7 +435,7 @@ function render(){
  const fav=el('button','favorite',saved.has(id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','Save '+p.name);fav.setAttribute('aria-pressed',String(saved.has(id)));fav.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);saveLocal('sp_saved_v1',[...saved]);if(savedOnly)render();else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)))} };
  card.append(fav);
  const quote=el('div','price',price(currentPrice(p)));
- if(discounted(p)){quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')))}
+ if(discounted(p)){if(currentPrice(p)<Number(p.price))quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')))}
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
  const sheet=spReadProductSpecs(p);if(sheet.summary)info.append(el('p','desc',sheet.summary));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.dataset.cartProduct=id;spSetCartAction(add,p);add.onclick=()=>spCartAction(p);
