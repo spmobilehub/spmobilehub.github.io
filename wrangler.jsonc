@@ -6,7 +6,9 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/*"
+      "/api/*",
+      "/d1-store",
+      "/d1-dashboard"
     ]
   },
   "d1_databases": [
