@@ -304,6 +304,14 @@ function saveLocal(key,val){try{localStorage.setItem(key,JSON.stringify(val))}ca
 let saved=new Set(readLocal('sp_saved_v1',[])),cart=readLocal('sp_cart_v1',{});
 if(!cart||typeof cart!=='object'||Array.isArray(cart))cart={};
 const keyFor=p=>String(p.id??p.photo_path??p.name);
+const spYearEndDeadline=Date.parse('2027-01-01T00:00:00+05:30');
+const spYearEndReferences=Object.freeze({"6d451675-d179-4f5e-8fa7-455d0e382093":99,"0e2eb78b-e3e8-4c55-8f73-3d4264841d03":99,"d3ffd98e-944b-43c0-8415-27a92853fdcd":99,"af04702a-dae5-4121-82ff-e1b6a4d8585e":99,"13f1a61e-dd2f-4218-8acd-64e3da33b4f8":120,"84fb766b-8fd7-4106-ac92-2a43d37e61c1":120,"ffeea636-3ea8-4d61-bb0b-64e6166e1a19":149,"a9146097-3a61-4401-ba2b-4270776bdb60":149,"34cdc336-4876-48f6-bb41-9363de76b20d":149,"b731a6a5-d811-40f4-a544-07f854e3aadc":149,"b1b675cf-8bbb-4783-85be-95491a10e0c7":149,"55e47863-dc67-48f6-9d96-262b238f78d0":149,"7c5a54ad-5473-4465-b5ff-e6bdcabc15b8":149,"fceba9ea-a14d-4cd3-a2cd-e3b052e977e5":199,"03573f0f-e4cc-42bb-a11a-6fac3a5fe3e7":199,"ae32a2ef-4e27-4c95-8a70-bfd599383232":199,"9b017bfb-8107-4236-97c4-73bdc373819b":199,"5a188ab3-eca3-45fc-9375-4f5956b66730":249,"7d7704e4-e9e1-4b56-98ca-99aab556e35b":299,"caaf6bb2-168e-4c12-92c0-9072d87a4408":299,"d8ef82ea-62d0-4882-adf8-e680df79704a":299,"da569990-24de-4639-a96b-7d3d280f02d5":349,"fa14e735-0060-4f73-b5dc-a412ba1309f2":349,"b73f856a-767a-4710-84e9-49ab3281bb0a":349,"4545f128-64cf-4cfd-a74d-f8b0828b4d86":450,"cbaddfc8-e6c1-4fba-818c-fe7c96a14afb":499,"c4b85300-4e6f-44a6-841e-f2dc7c007f26":499,"9a39fca3-ab19-492b-bcbe-fd7085300825":499,"9094917c-7d7e-4062-b6ec-6c3de7a94e2b":499,"ff1a56ef-53d9-4a6e-8269-0ef59ded602f":499,"b32af925-6e44-44cd-b47d-cc8446ca583f":699,"7933f7ad-dd48-4bc0-b759-f20956822f74":749,"ce09bc34-a07a-4034-bc2f-dcc9f80be437":749,"11bf8de5-ef17-4c5a-acb5-8ddbfebd6ba2":799,"f701033e-a4ad-4418-98e9-9444582b8d1a":799,"526684ed-ac5a-4e39-a1c5-92020fb14b3d":799,"48d47907-0599-4445-9941-10124c53cf5c":799,"b821f6b9-5fea-43aa-a887-1fd3ee06443f":799,"47449758-e5df-45f1-bd9b-d39d31f5e0ef":899,"0b701098-9c10-4e09-9057-056db8ce3616":899,"ec517145-2155-4d7e-835c-94a52d9520c5":899,"3781d6cc-a8fd-44e9-b7a3-17e99d51941c":899,"f32b8f92-fdbe-4405-93a2-016df1364139":899});
+const spYearEndActive=()=>Date.now()<spYearEndDeadline;
+const spYearEndEligible=p=>spYearEndActive()&&Object.hasOwn(spYearEndReferences,String(p.id))&&Number(p.price)===spYearEndReferences[String(p.id)];
+const spEndNine=n=>n>=9?Math.floor((n-9+1e-8)/10)*10+9:n;
+const spYearEndPrice=p=>spYearEndEligible(p)?spEndNine(Number(p.price)*0.8):Number(p.price);
+function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 20% OFF');b.setAttribute('title','At least 20% off the original selling price; ends 31 December 2026 (IST)');return b;}
+let spYearEndLastActive=spYearEndActive();
 function flashOfferPrice(p,d){
  const base=Number(p.price);
  return d.fixed_price!=null?Number(d.fixed_price):Math.round(base*(100-Number(d.percent_off)))/100;
@@ -319,8 +327,8 @@ function dailyDealFor(p,now=Date.now()){
  if(!p.in_stock||!(Number(p.price)>0))return null;
  return spDeals.find(d=>d.enabled===true&&String(d.product_id)===String(p.id)&&Date.parse(d.starts_at)<=now&&now<Date.parse(d.ends_at)&&Number(d.offer_price)>0&&Number(d.offer_price)<Number(p.price))||null;
 }
-const discounted=p=>onSale(p)||!!dailyDealFor(p);
-const currentPrice=p=>Math.min(flashPrice(p),Number(dailyDealFor(p)?.offer_price??p.price));
+const discounted=p=>spYearEndEligible(p)||onSale(p)||!!dailyDealFor(p);
+const currentPrice=p=>{const n=Math.min(spYearEndPrice(p),flashPrice(p),Number(dailyDealFor(p)?.offer_price??p.price));return spYearEndEligible(p)?spEndNine(n):n;};
 const photoUrl=p=>db.storage.from('product-photos').getPublicUrl(p.photo_path).data.publicUrl;
 const contactUrl=msg=>'https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(spGrowthOrderMessage(msg));
 // Phone identification is required only for tempered glass / screen protectors.
@@ -426,9 +434,7 @@ function spProductDetailSpecs(p){
  return section;
 }
 
-const spYearEndDeadline=Date.parse('2027-01-01T00:00:00+05:30');
-const spYearEndActive=()=>Date.now()<spYearEndDeadline;
-function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 YEAR END SPECIAL PRICE');b.setAttribute('title','Year-end special through 31 December 2026 (IST)');return b;}
+
 function render(){
  if(!catalogReady)return;
  grid.replaceChildren();
@@ -442,8 +448,9 @@ function render(){
  const fav=el('button','favorite',saved.has(id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','Save '+p.name);fav.setAttribute('aria-pressed',String(saved.has(id)));fav.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);saveLocal('sp_saved_v1',[...saved]);if(savedOnly)render();else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)))} };
  card.append(fav);
  const quote=el('div','price',price(currentPrice(p)));
- if(discounted(p)){if(currentPrice(p)<Number(p.price))quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')))}
- if(spYearEndActive())info.append(spYearEndBadge());
+ if(currentPrice(p)<Number(p.price))quote.append(el('del','',price(p.price)));
+ if((onSale(p)||dailyDealFor(p))&&(!spYearEndEligible(p)||Math.min(flashPrice(p),Number(dailyDealFor(p)?.offer_price??p.price))<spYearEndPrice(p)))card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')));
+ if(spYearEndEligible(p))info.append(spYearEndBadge());
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
  const sheet=spReadProductSpecs(p);if(sheet.summary)info.append(el('p','desc',sheet.summary));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.dataset.cartProduct=id;spSetCartAction(add,p);add.onclick=()=>spCartAction(p);
@@ -513,7 +520,7 @@ function updateBannerPhotos(){slides.forEach(s=>{const wanted=s.dataset.banner;c
 let flashSignature='',flashPricingSignature='',flashLoading=false;
 function tick(){
  if(!catalogReady)return;
- if(!spYearEndActive())document.querySelectorAll('.sp-year-end-badge').forEach(b=>b.remove());
+ if(spYearEndLastActive!==spYearEndActive()){spYearEndLastActive=spYearEndActive();document.querySelectorAll('.sp-year-end-badge').forEach(b=>b.remove());render();}
  const now=Date.now(),active=items.map(p=>({p,d:flashOfferFor(p,now)})).filter(x=>x.d).sort((a,b)=>Date.parse(a.d.ends_at)-Date.parse(b.d.ends_at)||String(a.p.id).localeCompare(String(b.p.id)));
  const prices=JSON.stringify(active.map(({p,d})=>[p.id,flashOfferPrice(p,d),d.fixed_price,d.percent_off]));
  if(prices!==flashPricingSignature){flashPricingSignature=prices;render();}
@@ -526,7 +533,7 @@ function tick(){
    const card=el('article','flash-tile'),info=el('div');
    if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('div','flash-placeholder',spB('No photo','ఫోటో లేదు')));card.append(img);}else card.append(el('div','flash-placeholder',spB('No photo','ఫోటో లేదు')));
    const cost=el('div','flash-cost',price(currentPrice(p)));if(currentPrice(p)<Number(p.price))cost.append(el('del','',price(p.price)));
-   const note=el('small','',currentPrice(p)<flashOfferPrice(p,d)?spB('Lower daily deal applies','తక్కువ డైలీ ధర వర్తిస్తుంది'):d.fixed_price!=null?spB('Special price','ప్రత్యేక ధర'):d.percent_off+'% OFF');
+   const note=el('small','',currentPrice(p)<flashOfferPrice(p,d)?spB('Lower special price applies','తక్కువ ఆఫర్ ధర వర్తిస్తుంది'):d.fixed_price!=null?spB('Special price','ప్రత్యేక ధర'):d.percent_off+'% OFF');
    const timer=el('span','flash-timer');timer.dataset.deadline=d.ends_at;
    const button=el('button','',spB('View / order','చూడండి / ఆర్డర్'));button.type='button';button.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
    info.append(el('h3','',p.name),cost,note,el('small','',spB('Flash sale ends in','ఆఫర్ ముగియడానికి')),timer,button);card.append(info);track.append(card);
@@ -759,7 +766,7 @@ $('#restockDismiss').onclick=()=>$('#restockNotice').hidden=true;
 function openDetails(p){
  detailProduct=p;const box=$('#detailBody');box.replaceChildren();$('#detailTitle').textContent=p.name;
  box.append(spProductHero(p,true));
- if(spYearEndActive())box.append(spYearEndBadge());
+ if(spYearEndEligible(p))box.append(spYearEndBadge());
  const detailPrice=el('div','price',price(currentPrice(p)));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
  spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailRestock').textContent=restock.has(String(p.id))?'Remove restock alert':'Notify me when in stock';
  $('#detailOrder').href=needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
@@ -949,7 +956,7 @@ function spRenderDaily(){
    const card=el('article','growth-deal'),info=el('div');
    if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.onerror=()=>img.replaceWith(el('div','no-photo',spB('No photo','ఫోటో లేదు')));card.append(img);}else card.append(el('div','no-photo',spB('No photo','ఫోటో లేదు')));
    const quote=el('div','growth-price',price(currentPrice(p)));quote.append(el('del','',price(p.price)));
-   const note=el('p','',flashPrice(p)<Number(d.offer_price)?spB('Lower flash price applies now','ప్రస్తుతం ఫ్లాష్ ధర వర్తిస్తుంది'):spB('Save ','ఆదా ')+price(Number(p.price)-Number(d.offer_price)));
+   const note=el('p','',currentPrice(p)<Number(d.offer_price)?spB('Lower special price applies now','ప్రస్తుతం తక్కువ ఆఫర్ ధర వర్తిస్తుంది'):spB('Save ','ఆదా ')+price(Number(p.price)-Number(d.offer_price)));
    const timer=el('span','growth-timer');timer.dataset.deadline=d.ends_at;const view=el('button','',spB('View / order','చూడండి / ఆర్డర్'));view.type='button';view.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
    info.append(el('h3','',p.name),quote,note,el('small','',spB('Daily deal ends in','ఆఫర్ ముగియడానికి')),el('br'),timer,view);card.append(info);track.append(card);
   }
