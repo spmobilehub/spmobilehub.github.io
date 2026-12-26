@@ -207,6 +207,10 @@
 .flash-tile img,.flash-tile .flash-placeholder{width:112px;height:84px;object-fit:contain}
 .flash-tile{flex-basis:min(350px,89%)}
 @media(max-width:760px){#products.grid{grid-template-columns:minmax(0,1fr);gap:16px}#products .card{border-radius:16px}}
+</style><style id="spYearEndBadgeStyle">
+.sp-year-end-badge{display:inline-flex;align-items:center;align-self:flex-start;width:fit-content;max-width:100%;box-sizing:border-box;padding:6px 10px;border:1px solid #b46b04;border-radius:8px;background:linear-gradient(115deg,#fff4d9,#ffe3a6);color:#713f07;font-size:11px;font-weight:850;letter-spacing:.025em;line-height:1.25;text-align:left}
+.dark .sp-year-end-badge{background:#4b3213;border-color:#d3a053;color:#ffde99}
+#detailBody>.sp-year-end-badge{margin:0 0 8px}
 </style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="./"><img class="mark" src="https://raw.githubusercontent.com/kingofgajula/kingofgajula.github.io/main/sp-mobile-hub-logo.png" alt="SP Mobile Hub logo" width="58" height="58" style="width:clamp(37px,8vw,58px);height:clamp(37px,8vw,58px);object-fit:contain;flex-shrink:0;background:#fff;box-shadow:none;display:block"><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="sp-header-signin" id="spGoogleOpen" type="button" aria-haspopup="dialog" aria-controls="spGoogleAccount">Sign in</button><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap">
@@ -422,6 +426,9 @@ function spProductDetailSpecs(p){
  return section;
 }
 
+const spYearEndDeadline=Date.parse('2027-01-01T00:00:00+05:30');
+const spYearEndActive=()=>Date.now()<spYearEndDeadline;
+function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 YEAR END SPECIAL PRICE');b.setAttribute('title','Year-end special through 31 December 2026 (IST)');return b;}
 function render(){
  if(!catalogReady)return;
  grid.replaceChildren();
@@ -436,6 +443,7 @@ function render(){
  card.append(fav);
  const quote=el('div','price',price(currentPrice(p)));
  if(discounted(p)){if(currentPrice(p)<Number(p.price))quote.append(el('del','',price(p.price)));card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')))}
+ if(spYearEndActive())info.append(spYearEndBadge());
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
  const sheet=spReadProductSpecs(p);if(sheet.summary)info.append(el('p','desc',sheet.summary));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.dataset.cartProduct=id;spSetCartAction(add,p);add.onclick=()=>spCartAction(p);
@@ -505,6 +513,7 @@ function updateBannerPhotos(){slides.forEach(s=>{const wanted=s.dataset.banner;c
 let flashSignature='',flashPricingSignature='',flashLoading=false;
 function tick(){
  if(!catalogReady)return;
+ if(!spYearEndActive())document.querySelectorAll('.sp-year-end-badge').forEach(b=>b.remove());
  const now=Date.now(),active=items.map(p=>({p,d:flashOfferFor(p,now)})).filter(x=>x.d).sort((a,b)=>Date.parse(a.d.ends_at)-Date.parse(b.d.ends_at)||String(a.p.id).localeCompare(String(b.p.id)));
  const prices=JSON.stringify(active.map(({p,d})=>[p.id,flashOfferPrice(p,d),d.fixed_price,d.percent_off]));
  if(prices!==flashPricingSignature){flashPricingSignature=prices;render();}
@@ -750,6 +759,7 @@ $('#restockDismiss').onclick=()=>$('#restockNotice').hidden=true;
 function openDetails(p){
  detailProduct=p;const box=$('#detailBody');box.replaceChildren();$('#detailTitle').textContent=p.name;
  box.append(spProductHero(p,true));
+ if(spYearEndActive())box.append(spYearEndBadge());
  const detailPrice=el('div','price',price(currentPrice(p)));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
  spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailRestock').textContent=restock.has(String(p.id))?'Remove restock alert':'Notify me when in stock';
  $('#detailOrder').href=needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
