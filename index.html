@@ -343,7 +343,7 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
  .bottom-nav a,.bottom-nav button{color:#1b567a}
 }
 @media(max-width:350px){.brand small{display:none}.brand{font-size:12px}.nav{height:56px}.sp-header-signin{font-size:9px}.slide{padding:12px 9px 8px;gap:7px}}
-</style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
+</style><style>#detailAdd[hidden],#reviewForm[hidden]{display:none!important}</style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="/"><img class="mark" src="https://raw.githubusercontent.com/kingofgajula/kingofgajula.github.io/main/sp-mobile-hub-logo.png" alt="SP Mobile Hub logo" width="58" height="58" style="width:clamp(37px,8vw,58px);height:clamp(37px,8vw,58px);object-fit:contain;flex-shrink:0;background:#fff;box-shadow:none;display:block"><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><nav class="sp-desktop-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#catalog">Products</a><a href="#customerReviews">Reviews</a><a href="#contact">Contact</a></nav><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="sp-header-signin" id="spGoogleOpen" type="button" aria-haspopup="dialog" aria-controls="spGoogleAccount">Sign in</button><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap"><form class="sp-top-search" id="spTopSearchForm" role="search" aria-label="Quick product search"><span class="sp-search-symbol" aria-hidden="true">⌕</span><input id="spTopSearchInput" type="search" placeholder="Search accessories, models and products…" aria-label="Quick product search"><button type="submit" id="spTopSearchButton">Search</button></form>
 <div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Pause</button></div>
@@ -464,6 +464,12 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
 let flashSales=[];
 const cfg=window.STORE_CONFIG, status=document.querySelector('#status'), grid=document.querySelector('#products'), search=document.querySelector('#search'), category=document.querySelector('#category');
 let items=[],selectedCategory="",catalogReady=false,savedOnly=false;
+// Model-specific price enquiry; never enters checkout.
+const spDisplayCombo={id:"display-combo-all-models",name:"Display Combo - All Models Available",category:"Mobile Displays",price:null,in_stock:true,photo_path:"sp-banner-v1-display-combo.webp",photo:"./product-images/display-combo.webp",description:"Display combo available for all models. Contact us with your mobile make and model for the best price.",created_at:"2026-12-27T06:48:00Z",sp_quote_only:true};
+const spQuoteOnly=p=>p?.sp_quote_only===true;
+const spCatalogWithQuote=rows=>Array.isArray(rows)?[...rows.filter(p=>String(p.id)!==spDisplayCombo.id),spDisplayCombo]:[spDisplayCombo];
+const spDisplayPrice=p=>spQuoteOnly(p)?"Best Price ****":price(currentPrice(p));
+const spQuoteMessage=p=>"Hello SP Mobile Hub Store! I would like the best price for "+p.name+". My mobile brand and model: ";
 const $=s=>document.querySelector(s);
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
 const price=p=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(p);
@@ -612,7 +618,7 @@ function render(){
  if(!catalogReady)return;
  grid.replaceChildren();
  let rows=items.filter(p=>(!selectedCategory||p.category===selectedCategory)&&(!savedOnly||saved.has(keyFor(p)))&&[p.name,p.category,p.description].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
- rows.sort((a,b)=>sort.value==='high'?currentPrice(b)-currentPrice(a):sort.value==='new'?Date.parse(b.created_at)-Date.parse(a.created_at):currentPrice(a)-currentPrice(b));
+ rows.sort((a,b)=>sort.value==='new'?Date.parse(b.created_at)-Date.parse(a.created_at):(Number(spQuoteOnly(a))-Number(spQuoteOnly(b)))||(sort.value==='high'?currentPrice(b)-currentPrice(a):currentPrice(a)-currentPrice(b)));
  status.hidden=rows.length>0;status.textContent=items.length?'No matching products.':'Products will be added soon.';
  $('#productHeading').textContent=savedOnly?'Saved products':selectedCategory||tr('products');$('#resultCount').textContent=rows.length+' product'+(rows.length===1?'':'s');
  rows.forEach(p=>{
@@ -620,27 +626,27 @@ function render(){
  card.append(spProductHero(p));
  const fav=el('button','favorite',saved.has(id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','Save '+p.name);fav.setAttribute('aria-pressed',String(saved.has(id)));fav.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);saveLocal('sp_saved_v1',[...saved]);if(savedOnly)render();else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)))} };
  card.append(fav);
- const quote=el('div','price',price(currentPrice(p)));
+ const quote=el('div','price',spDisplayPrice(p));
  if(currentPrice(p)<Number(p.price))quote.append(el('del','',price(p.price)));
  if((onSale(p)||dailyDealFor(p))&&(!spYearEndEligible(p)||Math.min(flashPrice(p),Number(dailyDealFor(p)?.offer_price??p.price))<spYearEndPrice(p)))card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')));
  if(spYearEndEligible(p))info.append(spYearEndBadge());
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
  const sheet=spReadProductSpecs(p);if(sheet.summary)info.append(el('p','desc',sheet.summary));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.dataset.cartProduct=id;spSetCartAction(add,p);add.onclick=()=>spCartAction(p);
- const order=el('a','btn whatsapp',p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else if(p.in_stock)order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details,add,order);info.append(buttons);card.append(info);grid.append(card);
+ const order=el('a','btn whatsapp',spQuoteOnly(p)?'Ask Best Price':p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(spQuoteOnly(p)){order.href=contactUrl(spQuoteMessage(p));}else if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else if(p.in_stock)order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details);if(!spQuoteOnly(p))buttons.append(add);buttons.append(order);info.append(buttons);card.append(info);grid.append(card);
  });updateCart();updateBannerPhotos();renderPromotions();refreshOpenDetail();
 }
 function spOpenCart(){const detail=$('#productDialog');if(detail.open)detail.close();updateCart();const d=$('#cartDialog');if(!d.open)d.showModal();}
-function spSetCartAction(button,p){const has=Number(cart[keyFor(p)])>0;button.textContent=has?(language==='te'?'కార్ట్ చూడండి':'Go to Cart'):tr('add');button.classList.toggle('sp-go-to-cart',has);button.disabled=!has&&!p.in_stock;}
+function spSetCartAction(button,p){button.hidden=spQuoteOnly(p);if(spQuoteOnly(p)){button.disabled=true;return;}const has=Number(cart[keyFor(p)])>0;button.textContent=has?(language==='te'?'కార్ట్ చూడండి':'Go to Cart'):tr('add');button.classList.toggle('sp-go-to-cart',has);button.disabled=!has&&!p.in_stock;}
 function spSyncCartButtons(){for(const b of document.querySelectorAll('[data-cart-product]')){const p=items.find(x=>keyFor(x)===b.dataset.cartProduct);if(p)spSetCartAction(b,p);}if(detailProduct)spSetCartAction($('#detailAdd'),detailProduct);}
-function spCartAction(p){const id=keyFor(p);if(Number(cart[id])>0){spOpenCart();return;}if(!p.in_stock)return;cart[id]=1;saveLocal('sp_cart_v1',cart);updateCart();toast(language==='te'?'కార్ట్‌లో చేర్చాం':'Added to your cart');}
+function spCartAction(p){if(spQuoteOnly(p))return;const id=keyFor(p);if(Number(cart[id])>0){spOpenCart();return;}if(!p.in_stock)return;cart[id]=1;saveLocal('sp_cart_v1',cart);updateCart();toast(language==='te'?'కార్ట్‌లో చేర్చాం':'Added to your cart');}
 function updateCart(){
  const lines=$('#cartItems');lines.replaceChildren();let total=0,count=0,orderLines=[],entries=[];
  $('#spFirstCartNote').hidden=!spFirstClaim;$('#spFirstClear').hidden=!spFirstClaim;$('#spFirstClear').textContent=spB('Remove first order offer request','మొదటి ఆర్డర్ ఆఫర్ తొలగించండి');$('#spFirstCartNote').textContent=spB('FIRST10 requested • 10% off + ₹10 cashback, eligibility and best offer confirmed by shop.','FIRST10 రిక్వెస్ట్ • 10% డిస్కౌంట్ + ₹10 క్యాష్‌బ్యాక్ షాప్ నిర్ధారిస్తుంది.');
  if(!catalogReady){lines.append(el('p','muted','Loading catalog…'));$('#cartOrder').hidden=true;$('#cartDeliveryFields').hidden=true;return}
  for(const [id,qty] of Object.entries(cart)){
  const p=items.find(x=>keyFor(x)===id),q=Math.max(0,Math.min(99,Math.floor(Number(qty)||0)));
- if(!p||!q){delete cart[id];continue}
+ if(!p||!q||spQuoteOnly(p)){delete cart[id];continue}
  const line=el('div','cart-line'),desc=el('div');desc.append(el('strong','',p.name),el('div','muted',p.in_stock?price(currentPrice(p))+' × '+q:'Out of stock — excluded from order'));
  const remove=el('button','remove','Remove');remove.onclick=()=>{delete cart[id];saveLocal('sp_cart_v1',cart);updateCart()};desc.append(remove);
  const controls=el('div','quantity');for(const [label,delta] of [['−',-1],['+',1]]){const b=el('button','',label);b.setAttribute('aria-label',(delta<0?'Decrease ':'Increase ')+p.name);b.disabled=delta>0&&(!p.in_stock||q>=99);b.onclick=()=>{cart[id]=q+delta;if(cart[id]<=0)delete cart[id];saveLocal('sp_cart_v1',cart);updateCart()};controls.append(b);if(delta<0)controls.append(el('strong','',String(q)))}
@@ -745,7 +751,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSal
 let db;
 async function start(){
  if(!window.spD1||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-')){location.replace('./backup-catalog.html');return}
- try{db=window.spD1.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sp-public-catalog-session"}});const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;items=data;catalogReady=true;buildCategories();render();tick();await refreshSale()}catch(e){location.replace('./backup-catalog.html');}
+ try{db=window.spD1.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"sp-public-catalog-session"}});const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error)throw error;items=spCatalogWithQuote(data);catalogReady=true;buildCategories();render();tick();await refreshSale()}catch(e){location.replace('./backup-catalog.html');}
 }
 const prev=document.querySelector('#catPrev'),next=document.querySelector('#catNext');
 function categoryIcon(name){
@@ -801,7 +807,7 @@ const roundMoney=n=>Math.round((n+Number.EPSILON)*100)/100;
 function comboProducts(promo){
  if(!promo||promo.enabled!==true||String(promo.first)===String(promo.second))return null;
  const a=items.find(p=>String(p.id)===String(promo.first)),b=items.find(p=>String(p.id)===String(promo.second)),amount=Number(promo.price);
- if(!a||!b||!a.in_stock||!b.in_stock||discounted(a)||discounted(b)||!Number.isFinite(amount)||amount<=0||amount>=Number(a.price)+Number(b.price))return null;
+ if(!a||!b||spQuoteOnly(a)||spQuoteOnly(b)||!a.in_stock||!b.in_stock||discounted(a)||discounted(b)||!Number.isFinite(amount)||amount<=0||amount>=Number(a.price)+Number(b.price))return null;
  return {id:promo.id,a,b,amount,saving:roundMoney(Number(a.price)+Number(b.price)-amount)};
 }
 function activeCombos(){return normalizeCombos(promotions.combo).map(comboProducts).filter(Boolean)}
@@ -950,20 +956,20 @@ function openDetails(p){
  detailProduct=p;const box=$('#detailBody');box.replaceChildren();$('#detailTitle').textContent=p.name;
  box.append(spProductHero(p,true));
  if(spYearEndEligible(p))box.append(spYearEndBadge());
- const detailPrice=el('div','price',price(currentPrice(p)));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
+ const detailPrice=el('div','price',spDisplayPrice(p));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
  spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailRestock').textContent=restock.has(String(p.id))?'Remove restock alert':'Notify me when in stock';
- $('#detailOrder').href=needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
- $('#reviewStatus').textContent='';$('#reviewForm').reset();$('#productDialog').showModal();trackEvent('product_view',String(p.id));loadProductReviews(p);
+ $('#detailOrder').textContent=spQuoteOnly(p)?'Ask Best Price':tr('order');$('#detailOrder').href=spQuoteOnly(p)?contactUrl(spQuoteMessage(p)):needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
+ $('#reviewStatus').textContent='';$('#reviewForm').reset();$('#reviewForm').hidden=spQuoteOnly(p);$('#productDialog').showModal();if(spQuoteOnly(p)){$('#reviewsList').replaceChildren(el('p','muted','Contact the shop for model-specific pricing.'));}else{trackEvent('product_view',String(p.id));loadProductReviews(p);}
 }
-function refreshOpenDetail(){if(!detailProduct||!$('#productDialog').open||!$('#detailCurrentPrice'))return;const p=items.find(x=>String(x.id)===String(detailProduct.id));if(!p){$('#productDialog').close();return}detailProduct=p;$('#detailCurrentPrice').textContent=price(currentPrice(p));spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailOrder').href=needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));}
+function refreshOpenDetail(){if(!detailProduct||!$('#productDialog').open||!$('#detailCurrentPrice'))return;const p=items.find(x=>String(x.id)===String(detailProduct.id));if(!p){$('#productDialog').close();return}detailProduct=p;$('#detailCurrentPrice').textContent=spDisplayPrice(p);spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailOrder').textContent=spQuoteOnly(p)?'Ask Best Price':tr('order');$('#detailOrder').href=spQuoteOnly(p)?contactUrl(spQuoteMessage(p)):needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));}
 $('#detailClose').onclick=()=>$('#productDialog').close();
 $('#detailAdd').onclick=()=>{if(detailProduct)spCartAction(detailProduct);};
 $('#detailShare').onclick=()=>detailProduct&&shareProduct(detailProduct);
 $('#detailRestock').onclick=()=>detailProduct&&restockToggle(detailProduct);
 function directProductMessage(p){return 'Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.';}
-$('#detailOrder').onclick=e=>{if(!detailProduct)return;if(needsPhoneModel(detailProduct)){e.preventDefault();openGlassOrder([{p:detailProduct,q:1}],directProductMessage(detailProduct),String(detailProduct.id));}else if(detailProduct.in_stock){e.preventDefault();spOpenRequest('order',directProductMessage(detailProduct))}else trackEvent('whatsapp_click',String(detailProduct.id));};
+$('#detailOrder').onclick=e=>{if(!detailProduct||spQuoteOnly(detailProduct))return;if(needsPhoneModel(detailProduct)){e.preventDefault();openGlassOrder([{p:detailProduct,q:1}],directProductMessage(detailProduct),String(detailProduct.id));}else if(detailProduct.in_stock){e.preventDefault();spOpenRequest('order',directProductMessage(detailProduct))}else trackEvent('whatsapp_click',String(detailProduct.id));};
 async function loadProductReviews(p){const out=$('#reviewsList');out.replaceChildren(el('p','muted','Loading reviews…'));try{const {data,error}=await db.from('store_reviews').select('display_name,rating,body').eq('product_id',String(p.id)).eq('approved',true).order('created_at',{ascending:false}).limit(30);if(error)throw error;if(detailProduct!==p)return;out.replaceChildren();if(!data.length)out.append(el('p','muted','No published reviews yet.'));for(const r of data){const row=el('div','review-line');row.append(el('strong','',r.display_name+' · '+r.rating+'/5'),el('p','',r.body));out.append(row)}}catch{if(detailProduct===p)out.replaceChildren(el('p','muted','Reviews currently unavailable.'))}}
-$('#reviewForm').onsubmit=async e=>{e.preventDefault();if(!detailProduct)return;const p=detailProduct,b=$('#reviewSubmit');b.disabled=true;try{const display_name=$('#reviewName').value.trim(),body=$('#reviewBody').value.trim();if(!display_name||!body)throw Error('Enter your display name and review.');const {error}=await db.from('store_reviews').insert({product_id:String(p.id),display_name,rating:Number($('#reviewRating').value),body});if(error)throw error;$('#reviewForm').reset();$('#reviewStatus').textContent='Review submitted for owner approval.'}catch(e){$('#reviewStatus').textContent='Could not submit: '+e.message}finally{b.disabled=false}};
+$('#reviewForm').onsubmit=async e=>{e.preventDefault();if(!detailProduct)return;const p=detailProduct,b=$('#reviewSubmit');if(spQuoteOnly(p))return;b.disabled=true;try{const display_name=$('#reviewName').value.trim(),body=$('#reviewBody').value.trim();if(!display_name||!body)throw Error('Enter your display name and review.');const {error}=await db.from('store_reviews').insert({product_id:String(p.id),display_name,rating:Number($('#reviewRating').value),body});if(error)throw error;$('#reviewForm').reset();$('#reviewStatus').textContent='Review submitted for owner approval.'}catch(e){$('#reviewStatus').textContent='Could not submit: '+e.message}finally{b.disabled=false}};
 let language=readLocal('sp_language_v1','en');
 const labels={en:{shop:'Shop by category',products:'Explore products',all:'View all',search:'Search products, models, accessories…',install:'↓ Install Store App',repair:'🛠 Book mobile repair',new:'New arrivals',save:'♡ Saved',details:'Details',add:'+ Add to cart',order:'WhatsApp order',ask:'Ask availability',stock:'✓ In stock',out:'Out of stock'},te:{shop:'కేటగిరీలు',products:'ప్రొడక్ట్స్ చూడండి',all:'అన్నీ చూడండి',search:'ప్రొడక్ట్స్, మోడల్స్ వెతకండి…',install:'↓ స్టోర్ యాప్ ఇన్‌స్టాల్',repair:'🛠 మొబైల్ రిపేర్ బుకింగ్',new:'కొత్త ప్రొడక్ట్స్',save:'♡ సేవ్ చేసినవి',details:'వివరాలు',add:'+ కార్ట్‌లో చేర్చండి',order:'వాట్సాప్ ఆర్డర్',ask:'స్టాక్ అడగండి',stock:'✓ స్టాక్ ఉంది',out:'స్టాక్ లేదు'}};
 const tr=k=>(labels[language]||labels.en)[k]||k;
@@ -1165,7 +1171,7 @@ function spRenderTrending(){
  $('#spTrending').hidden=!rows.length;
  const sig=JSON.stringify([language,rows.map(p=>[p.id,p.name,p.photo_path,currentPrice(p)])]);if(sig===spTrendingSignature)return;
  spTrendingSignature=sig;const track=$('#spTrendingTrack');track.replaceChildren();
- for(const p of rows){const card=el('article','growth-product');if(p.photo_path){const img=el('img');img.loading='lazy';img.decoding='async';img.src=photoUrl(p);img.alt=p.name;img.onerror=()=>img.remove();card.append(img)}const b=el('button','secondary',spB('View product','చూడండి'));b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id));if(fresh)openDetails(fresh)};card.append(el('h3','',p.name),el('p','',price(currentPrice(p))),b);track.append(card)}
+ for(const p of rows){const card=el('article','growth-product');if(p.photo_path){const img=el('img');img.loading='lazy';img.decoding='async';img.src=photoUrl(p);img.alt=p.name;img.onerror=()=>img.remove();card.append(img)}const b=el('button','secondary',spB('View product','చూడండి'));b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id));if(fresh)openDetails(fresh)};card.append(el('h3','',p.name),el('p','',spDisplayPrice(p)),b);track.append(card)}
 }
 async function spLoadTrending(){if(!db||!catalogReady||spTrendingBusy||!spPollAllowed('trending'))return;spTrendingBusy=true;try{const {data,error}=await db.rpc('sp_public_trending_products');if(error)throw error;spTrendingRows=Array.isArray(data)?data:[];spRenderTrending()}catch{spTrendingRows=[];spRenderTrending()}finally{spTrendingBusy=false}}
 setInterval(()=>{spRenderDaily();spRenderTrending()},1000);
@@ -1229,7 +1235,7 @@ $('#spRequestShare').onclick=async()=>{const r=spRequest;if(!r?.fullMessage||!sh
 
 applyTheme();applyLanguage();spGrowthLanguage();
 let catalogRefreshing=false;
-async function refreshStock(){if(!catalogReady||catalogRefreshing||!db||!spPollAllowed('stock'))return;catalogRefreshing=true;try{const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(!error&&Array.isArray(data)&&JSON.stringify(data)!==JSON.stringify(items)){items=data;if(selectedCategory&&!items.some(p=>p.category===selectedCategory))selectedCategory='';buildCategories();render();checkRestock();}}catch{}finally{catalogRefreshing=false}}
+async function refreshStock(){if(!catalogReady||catalogRefreshing||!db||!spPollAllowed('stock'))return;catalogRefreshing=true;try{const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(!error&&Array.isArray(data)&&JSON.stringify(spCatalogWithQuote(data))!==JSON.stringify(items)){items=spCatalogWithQuote(data);if(selectedCategory&&!items.some(p=>p.category===selectedCategory))selectedCategory='';buildCategories();render();checkRestock();}}catch{}finally{catalogRefreshing=false}}
 setInterval(refreshStock,60000);
 window.addEventListener('focus',()=>{refreshStock();refreshSale();spLoadDeals()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock()});
