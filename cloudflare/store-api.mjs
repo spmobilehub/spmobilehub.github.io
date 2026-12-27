@@ -1,5 +1,6 @@
 // Store D1 preview API. No client-supplied SQL, private tables never exposed to guests.
 import { auth, publicProduct } from './admin-api.mjs';
+import { pushRpc, notifyNewRequest } from './push.mjs';
 import { isTrustedStoreOrigin } from './store-cors.mjs';
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const bad=(message,status=400)=>Object.assign(new Error(message),{status});
@@ -75,14 +76,14 @@ function requestValues(v,manual){
  return [v.id,v.kind,v.customer_name.trim(),v.phone,v.details.trim(),manual?'manual':'website',manual&&iso(v.created_at)?toISO(v.created_at):now(),'new',0,null];
 }
 const requestInsert='INSERT INTO sp_customer_requests(id,kind,customer_name,phone,details,source,created_at,status,paid_amount,paid_at) VALUES(?,?,?,?,?,?,?,?,?,?)';
-async function submitRequest(db,p,upi){
+async function submitRequest(db,p,upi,onNew){
  const v={id:p.p_id,kind:upi?'order':p.p_kind,customer_name:p.p_customer_name,phone:p.p_phone,details:p.p_details};
  const vals=requestValues(v,false);
  const prev=await first(db,'SELECT kind,customer_name,phone,details FROM sp_customer_requests WHERE id=?',v.id);
  if(prev){assert(prev.kind===v.kind&&prev.customer_name===vals[2]&&prev.phone===vals[3]&&prev.details===vals[4],'Request ID already used');if(upi){const proof=await first(db,'SELECT claimed_amount,utr FROM sp_upi_payment_proofs WHERE request_id=?',v.id);assert(proof&&Number(proof.claimed_amount)===p.p_amount&&proof.utr===p.p_utr,'Payment proof differs; contact the shop')}return success(v.id)}
- if(!upi){await run(db,requestInsert,...vals);return success(v.id)}
+ if(!upi){await run(db,requestInsert,...vals);onNew(v.kind,v.id);return success(v.id)}
  assert(num(p.p_amount,.01)&&/^[A-Z0-9]{6,40}$/.test(p.p_utr||'')&&typeof p.p_screenshot==='string'&&p.p_screenshot.length<=850000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(p.p_screenshot),'Check UPI amount, UTR and compressed screenshot');
- await db.batch([sql(db,requestInsert,...vals),sql(db,'INSERT INTO sp_upi_payment_proofs(request_id,claimed_amount,utr,screenshot,submitted_at) VALUES(?,?,?,?,?)',v.id,p.p_amount,p.p_utr,p.p_screenshot,now())]);return success(v.id)
+ await db.batch([sql(db,requestInsert,...vals),sql(db,'INSERT INTO sp_upi_payment_proofs(request_id,claimed_amount,utr,screenshot,submitted_at) VALUES(?,?,?,?,?)',v.id,p.p_amount,p.p_utr,p.p_screenshot,now())]);onNew(v.kind,v.id);return success(v.id)
 }
 async function mutateTable(db,q,owner,req,e){
  const t=q.table,v=q.values||{},op=q.op,id=eq(q,pk[t]||'id');
@@ -139,12 +140,12 @@ async function mutateTable(db,q,owner,req,e){
  }
  throw bad('Unsupported change');
 }
-async function rpc(db,q,owner,req,e){
+async function rpc(db,q,owner,req,e,onNew){
  const p=q.params||{},name=q.name;
  if(name==='store_customer_feedback_summary')return success(await all(db,'SELECT COUNT(*) review_count,COALESCE(AVG(rating),0) average_rating FROM store_customer_feedback WHERE approved=1'));
  if(name==='sp_public_trending_products')return success(await all(db,"SELECT product_id,COUNT(*) event_count FROM store_events WHERE event_type='product_view' AND product_id IS NOT NULL GROUP BY product_id ORDER BY event_count DESC LIMIT 8"));
  if(name==='sp_public_visitor_count')return success((await first(db,'SELECT COUNT(*) n FROM sp_customer_visits_v1 v WHERE NOT EXISTS (SELECT 1 FROM sp_excluded_visitor_browsers_v1 x WHERE x.browser_id=v.browser_id)')).n);
- if(name==='sp_submit_customer_request'||name==='sp_submit_upi_order'){await publicLimit(db,req,e,'orders',12);return submitRequest(db,p,name==='sp_submit_upi_order')}
+ if(name==='sp_submit_customer_request'||name==='sp_submit_upi_order'){await publicLimit(db,req,e,'orders',12);return submitRequest(db,p,name==='sp_submit_upi_order',onNew)}
  if(name==='sp_record_customer_visit_v1'){
   assert(uuid(p.p_browser_id)&&uuid(p.p_visit_id));if(await excluded(db,p.p_browser_id))return success(true);await publicLimit(db,req,e,'visits',40);
   await run(db,'INSERT INTO sp_customer_visits_v1(visit_id,browser_id,visited_at) VALUES(?,?,?) ON CONFLICT(visit_id) DO NOTHING',p.p_visit_id,p.p_browser_id,now());return success(true);
@@ -155,6 +156,7 @@ async function rpc(db,q,owner,req,e){
   const row=await first(db,'UPDATE sp_customer_visits_v1 SET '+(city?'visitor_city':'customer_name')+'=? WHERE visit_id=? AND browser_id=? RETURNING visit_id',value.trim(),p.p_visit_id,p.p_browser_id);return success(!!row);
  }
  if(!owner)throw bad('Owner access required',403);
+ if(['sp_push_key','sp_push_enable','sp_push_disable','sp_push_test'].includes(name))return success(await pushRpc(db,name,p));
  if(name==='store_event_summary')return success(await all(db,'SELECT event_type,product_id,COUNT(*) event_count FROM store_events GROUP BY event_type,product_id'));
  if(name==='sp_monthly_request_summary'){
   assert(/^\d{4}-\d{2}-01$/.test(p.p_month||'')&&iso(p.p_month));const [y,m]=p.p_month.split('-').map(Number);assert(m>=1&&m<=12);
@@ -167,7 +169,7 @@ async function rpc(db,q,owner,req,e){
  if(name==='sp_admin_exclude_visitor_browser_v1'){assert(uuid(p.p_browser_id));await run(db,'INSERT INTO sp_excluded_visitor_browsers_v1(browser_id,excluded_at) VALUES(?,?) ON CONFLICT(browser_id) DO NOTHING',p.p_browser_id,now());return success(true)}
  throw bad('Unknown action',404);
 }
-export async function handleStore(req,e,seedOnce){
+export async function handleStore(req,e,seedOnce,ctx){
  if(req.method!=='POST')return json({error:'Method not allowed'},405);
  if(!isTrustedStoreOrigin(req))return json({error:'Cross-origin requests are not allowed'},403);
  try{
@@ -176,6 +178,7 @@ export async function handleStore(req,e,seedOnce){
   const q=JSON.parse(raw);assert(q&&typeof q==='object');if(q.owner&&!owner)throw bad('Sign in to continue',401);
   if(q.op==='session')return json(owner?success({id:'cloudflare-owner',email:'Cloudflare owner'}):{data:null,error:'Sign in to continue'},owner?200:401);
   if(q.table==='products')await seedOnce(e.DB);
-  const out=q.op==='rpc'?await rpc(e.DB,q,owner,req,e):q.op==='select'?await readTable(e.DB,q,owner):await mutateTable(e.DB,q,owner,req,e);return json(out);
+  const onNew=(kind,id)=>{const pending=notifyNewRequest(e,kind,id).catch(()=>{});if(ctx?.waitUntil)ctx.waitUntil(pending)};
+  const out=q.op==='rpc'?await rpc(e.DB,q,owner,req,e,onNew):q.op==='select'?await readTable(e.DB,q,owner):await mutateTable(e.DB,q,owner,req,e);return json(out);
  }catch(err){if(err.status)return json({error:err.message},err.status);if(err instanceof SyntaxError)return json({error:'Invalid JSON'},400);console.error('D1 store operation failed');return json({error:'Could not complete database operation'},503)}
 }
