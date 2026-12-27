@@ -283,9 +283,9 @@
 </section>
 
 <section id="customerReviews" class="sp-review-section" aria-labelledby="spReviewTitle">
-<div class="sp-review-heading"><div><h2 id="spReviewTitle">Customer Reviews</h2><p id="spReviewSubtitle">Share your experience with our store.</p></div><button type="button" id="spWriteReview">Write a review</button></div>
+<div class="sp-review-heading"><div><h2 id="spReviewTitle">Customer Reviews</h2><p id="spReviewSubtitle">Share your experience with our store.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="spWriteReview">Write a review</button><button type="button" class="secondary" id="spReviewRefresh">Refresh</button></div></div>
 <div id="spReviewSummary" class="sp-review-summary" hidden><strong class="sp-review-score" id="spReviewAverage"></strong><span class="sp-review-stars" id="spReviewStars" aria-hidden="true"></span><span class="sp-review-count" id="spReviewCount"></span></div>
-<p id="spReviewListStatus" class="sp-review-empty" role="status">Loading reviews…</p><div id="spReviewCards" class="sp-review-list" tabindex="0" aria-label="Published customer reviews"></div>
+<p id="spReviewListStatus" class="sp-review-empty" role="status">Loading reviews…</p><p id="spReviewSentNote" class="growth-note" role="status" hidden></p><div id="spReviewCards" class="sp-review-list" tabindex="0" aria-label="Published customer reviews"></div>
 </section><section class="contact-card" id="contact"><div><h2>Need help finding an accessory?</h2><p>Tell us your phone model. We'll help you find the right product.</p><p>Gandhi Chowk Road, beside Surya Driving School, Rajanna Sircilla.</p></div><div class="contact-actions"><a class="btn whatsapp" href="https://wa.me/919705508587" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Parameswara+Cell+Point+Gandhi+Chowk+Road+Rajanna+Sircilla+Telangana" target="_blank" rel="noopener noreferrer">Shop location</a></div></section>
 </main><dialog id="spGoogleAccount" aria-labelledby="spGoogleTitle">
 <div class="cart-head"><h2 id="spGoogleTitle">Customer account</h2><button id="spGoogleClose" class="secondary" type="button" aria-label="Close account">✕</button></div>
@@ -312,14 +312,20 @@
  const apiBase=location.origin==='https://spmobilehub.github.io'?'https://spmobilehub-github-io.kingofgajula.workers.dev':location.origin;
  const previewOnly=new URLSearchParams(location.search).get('preview')==='1';
  let token=null;
- const browserId=()=>{try{let id=localStorage.getItem('sp_visitor_browser_v1');if(!/^[0-9a-f-]{36}$/i.test(id||'')){id=crypto.randomUUID();localStorage.setItem('sp_visitor_browser_v1',id)}return id}catch{return null}};
+ const validId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||'');
+ const newId=()=>{if(typeof crypto.randomUUID==='function')return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};
+ const browserId=()=>{try{let id=localStorage.getItem('sp_visitor_browser_v1');if(!validId(id)){id=newId();localStorage.setItem('sp_visitor_browser_v1',id)}return id}catch{return null}};
  async function call(path,method='POST',payload){
   try{
    const headers={'content-type':'application/json'};if(ownerPage&&token)headers.authorization='Bearer '+token;
-   const response=await fetch(new URL(path,apiBase),{method,headers,credentials:'omit',cache:'no-store',...(payload===undefined?{}:{body:JSON.stringify(payload)})});
-   const result=await response.json();if(!response.ok||result.error){if(response.status===401&&path!=='/api/admin/login')token=null;throw Error(result.error?.message||result.error||'Database request failed')}
-   return result;
-  }catch(e){return {data:null,error:{message:e.message||'Connection unavailable'}}}
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+   try{
+    const response=await fetch(new URL(path,apiBase),{method,headers,credentials:'omit',cache:'no-store',signal:controller.signal,...(payload===undefined?{}:{body:JSON.stringify(payload)})});
+    let result;try{result=await response.json()}catch{throw Error('Store service returned an unexpected response. Please try again.')}
+    if(!response.ok||result.error){if(response.status===401&&path!=='/api/admin/login')token=null;throw Error(result.error?.message||result.error||'Database request failed')}
+    return result;
+   }finally{clearTimeout(timeout)}
+  }catch(e){return {data:null,error:{message:e.name==='AbortError'?'Store connection timed out. Please try again.':e.message||'Connection unavailable'}}}
  }
  const request=q=>{if(previewOnly&&!ownerPage&&((q.op==='insert'&&q.table==='store_events')||(q.op==='rpc'&&['sp_record_customer_visit_v1','sp_share_visitor_city_v1','sp_share_visitor_name_v1'].includes(q.name))))return Promise.resolve({data:true,error:null});return call('/api/d1-store','POST',{...q,owner:ownerPage,browserId:browserId()});};
  class Query{
@@ -344,7 +350,7 @@
   async getUser(){if(!token)return{data:{user:null},error:null};const r=await request({op:'session'});return{data:{user:r.data||null},error:r.error}},
   async signOut(){token=null;return{error:null}}
  };
- window.spD1={createClient:()=>({from:t=>new Query(t),rpc:(name,params)=>request({op:'rpc',name,params}),auth}),saveProduct:async p=>call('/api/admin/products','PUT',p),savePhoto:async p=>call('/api/admin/product-photo','PUT',p),browserId,request,photoUrl:p=>{const path=p.photo||('./product-images/'+encodeURIComponent(p.photo_path||'')+'.webp');return path.startsWith('/api/images/')?new URL(path,apiBase).href:path;}};
+ window.spD1={createClient:()=>({from:t=>new Query(t),rpc:(name,params)=>request({op:'rpc',name,params}),auth}),saveProduct:async p=>call('/api/admin/products','PUT',p),savePhoto:async p=>call('/api/admin/product-photo','PUT',p),browserId,newId,validId,previewOnly,request,photoUrl:p=>{const path=p.photo||('./product-images/'+encodeURIComponent(p.photo_path||'')+'.webp');return path.startsWith('/api/images/')?new URL(path,apiBase).href:path;}};
  window.STORE_CONFIG={url:apiBase,key:'d1',whatsapp:'919705508587'};
 })();</script><script>// Owner settings: enable only after setting a genuine offer and fixed start/end dates.
 // Empty productNames applies to every in-stock product. No database prices are changed.
@@ -533,7 +539,13 @@ function updateCart(){
  const controls=el('div','quantity');for(const [label,delta] of [['−',-1],['+',1]]){const b=el('button','',label);b.setAttribute('aria-label',(delta<0?'Decrease ':'Increase ')+p.name);b.disabled=delta>0&&(!p.in_stock||q>=99);b.onclick=()=>{cart[id]=q+delta;if(cart[id]<=0)delete cart[id];saveLocal('sp_cart_v1',cart);updateCart()};controls.append(b);if(delta<0)controls.append(el('strong','',String(q)))}
  line.append(desc,controls);lines.append(line);count+=q;if(p.in_stock){total+=currentPrice(p)*q;entries.push({p,q});orderLines.push(p.name+' × '+q+' — '+price(currentPrice(p)*q))}
  }
- total=roundMoney(total);const deal=promoSavings(entries,total);$('#couponStatus').textContent=deal.discount>0?deal.label+' − '+price(deal.discount)+(appliedCode&&deal.comboWins?' (better than coupon)':''):appliedCode?'Coupon not applicable to this cart.':'';if(deal.discount>0){orderLines.push(deal.label+' — −'+price(deal.discount));total=roundMoney(total-deal.discount)}saveLocal('sp_cart_v1',cart);document.querySelectorAll('.cart-count').forEach(x=>x.textContent=count);$('#cartTotal').textContent=price(total);
+ total=roundMoney(total);const firstRequested=spFirstClaim,deal=promoSavings(entries,total,firstRequested?'':appliedCode);
+ if(firstRequested){
+  const potential=roundMoney(deal.subtotal*.1);
+  $('#couponStatus').textContent=spB('FIRST10 request saved.','FIRST10 ఆఫర్ రిక్వెస్ట్ సేవ్ అయింది.');
+  $('#spFirstCartNote').textContent=potential>deal.discount?spB('Potential first-order saving: '+price(potential)+' + ₹10 cashback after completion. Estimated total if eligible: '+price(roundMoney(total-potential))+'. Shop verifies eligibility; the payable total below is unchanged until verified.','అర్హత ఉంటే మొదటి ఆర్డర్‌పై '+price(potential)+' ఆదా + ఆర్డర్ పూర్తయ్యాక ₹10 క్యాష్‌బ్యాక్. షాప్ నిర్ధారించే వరకు కింద మొత్తం మారదు.'):spB('FIRST10 requested. Existing sale/combo prices are not combined with another discount. The shop verifies first-order eligibility and ₹10 cashback.','FIRST10 రిక్వెస్ట్ సేవ్ అయింది. ప్రస్తుత ఆఫర్ ధరలపై మరో డిస్కౌంట్ కలపబడదు. షాప్ అర్హత, ₹10 క్యాష్‌బ్యాక్ నిర్ధారిస్తుంది.');
+ }else $('#couponStatus').textContent=deal.discount>0?deal.label+' − '+price(deal.discount)+(appliedCode&&deal.comboWins?' (better than coupon)':''):appliedCode?(deal.subtotal<=0?'Existing sale prices cannot be combined with this coupon.':'Coupon not applicable to this cart.'):'';
+ if(deal.discount>0){orderLines.push(deal.label+' — −'+price(deal.discount));total=roundMoney(total-deal.discount)}saveLocal('sp_cart_v1',cart);document.querySelectorAll('.cart-count').forEach(x=>x.textContent=count);$('#cartTotal').textContent=price(total);
  if(!count)lines.append(el('p','muted','Your cart is empty. Browse the catalog to add products.'));
  const order=$('#cartOrder'),hasOrder=orderLines.length>0;order.hidden=!hasOrder;$('#cartDeliveryFields').hidden=!hasOrder;
  updateDeliveryFields();spSyncCartButtons();
@@ -730,8 +742,12 @@ function renderPromotions(){
 function updateComboArrows(){const track=$('#comboTrack');$('#comboPrev').disabled=track.scrollLeft<=2;$('#comboNext').disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2}
 function moveCombo(direction){const track=$('#comboTrack'),card=track.firstElementChild;if(card)track.scrollBy({left:direction*(card.getBoundingClientRect().width+12),behavior:'smooth'})}
 $('#comboPrev').onclick=()=>moveCombo(-1);$('#comboNext').onclick=()=>moveCombo(1);$('#comboTrack').addEventListener('scroll',updateComboArrows,{passive:true});window.addEventListener('resize',updateComboArrows);
-$('#applyCoupon').onclick=()=>{appliedCode=$('#couponEntry').value.trim().toUpperCase();updateCart()};
-$('#removeCoupon').onclick=()=>{appliedCode='';$('#couponEntry').value='';updateCart()};
+function setFirstOffer(claimed){
+ spFirstClaim=claimed;saveLocal('sp_first_claim_v1',claimed);
+ if(claimed){appliedCode='';$('#couponEntry').value='FIRST10'}else if($('#couponEntry').value.trim().toUpperCase()==='FIRST10')$('#couponEntry').value='';
+}
+$('#applyCoupon').onclick=()=>{const code=$('#couponEntry').value.trim().toUpperCase();setFirstOffer(code==='FIRST10');appliedCode=code==='FIRST10'?'':code;updateCart()};
+$('#removeCoupon').onclick=()=>{setFirstOffer(false);appliedCode='';$('#couponEntry').value='';updateCart()};
 let promoLoading=false;
 async function refreshPromotions(){
  if(!db||!catalogReady||promoLoading||!spPollAllowed('promotions'))return;promoLoading=true;
@@ -889,13 +905,15 @@ $('#languageToggle').onclick=()=>{language=language==='te'?'en':'te';saveLocal('
 const spReviewWords={
 en:{title:'Customer Reviews',subtitle:'Share your experience with our store.',write:'Write a review',heading:'Write a customer review',name:'Display name (public)',rating:'Your rating',experience:'Experience',body:'Your review',privacy:'Your name and review will be public after shop-owner approval. Do not include phone numbers or private details.',submit:'Submit review',loading:'Loading reviews…',empty:'No published reviews yet. Be the first to review our store!',unavailable:'Reviews are currently unavailable. Please try again later.',success:'Thank you! Your review was submitted for shop-owner approval.',error:'Could not submit your review. Please try again later.',invalid:'Enter your name, rating and review.',sending:'Submitting…',count:n=>n+' '+(n===1?'review':'reviews'),types:['Shopping','Mobile repair','Delivery','Other']},
 te:{title:'కస్టమర్ రివ్యూలు',subtitle:'మా స్టోర్‌తో మీ అనుభవాన్ని పంచుకోండి.',write:'రివ్యూ రాయండి',heading:'మీ రివ్యూ రాయండి',name:'మీ పేరు (పబ్లిక్)',rating:'మీ రేటింగ్',experience:'సేవ రకం',body:'మీ అభిప్రాయం',privacy:'షాప్ యజమాని ఆమోదించిన తర్వాత మీ పేరు, రివ్యూ అందరికీ కనిపిస్తాయి. ఫోన్ నంబర్లు లేదా వ్యక్తిగత వివరాలు రాయవద్దు.',submit:'రివ్యూ పంపండి',loading:'రివ్యూలు లోడ్ అవుతున్నాయి…',empty:'ఇంకా రివ్యూలు లేవు. మొదటి రివ్యూ మీరే ఇవ్వండి!',unavailable:'ప్రస్తుతం రివ్యూలు అందుబాటులో లేవు. మళ్లీ ప్రయత్నించండి.',success:'ధన్యవాదాలు! మీ రివ్యూ ఆమోదం కోసం పంపబడింది.',error:'రివ్యూ పంపలేకపోయాము. మళ్లీ ప్రయత్నించండి.',invalid:'పేరు, రేటింగ్, అభిప్రాయం నమోదు చేయండి.',sending:'పంపుతున్నాము…',count:n=>n+' రివ్యూలు',types:['కొనుగోలు','మొబైల్ రిపేర్','డెలివరీ','ఇతర']}}
-let spReviewState='loading',spReviewData=[],spReviewStats=null,spReviewBusy=false,spReviewSendBusy=false,spReviewSubmitMessage='';
+let spReviewState='loading',spReviewData=[],spReviewStats=null,spReviewBusy=false,spReviewSendBusy=false,spReviewSubmitMessage='',spReviewSubmitError='';
+ const reviewRefresh=$('#spReviewRefresh');let spReviewSent=false;try{spReviewSent=sessionStorage.getItem('sp_review_submitted')==='1'}catch{}
 const spWords=()=>spReviewWords[language]||spReviewWords.en;
 function spApplyReviewLanguage(){
  const w=spWords(), ids={spReviewTitle:'title',spReviewSubtitle:'subtitle',spWriteReview:'write',spStoreReviewHeading:'heading',spReviewNameLabel:'name',spReviewRatingLabel:'rating',spReviewExperienceLabel:'experience',spReviewBodyLabel:'body',spReviewPrivacy:'privacy',spReviewJump:'title'};
  for(const [id,k] of Object.entries(ids)) $('#'+id).textContent=w[k];
  $('#spReviewSend').textContent=spReviewSendBusy?w.sending:w.submit;
- $('#spReviewSubmitStatus').textContent=spReviewSubmitMessage?w[spReviewSubmitMessage]:'';
+ $('#spReviewSubmitStatus').textContent=spReviewSubmitMessage?(w[spReviewSubmitMessage]+(spReviewSubmitMessage==='error'&&spReviewSubmitError?' '+spReviewSubmitError:'')):'';
+ reviewRefresh.textContent=spReviewBusy?w.loading:(language==='te'?'రిఫ్రెష్':'Refresh');reviewRefresh.disabled=spReviewBusy;
  [...$('#spStoreReviewType').options].forEach((o,i)=>o.textContent=w.types[i]);
  spRenderReviews();
 }
@@ -904,6 +922,7 @@ function spRenderReviews(){
  out.replaceChildren();
  msg.textContent=spReviewState==='ready'?(spReviewData.length?'':w.empty):w[spReviewState];
  msg.hidden=!msg.textContent;
+ const sent=$('#spReviewSentNote');sent.hidden=!spReviewSent;sent.textContent=language==='te'?'మీ రివ్యూ షాప్‌కు పంపబడింది. ఆమోదించిన రివ్యూలు ఇక్కడ స్వయంగా అప్డేట్ అవుతాయి.':'Your review was sent to the shop for approval. Published reviews update here automatically.';
  $('#spReviewSummary').hidden=!spReviewStats||!Number(spReviewStats.review_count);
  if(spReviewStats&&Number(spReviewStats.review_count)){
   const avg=Number(spReviewStats.average_rating);
@@ -921,7 +940,7 @@ function spRenderReviews(){
 async function spLoadReviews(){
  if(spReviewBusy)return;
  if(!db){spReviewState='unavailable';spRenderReviews();return}
- spReviewBusy=true;
+ spReviewBusy=true;reviewRefresh.disabled=true;reviewRefresh.textContent=spWords().loading;
  try{
   const [list,stats]=await Promise.all([
    db.from('store_customer_feedback').select('display_name,rating,body,experience,created_at').eq('approved',true).order('created_at',{ascending:false}).limit(30),
@@ -929,8 +948,8 @@ async function spLoadReviews(){
   ]);
   if(list.error)throw list.error;
   spReviewData=list.data||[];spReviewStats=stats.error?null:(Array.isArray(stats.data)?stats.data[0]:stats.data);spReviewState='ready';
- }catch{spReviewState='unavailable';spReviewData=[];spReviewStats=null}
- finally{spReviewBusy=false;spRenderReviews()}
+ }catch{spReviewState='unavailable'}
+ finally{spReviewBusy=false;reviewRefresh.disabled=false;reviewRefresh.textContent=language==='te'?'రిఫ్రెష్':'Refresh';spRenderReviews()}
 }
 $('#spWriteReview').onclick=()=>{if(!$('#spStoreReviewDialog').open)$('#spStoreReviewDialog').showModal()};
 $('#spReviewClose').onclick=()=>$('#spStoreReviewDialog').close();
@@ -938,16 +957,18 @@ $('#spStoreReviewForm').onsubmit=async e=>{
  e.preventDefault();if(spReviewSendBusy)return;
  const form=e.currentTarget,name=$('#spStoreReviewName').value.trim(),body=$('#spStoreReviewBody').value.trim(),rating=Number(new FormData(form).get('spStoreRating'));
  if(!name||!body||!Number.isInteger(rating)||rating<1||rating>5){spReviewSubmitMessage='invalid';spApplyReviewLanguage();return}
- spReviewSendBusy=true;$('#spReviewSend').disabled=true;spReviewSubmitMessage='sending';spApplyReviewLanguage();
+ spReviewSendBusy=true;$('#spReviewSend').disabled=true;spReviewSubmitMessage='sending';spReviewSubmitError='';spApplyReviewLanguage();
  try{
   if(!db)throw Error('Unavailable');
   const {error}=await db.from('store_customer_feedback').insert({display_name:name,rating,body,experience:$('#spStoreReviewType').value});
   if(error)throw error;
-  form.reset();spReviewSubmitMessage='success';
- }catch{spReviewSubmitMessage='error'}
+  form.reset();spReviewSubmitMessage='success';spReviewSent=true;try{sessionStorage.setItem('sp_review_submitted','1')}catch{}void spLoadReviews();
+ }catch(err){spReviewSubmitMessage='error';spReviewSubmitError=err?.message||''}
  finally{spReviewSendBusy=false;$('#spReviewSend').disabled=false;spApplyReviewLanguage()}
 };
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoadReviews()});
+reviewRefresh.onclick=spLoadReviews;
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)spLoadReviews()});
+ setInterval(()=>{if(!document.hidden&&catalogReady)spLoadReviews()},60000);
 
 let dark=readLocal('sp_dark_v1',false)===true;
 function applyTheme(){document.documentElement.classList.toggle('dark',dark);$('#themeToggle').textContent=dark?'☀ Light':'☾ Dark'}
@@ -962,7 +983,7 @@ let spIncomingReferral=readLocal('sp_referral_in_v1','');
 const spUrlReferral=(new URLSearchParams(location.search).get('ref')||'').toUpperCase();
 if(spReferralPattern.test(spUrlReferral)&&spUrlReferral!==spOwnReferral){spIncomingReferral=spUrlReferral;saveLocal('sp_referral_in_v1',spIncomingReferral)}
 if(!spReferralPattern.test(spIncomingReferral)||spIncomingReferral===spOwnReferral)spIncomingReferral='';
-let spFirstClaim=readLocal('sp_first_claim_v1',false)===true;
+let spFirstClaim=readLocal('sp_first_claim_v1',false)===true;if(spFirstClaim)$('#couponEntry').value='FIRST10';
 function spGrowthOrderMessage(msg){
  if(!/I would like to order|I am interested in|Tempered glass phone details/i.test(msg))return msg;
  if(spFirstClaim&&!msg.includes('FIRST10'))msg+='\nFirst order offer request: FIRST10 — 10% off + ₹10 cashback. Please verify first completed purchase and offer eligibility; no stacking.';
@@ -990,8 +1011,8 @@ function spGrowthLanguage(){
 }
 $('#spWelcomeOpen').onclick=()=>{$('#spWelcomeStatus').textContent=spFirstClaim?spB('Offer request will be included in your order.','ఆఫర్ మీ ఆర్డర్‌లో ఉంటుంది.'):'';$('#spWelcomeDialog').showModal()};
 $('#spWelcomeClose').onclick=()=>$('#spWelcomeDialog').close();
-$('#spFirstClear').onclick=()=>{spFirstClaim=false;saveLocal('sp_first_claim_v1',false);render()};
-$('#spWelcomeClaim').onclick=()=>{spFirstClaim=true;saveLocal('sp_first_claim_v1',true);$('#spWelcomeDialog').close();render();$('#catalog').scrollIntoView({behavior:'smooth'});toast(spB('FIRST10 added to your WhatsApp order request','FIRST10 మీ ఆర్డర్‌కు జోడించబడింది'))};
+$('#spFirstClear').onclick=()=>{setFirstOffer(false);render()};
+$('#spWelcomeClaim').onclick=()=>{setFirstOffer(true);$('#spWelcomeDialog').close();render();$('#catalog').scrollIntoView({behavior:'smooth'});toast(spB('FIRST10 added to your WhatsApp order request','FIRST10 మీ ఆర్డర్‌కు జోడించబడింది'))};
 $('#spReferOpen').onclick=()=>{
  const link=new URL(storeShareUrl);link.searchParams.set('ref',spOwnReferral);
  $('#spReferCode').textContent=spOwnReferral;$('#spReferLink').value=link.href;
@@ -1108,19 +1129,39 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSto
 
 search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit();spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id);if(p)openDetails(p)});</script><script>(function guestVisitors(){
  const $=id=>document.getElementById(id),db=window.spD1.createClient(),account=$('spGoogleAccount'),open=$('spGoogleOpen');
- const browserId=window.spD1.browserId();
- let visitId;try{visitId=sessionStorage.getItem('sp_d1_visit_id');if(!/^[0-9a-f-]{36}$/i.test(visitId||'')){visitId=crypto.randomUUID();sessionStorage.setItem('sp_d1_visit_id',visitId)}}catch{visitId=crypto.randomUUID()}
+ const browserId=window.spD1.browserId(),preview=window.spD1.previewOnly;
+ let visitId;try{visitId=sessionStorage.getItem('sp_d1_visit_id');if(!window.spD1.validId(visitId)){visitId=window.spD1.newId();sessionStorage.setItem('sp_d1_visit_id',visitId)}}catch{visitId=window.spD1.newId()}
  const own=()=>{try{return localStorage.getItem('sp_exclude_owner_browser_v1')==='1'}catch{return false}};
- let recorded=false;
- async function record(){if(own()||!browserId)return false;if(recorded)return true;const r=await db.rpc('sp_record_customer_visit_v1',{p_browser_id:browserId,p_visit_id:visitId});recorded=!r.error;return recorded}
- open.textContent='Guest profile';open.onclick=$('spGooglePrivacy').onclick=()=>account.showModal();$('spGoogleClose').onclick=()=>account.close();
- $('spGoogleLogin').hidden=true;$('spGoogleLogout').hidden=true;$('spGoogleStatus').textContent='Guest shopping. Name and city are optional.';
+ let recorded=false,pending=null,recordError='';
+ function disabledReason(){return preview?'Preview mode: no real visitor data is saved.':own()?'This device is excluded from visitor tracking by the shop owner.':!browserId?'Browser storage is disabled. Enable site storage to share your profile.':''}
+ async function record(){
+  const reason=disabledReason();if(reason){recordError=reason;return false}if(recorded)return true;if(pending)return pending;
+  pending=(async()=>{try{const r=await db.rpc('sp_record_customer_visit_v1',{p_browser_id:browserId,p_visit_id:visitId});recorded=!r.error&&r.data===true;recordError=recorded?'':r.error?.message||'The store did not confirm this visit.';return recorded}
+  catch(e){recordError=e?.message||'Connection unavailable';return false}finally{pending=null}})();return pending
+ }
+ open.textContent='Guest profile';open.onclick=$('spGooglePrivacy').onclick=()=>{updateProfileControls();account.showModal()};$('spGoogleClose').onclick=()=>account.close();
+ $('spGoogleLogin').hidden=true;$('spGoogleLogout').hidden=true;
  const form=document.createElement('form'),name=document.createElement('input'),save=document.createElement('button'),status=document.createElement('p');
- name.placeholder='Your first name (optional)';name.maxLength=80;name.required=true;save.textContent='Share name';save.type='submit';status.setAttribute('role','status');form.append(name,save,status);account.append(form);
- form.onsubmit=async ev=>{ev.preventDefault();save.disabled=true;try{if(!await record())throw Error('Visit not recorded');const r=await db.rpc('sp_share_visitor_name_v1',{p_browser_id:browserId,p_visit_id:visitId,p_name:name.value.trim()});if(r.error||!r.data)throw Error(r.error?.message||'Name not saved');status.textContent='Name shared with the shop.'}catch(e){status.textContent=e.message}finally{save.disabled=false}};
- const city=$('spVisitCityOffer'),cityButton=$('spVisitCityOpen');cityButton.hidden=own();cityButton.onclick=()=>{city.hidden=false;city.scrollIntoView({behavior:'smooth'});$('spVisitCityInput').focus()};
+ name.placeholder='Your first name (optional)';name.maxLength=80;name.required=true;name.autocomplete='given-name';save.textContent='Share name';save.type='submit';status.setAttribute('role','status');form.append(name,save,status);account.append(form);
+ const city=$('spVisitCityOffer'),cityButton=$('spVisitCityOpen');
+ function updateProfileControls(){
+  const reason=disabledReason();$('spGoogleStatus').textContent=reason||'Guest shopping. Name and city are optional.';
+  form.hidden=!!reason;cityButton.hidden=!!reason;if(reason)city.hidden=true;
+ }
+ async function shareProfile(key,value,output){
+  const reason=disabledReason();if(reason)throw Error(reason);
+  if(!value)throw Error('Enter a name or city to share.');
+  output.textContent='Saving…';if(!await record())throw Error('Could not record visit: '+recordError);
+  const args={p_browser_id:browserId,p_visit_id:visitId,[key==='name'?'p_name':'p_city']:value};
+  const r=await db.rpc(key==='name'?'sp_share_visitor_name_v1':'sp_share_visitor_city_v1',args);
+  if(r.error||r.data!==true)throw Error(r.error?.message||'The shop could not confirm the update. This device may be excluded.');
+ }
+ form.onsubmit=async ev=>{ev.preventDefault();save.disabled=true;try{await shareProfile('name',name.value.trim(),status);status.textContent='Name shared with the shop.'}catch(e){status.textContent=e.message}finally{save.disabled=false}};
+ cityButton.onclick=()=>{updateProfileControls();if(disabledReason())return;city.hidden=false;city.scrollIntoView({behavior:'smooth'});$('spVisitCityInput').focus()};
  $('spVisitCitySkip').onclick=()=>{city.hidden=true;try{sessionStorage.setItem('sp_d1_city_choice','skip')}catch{}};
- $('spVisitCityForm').onsubmit=async ev=>{ev.preventDefault();const b=$('spVisitCitySave');b.disabled=true;try{if(!await record())throw Error('Visit not recorded');const r=await db.rpc('sp_share_visitor_city_v1',{p_browser_id:browserId,p_visit_id:visitId,p_city:$('spVisitCityInput').value.trim()});if(r.error||!r.data)throw Error(r.error?.message||'City not saved');$('spVisitCityStatus').textContent='City shared.';city.hidden=true;try{sessionStorage.setItem('sp_d1_city_choice','shared')}catch{}}catch(e){$('spVisitCityStatus').textContent=e.message}finally{b.disabled=false}};
- let choice;try{choice=sessionStorage.getItem('sp_d1_city_choice')}catch{}if(!own()&&!choice)city.hidden=false;
+ $('spVisitCityForm').onsubmit=async ev=>{ev.preventDefault();const b=$('spVisitCitySave'),out=$('spVisitCityStatus');b.disabled=true;try{await shareProfile('city',$('spVisitCityInput').value.trim(),out);out.textContent='City shared.';city.hidden=true;try{sessionStorage.setItem('sp_d1_city_choice','shared')}catch{}}catch(e){out.textContent=e.message}finally{b.disabled=false}};
+ let choice;try{choice=sessionStorage.getItem('sp_d1_city_choice')}catch{}updateProfileControls();if(!disabledReason()&&!choice)city.hidden=false;
  void record();
-})();</script></body></html>
+ window.addEventListener('online',()=>{if(!recorded)void record()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateProfileControls();if(!recorded)void record()}});
+ })();</script></body></html>

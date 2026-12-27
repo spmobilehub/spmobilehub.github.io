@@ -404,14 +404,19 @@ async function loadInsights(){
  if(top.length){out.append(node('strong','Most viewed products'));for(const x of top)out.append(node('div',(rows.find(p=>String(p.id)===x.product_id)?.name||'Removed product')+' — '+x.event_count,'muted'))}
  }catch(e){out.replaceChildren(node('p','Analytics unavailable until database setup is complete.','muted'))}
 }
-async function loadReviewsAdmin(){
+let spAdminReviewLoading=false;
+ async function loadReviewsAdmin(){
+ if(!owner||spAdminReviewLoading)return;
+ spAdminReviewLoading=true;$('refreshReviews').disabled=true;
  const list=$('reviewAdminList');list.replaceChildren(node('p','Loading reviews…','muted'));
- try{const {data,error}=await db.from('store_reviews').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;list.replaceChildren();if(!data.length)list.append(node('p','No product reviews yet.','muted'));
- for(const r of data){const row=node('div','','line'),info=node('div','','grow');info.append(node('strong',(rows.find(p=>String(p.id)===r.product_id)?.name||'Removed product')),node('div',r.display_name+' · '+r.rating+' / 5 · '+(r.approved?'Published':'Pending'),'muted'),node('p',r.body));const b=node('button',r.approved?'Hide':'Approve','secondary');b.onclick=async()=>{if(!owner)return;b.disabled=true;const {error}=await db.from('store_reviews').update({approved:!r.approved}).eq('id',r.id);if(error){say(error.message);b.disabled=false}else await loadReviewsAdmin()};row.append(info,b);list.append(row)}
- const feedback=await db.from('store_customer_feedback').select('*').order('created_at',{ascending:false}).limit(100);if(feedback.error)throw feedback.error;
-  list.append(node('h3','Store feedback'));if(!feedback.data.length)list.append(node('p','No store feedback yet.','muted'));
-  for(const r of feedback.data){const row=node('div','','line'),info=node('div','','grow');info.append(node('strong',r.display_name+' · '+r.rating+' / 5'),node('p',r.experience+' · '+r.body),node('p',r.approved?'Published':'Pending','muted'));const b=node('button',r.approved?'Hide':'Approve','secondary');b.onclick=async()=>{b.disabled=true;const result=await db.from('store_customer_feedback').update({approved:!r.approved}).eq('id',r.id);if(result.error){say(result.error.message);b.disabled=false}else await loadReviewsAdmin()};row.append(info,b);list.append(row)}
-  }catch(e){list.replaceChildren(node('p','Reviews unavailable; check the database connection.','muted'))}
+ try{const {data,error}=await db.from('store_reviews').select('*').order('created_at',{ascending:false}).limit(100);list.replaceChildren();if(error)list.append(node('p','Product reviews unavailable: '+error.message,'muted'));else if(!data.length)list.append(node('p','No product reviews yet.','muted'));
+ for(const r of data||[]){const row=node('div','','line'),info=node('div','','grow');info.append(node('strong',(rows.find(p=>String(p.id)===r.product_id)?.name||'Removed product')),node('div',r.display_name+' · '+r.rating+' / 5 · '+(r.approved?'Published':'Pending'),'muted'),node('p',r.body));const b=node('button',r.approved?'Hide':'Approve','secondary');b.onclick=async()=>{if(!owner)return;b.disabled=true;const {error}=await db.from('store_reviews').update({approved:!r.approved}).eq('id',r.id);if(error){say(error.message);b.disabled=false}else await loadReviewsAdmin()};row.append(info,b);list.append(row)}
+ const feedback=await db.from('store_customer_feedback').select('*').order('created_at',{ascending:false}).limit(100);
+  if(!owner)return;
+  list.append(node('h3','Store feedback'));if(feedback.error)list.append(node('p','Store feedback unavailable: '+feedback.error.message,'muted'));else if(!feedback.data.length)list.append(node('p','No store feedback yet.','muted'));
+  for(const r of feedback.data||[]){const row=node('div','','line'),info=node('div','','grow');info.append(node('strong',r.display_name+' · '+r.rating+' / 5'),node('p',r.experience+' · '+r.body),node('p',r.approved?'Published':'Pending','muted'));const b=node('button',r.approved?'Hide':'Approve','secondary');b.onclick=async()=>{b.disabled=true;const result=await db.from('store_customer_feedback').update({approved:!r.approved}).eq('id',r.id);if(result.error){say(result.error.message);b.disabled=false}else await loadReviewsAdmin()};row.append(info,b);list.append(row)}
+  }catch(e){list.append(node('p','Reviews unavailable: '+(e.message||'check the database connection'),'muted'))}
+  finally{spAdminReviewLoading=false;$('refreshReviews').disabled=false}
 }
 $('refreshInsights').onclick=loadInsights;$('refreshReviews').onclick=loadReviewsAdmin;
 
@@ -609,7 +614,9 @@ function spAdminShowTab(tab,jump=true){
    if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
  }
 }
-for(const b of spAdminTabs)b.onclick=()=>spAdminShowTab(b.dataset.spAdminTab);
+for(const b of spAdminTabs)b.onclick=()=>{spAdminShowTab(b.dataset.spAdminTab);if(owner&&b.dataset.spAdminTab==='reviews')void loadReviewsAdmin();if(owner&&b.dataset.spAdminTab==='visitors')void spLoadVisitors()};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&owner){const tab=spAdminTabs.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.spAdminTab;if(tab==='reviews')void loadReviewsAdmin();if(tab==='visitors')void spLoadVisitors()}});
+ setInterval(()=>{if(!document.hidden&&owner){const tab=spAdminTabs.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.spAdminTab;if(tab==='reviews')void loadReviewsAdmin();if(tab==='visitors')void spLoadVisitors()}},60000);
 $('spAdminMenuJump').onclick=()=>$('spAdminQuickNav').scrollIntoView({behavior:'smooth',block:'start'});
 $('spQuickAddProduct').onclick=()=>{
  clear();$('spProductFormPanel').scrollIntoView({behavior:'smooth',block:'start'});
