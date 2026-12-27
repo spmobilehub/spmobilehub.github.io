@@ -465,10 +465,10 @@ let flashSales=[];
 const cfg=window.STORE_CONFIG, status=document.querySelector('#status'), grid=document.querySelector('#products'), search=document.querySelector('#search'), category=document.querySelector('#category');
 let items=[],selectedCategory="",catalogReady=false,savedOnly=false;
 // Model-specific price enquiry; never enters checkout.
-const spDisplayCombo={id:"display-combo-all-models",name:"Display Combo - All Models Available",category:"Mobile Displays",price:null,in_stock:true,photo_path:"sp-banner-v1-display-combo.webp",photo:"./product-images/display-combo.webp",description:"Display combo available for all models. Contact us with your mobile make and model for the best price.",created_at:"2026-12-27T06:48:00Z",sp_quote_only:true};
+const spDisplayComboLegacyId="display-combo-all-models",spDisplayComboRecordId="0b64f950-8796-44b9-9950-76fb62ea4d31";
 const spIsDisplayRecord=p=>String(p?.name||"").trim().toLowerCase()==="display combo - all models available";
 const spQuoteOnly=p=>p?.sp_quote_only===true||(p?.price!=null&&Number(p.price)===0&&(spIsDisplayRecord(p)||String(p.description||"").includes("Note: Price on enquiry.")));
-const spCatalogWithQuote=rows=>Array.isArray(rows)?(rows.some(spIsDisplayRecord)||rows.some(spQuoteOnly)?rows:[...rows,spDisplayCombo]):[spDisplayCombo];
+const spCatalogWithQuote=rows=>Array.isArray(rows)?rows:[];
 const spDisplayPrice=p=>spQuoteOnly(p)?"Best Price ****":price(currentPrice(p));
 const spQuoteMessage=p=>"Hello SP Mobile Hub Store! I would like the best price for "+p.name+". My mobile brand and model: ";
 const $=s=>document.querySelector(s);
@@ -1241,7 +1241,7 @@ setInterval(refreshStock,60000);
 window.addEventListener('focus',()=>{refreshStock();refreshSale();spLoadDeals()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStock()});
 
-search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit();spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id)||(id===spDisplayCombo.id?items.find(spIsDisplayRecord):null);if(p)openDetails(p)});</script><script>(function guestVisitors(){
+search.addEventListener("input",render);buildCategories();start().then(async()=>{spLoadReviews();if(!catalogReady)return;trackVisit();spLoadTrending();await spLoadDeals();checkRestock();await refreshPromotions();const id=new URLSearchParams(location.search).get("product");const p=items.find(p=>String(p.id)===id)||(id===spDisplayComboLegacyId?items.find(p=>String(p.id)===spDisplayComboRecordId):null);if(p)openDetails(p)});</script><script>(function guestVisitors(){
  const $=id=>document.getElementById(id),db=window.spD1.createClient(),account=$('spGoogleAccount'),open=$('spGoogleOpen');
  const browserId=window.spD1.browserId(),preview=window.spD1.previewOnly;
  let visitId;try{visitId=sessionStorage.getItem('sp_d1_visit_id');if(!window.spD1.validId(visitId)){visitId=window.spD1.newId();sessionStorage.setItem('sp_d1_visit_id',visitId)}}catch{visitId=window.spD1.newId()}
