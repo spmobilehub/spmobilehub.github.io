@@ -1,0 +1,25 @@
+name: Instagram Flash Sale Stories (verification)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sp-flash-story-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image renderer
+        run: python -m pip install 'Pillow>=11.1.0,<13'
+      - name: Verify current flash offers without publishing
+        env:
+          PUBLISH_STORIES: 'false'
+          INSTAGRAM_STORY_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_STORY_ACCESS_TOKEN }}
+        run: python .github/scripts/flash_stories.py
