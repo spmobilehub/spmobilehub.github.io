@@ -647,4 +647,75 @@ new MutationObserver(spFilterAdminProducts).observe($('list'),{childList:true,su
 spFilterAdminProducts();
 
 if(!window.spD1||cfg.url.includes('YOUR-PROJECT')||cfg.key.includes('YOUR-'))say('Database not connected yet. Follow the setup guide.');else{db=window.spD1.createClient(cfg.url,cfg.key);gate().catch(e=>say(e.message))}
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+<script>
+(function () {
+  const input = document.getElementById('spBulkBannerFiles');
+  if (!input) return;
+
+  const zipInput = document.createElement('input');
+  zipInput.type = 'file';
+  zipInput.accept = '.zip,application/zip';
+
+  const label = document.createElement('label');
+  label.textContent = 'Upload Product Photos ZIP';
+  label.style.cssText = 'display:block;margin:15px 0;font-weight:bold;color:#153c72';
+
+  label.appendChild(zipInput);
+  input.parentElement.after(label);
+
+  zipInput.addEventListener('change', async function () {
+    const status = document.getElementById('spBulkBannerStatus');
+    const button = document.getElementById('spBulkBannerUpload');
+
+    button.disabled = true;
+
+    try {
+      const file = zipInput.files[0];
+      if (!file) return;
+
+      if (file.size > 50 * 1024 * 1024)
+        throw new Error('ZIP exceeds 50 MB');
+
+      status.textContent = 'Extracting ZIP...';
+
+      const zip = await JSZip.loadAsync(file);
+      const transfer = new DataTransfer();
+
+      const entries = Object.values(zip.files).filter(entry =>
+        !entry.dir &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.png$/i
+          .test(entry.name.split('/').pop())
+      );
+
+      if (!entries.length || entries.length > 50)
+        throw new Error('Invalid number of PNG files');
+
+      for (const entry of entries) {
+        const name = entry.name.split('/').pop();
+        const blob = await entry.async('blob');
+
+        if (blob.size > 5 * 1024 * 1024)
+          throw new Error('Image exceeds 5 MB');
+
+        transfer.items.add(
+          new File([blob], name, { type: 'image/png' })
+        );
+      }
+
+      input.files = transfer.files;
+      input.dispatchEvent(new Event('change', {
+        bubbles: true
+      }));
+
+    } catch (error) {
+      status.textContent = 'ZIP Error: ' + error.message;
+    } finally {
+      zipInput.value = '';
+    }
+  });
+})();
+</script>
+</body></html>
