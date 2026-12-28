@@ -2,9 +2,14 @@ name: Instagram Flash Sale Stories (verification)
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_test:
+        description: 'Publish one active Flash Sale Story as a test'
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: sp-flash-story-verification
@@ -18,8 +23,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install image renderer
         run: python -m pip install 'Pillow>=11.1.0,<13'
-      - name: Verify current flash offers without publishing
+      - name: Verify or publish one test Story
         env:
-          PUBLISH_STORIES: 'false'
+          PUBLISH_STORIES: ${{ inputs.publish_test }}
+          GH_TOKEN: ${{ github.token }}
           INSTAGRAM_STORY_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_STORY_ACCESS_TOKEN }}
-        run: python .github/scripts/flash_stories.py
+        run: |
+          python - <<'PY'
+          import sys, os
+          sys.path.insert(0, ".github/scripts")
+          import flash_stories as f
+          if os.environ.get("PUBLISH_STORIES") == "true":
+              original = f.offers
+              import itertools
+              f.offers = lambda *args: itertools.islice(original(*args), 1)
+          f.main()
+          PY
