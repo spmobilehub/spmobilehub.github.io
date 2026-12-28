@@ -484,10 +484,11 @@ const cfg=window.STORE_CONFIG, status=document.querySelector('#status'), grid=do
 let items=[],selectedCategory="",catalogReady=false,savedOnly=false;
 // Model-specific price enquiry; never enters checkout.
 const spDisplayComboLegacyId="display-combo-all-models",spDisplayComboRecordId="0b64f950-8796-44b9-9950-76fb62ea4d31";
-const spIsDisplayRecord=p=>String(p?.name||"").trim().toLowerCase()==="display combo - all models available";
+const spIsDisplayRecord=p=>[spDisplayComboLegacyId,spDisplayComboRecordId].includes(String(p?.id||""))||String(p?.name||"").trim().toLowerCase()==="display combo - all models available";
 const spQuoteOnly=p=>p?.sp_quote_only===true||(p?.price!=null&&Number(p.price)===0&&(spIsDisplayRecord(p)||String(p.description||"").includes("Note: Price on enquiry.")));
 const spCatalogWithQuote=rows=>Array.isArray(rows)?rows:[];
-const spDisplayPrice=p=>spQuoteOnly(p)?"Best Price ****":price(currentPrice(p));
+const spDisplayComboRange="₹1,000 – ₹2,000";
+const spDisplayPrice=p=>spIsDisplayRecord(p)&&spQuoteOnly(p)?spDisplayComboRange:spQuoteOnly(p)?"Best Price ****":price(currentPrice(p));
 function spOpenQuoteForm(p){
  let d=document.getElementById('spQuoteFormDialog');
  if(!d){
@@ -495,8 +496,8 @@ function spOpenQuoteForm(p){
  d.innerHTML='<form id="spQuoteForm" style="display:grid;gap:12px"><h2 style="margin:0">Request Best Price</h2><strong id="spQuoteProduct"></strong><label>Mobile Brand<select name="brand" required style="display:block;width:100%;padding:10px"><option value="">Select Brand</option><option>Samsung</option><option>Vivo</option><option>OPPO</option><option>Realme</option><option>Redmi</option><option>Apple</option><option>OnePlus</option><option>Motorola</option><option>iQOO</option><option>Other</option></select></label><label>Mobile Model<input name="model" required maxlength="100" placeholder="Example: Vivo T4 Pro" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label><label>Repair Problem (optional)<textarea name="problem" maxlength="500" rows="3" style="display:block;width:100%;box-sizing:border-box;padding:10px"></textarea></label><button type="submit" style="background:#087b50;color:white;padding:12px;border:0;border-radius:8px">Send WhatsApp Enquiry</button><button type="button" id="spQuoteCancel">Cancel</button></form>';
  document.body.append(d);d.querySelector('#spQuoteCancel').onclick=()=>d.close();
  }
- const f=d.querySelector('form');f.reset();d.querySelector('#spQuoteProduct').textContent=p.name;
- f.onsubmit=e=>{e.preventDefault();const data=new FormData(f);const model=String(data.get('model')||'').trim();if(!model){f.elements.model.focus();return;}const msg=['Hello SP Mobile Hub Store! I would like the best price.','Product: '+p.name,'Mobile Brand: '+data.get('brand'),'Mobile Model: '+model,'Repair Problem: '+(String(data.get('problem')||'').trim()||'Not specified')].join('\n');window.open(contactUrl(msg),'_blank','noopener,noreferrer');d.close();};
+ const f=d.querySelector('form');f.reset();d.querySelector('#spQuoteProduct').textContent=p.name+(spIsDisplayRecord(p)?' · '+spDisplayComboRange+' (depending on model)':'');
+ f.onsubmit=e=>{e.preventDefault();const data=new FormData(f);const model=String(data.get('model')||'').trim();if(!model){f.elements.model.focus();return;}const msg=['Hello SP Mobile Hub Store! I would like the best price.','Product: '+p.name+(spIsDisplayRecord(p)?' (listed range '+spDisplayComboRange+'; please confirm model price)':''),'Mobile Brand: '+data.get('brand'),'Mobile Model: '+model,'Repair Problem: '+(String(data.get('problem')||'').trim()||'Not specified')].join('\n');window.open(contactUrl(msg),'_blank','noopener,noreferrer');d.close();};
  if(!d.open)d.showModal();
 }
 const spQuoteMessage=p=>"Hello SP Mobile Hub Store! I would like the best price for "+p.name+". My mobile brand and model: ";
@@ -1021,7 +1022,7 @@ function openDetails(p){
  detailProduct=p;const box=$('#detailBody');box.replaceChildren();$('#detailTitle').textContent=p.name;
  box.append(spProductHero(p,true));
  if(spYearEndEligible(p))box.append(spYearEndBadge());
- const detailPrice=el('div','price',spDisplayPrice(p));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice,el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
+ const detailPrice=el('div','price',spDisplayPrice(p));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice);if(spIsDisplayRecord(p)&&spQuoteOnly(p))box.append(el('p','muted',spB('Final price depends on mobile model.','మొబైల్ మోడల్‌ను బట్టి చివరి ధర మారుతుంది.')));box.append(el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
  spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailRestock').textContent=restock.has(String(p.id))?'Remove restock alert':'Notify me when in stock';
  $('#detailOrder').textContent=spQuoteOnly(p)?'Ask Best Price':tr('order');$('#detailOrder').href=spQuoteOnly(p)?contactUrl(spQuoteMessage(p)):needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
  $('#reviewStatus').textContent='';$('#reviewForm').reset();$('#reviewForm').hidden=spQuoteOnly(p);$('#productDialog').showModal();if(spQuoteOnly(p)){$('#reviewsList').replaceChildren(el('p','muted','Contact the shop for model-specific pricing.'));}else{trackEvent('product_view',String(p.id));loadProductReviews(p);}
