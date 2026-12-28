@@ -252,6 +252,19 @@ function renderFlashList(){
   info.append(node('strong',p?.name||'Deleted product'),node('div',(d.fixed_price!=null?money(d.fixed_price):d.percent_off+'% OFF')+' · '+state,'muted'),node('div',toIST(d.starts_at).replace('T',' ')+' → '+toIST(d.ends_at).replace('T',' ')+' IST','muted'));
   const edit=node('button','Edit','secondary'),stop=node('button','Stop','secondary'),del=node('button','Delete','danger');edit.disabled=del.disabled=flashBusy;stop.disabled=flashBusy||!d.enabled;
   edit.onclick=()=>editFlash(d);stop.onclick=()=>mutateFlash(()=>db.from('sp_flash_sales').update({enabled:false}).eq('product_id',d.product_id).select('product_id').single(),'Flash sale stopped.');del.onclick=()=>{if(confirm('Delete only this flash sale?'))mutateFlash(()=>db.from('sp_flash_sales').delete().eq('product_id',d.product_id).select('product_id').single(),'Flash sale deleted.')};
+  const share=node('button','Share to WhatsApp Channel','whatsapp');
+  share.disabled=flashBusy||state!=='Active';
+  share.onclick=async()=>{
+   const regular=Number(p.price), discount=Math.round((1-amount/regular)*100);
+   const link='https://spmobilehub.github.io/';
+   const message=['⚡ SP Mobile Hub Store – Flash Sale',p.name,'Regular price: '+money(regular),'Offer price: '+money(amount),discount+'% OFF','Valid until: '+toIST(d.ends_at).replace('T',' ')+' IST','Shop now: '+link].join('\n');
+   if(navigator.share){try{await navigator.share({title:'SP Mobile Hub Store',text:message});return}catch(e){if(e.name==='AbortError')return}}
+   window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+  };
+  const photo=node('button','Open product photo','secondary');
+  photo.disabled=!p;
+  photo.onclick=()=>{const url=new URL(spPhotoUrl(p),location.href);if(['https:','http:'].includes(url.protocol))window.open(url.href,'_blank','noopener,noreferrer')};
+  actions.append(share,photo);
   actions.append(edit,stop,del);line.append(info,actions);list.append(line);
  }
 }
