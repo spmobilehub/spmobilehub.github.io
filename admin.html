@@ -69,7 +69,7 @@
 <header class="header"><div class="wrap nav"><div class="brand"><span class="mark">SP</span><span>SP Mobile Hub<small>Store Admin</small></span></div><div class="sp-admin-header-actions"><button type="button" id="spAdminMenuJump" class="secondary" hidden>Menu ↑</button><a href="/">View store ↗</a></div></div></header>
 <main class="wrap"><div class="status" id="notice" role="status">Checking configuration…</div><section id="login" class="panel" hidden><h1>Owner sign in</h1><form id="loginForm" class="form"><label class="full">Password<input id="password" type="password" autocomplete="current-password" required></label><div><button>Sign in</button></div></form><p>Use your Cloudflare admin password. Change it in Cloudflare Variables and Secrets.</p></section>
 <section id="dashboard" hidden><div class="actions"><h1 class="grow">Admin Dashboard</h1><button class="secondary" id="logout">Sign out</button></div>
-<nav id="spAdminQuickNav" class="sp-admin-quick-nav" aria-label="Admin sections"><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="orders" aria-pressed="true"><span class="sp-admin-nav-icon" aria-hidden="true">📋</span><span><strong>Orders & Repairs</strong><small lang="te">ఆర్డర్లు · రిపేర్లు · ఆదాయం</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="products" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">📦</span><span><strong>Products</strong><small lang="te">ప్రొడక్ట్స్ · స్టాక్</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="flash" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">⚡</span><span><strong>Flash Sale</strong><small lang="te">ఫ్లాష్ సేల్</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="daily" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🏷️</span><span><strong>Daily Deals</strong><small lang="te">రోజువారీ ఆఫర్లు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="combo" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🎁</span><span><strong>Coupons & Combos</strong><small lang="te">కూపన్స్ · కాంబో</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="visitors" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">👥</span><span><strong>Visitors & Analytics</strong><small lang="te">విజిటర్స్ · రికార్డులు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="reviews" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">⭐</span><span><strong>Reviews</strong><small lang="te">కస్టమర్ రివ్యూలు</small></span></button></nav>
+<nav id="spAdminQuickNav" class="sp-admin-quick-nav" aria-label="Admin sections"><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="orders" aria-pressed="true"><span class="sp-admin-nav-icon" aria-hidden="true">📋</span><span><strong>Orders & Repairs</strong><small lang="te">ఆర్డర్లు · రిపేర్లు · ఆదాయం</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="products" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">📦</span><span><strong>Products</strong><small lang="te">ప్రొడక్ట్స్ · స్టాక్</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="offers" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🏷️</span><span><strong>Offers</strong><small lang="te">పైన కనిపించే ఆఫర్లు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="flash" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">⚡</span><span><strong>Flash Sale</strong><small lang="te">ఫ్లాష్ సేల్</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="daily" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🏷️</span><span><strong>Daily Deals</strong><small lang="te">రోజువారీ ఆఫర్లు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="combo" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">🎁</span><span><strong>Coupons & Combos</strong><small lang="te">కూపన్స్ · కాంబో</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="visitors" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">👥</span><span><strong>Visitors & Analytics</strong><small lang="te">విజిటర్స్ · రికార్డులు</small></span></button><button type="button" class="sp-admin-nav-btn" data-sp-admin-tab="reviews" aria-pressed="false"><span class="sp-admin-nav-icon" aria-hidden="true">⭐</span><span><strong>Reviews</strong><small lang="te">కస్టమర్ రివ్యూలు</small></span></button></nav>
 <section class="panel" id="spVisitorPanel" data-sp-admin-page="visitors">
 <div class="visitor-head"><div><h2>Customer Visitor History</h2><p>Visitor activity · Indian Standard Time</p></div><button class="secondary" type="button" id="spVisitorRefresh">Refresh</button></div>
 <div id="spVisitorSummary" aria-label="Visitor totals"></div>
@@ -92,6 +92,13 @@
 <p id="spOpsStatus" role="status" aria-live="polite" class="ops-note"></p>
 <form id="spOpsManual" class="form" hidden><h3 class="full">Add offline or WhatsApp request</h3><label>Type<select id="spManualKind"><option value="order">Product order</option><option value="repair">Mobile repair</option></select></label><label>Received date (IST)<input id="spManualDate" type="date" required></label><label>Customer name<input id="spManualName" required maxlength="80"></label><label>10-digit phone<input id="spManualPhone" type="tel" pattern="[0-9]{10}" required maxlength="10"></label><label class="full">Products / repair details<textarea id="spManualDetails" required maxlength="12000" rows="3"></textarea></label><div class="full actions"><button type="submit" id="spManualSave">Save request</button><button type="button" class="secondary" id="spManualCancel">Cancel</button></div></form>
 <div id="spOpsRecords"></div><div class="ops-pages"><button type="button" class="secondary" id="spOpsPrev">Previous</button><small id="spOpsPage"></small><button type="button" class="secondary" id="spOpsNext">Next</button></div></section><section class="panel" id="dailyDealsAdmin" data-sp-admin-page="daily"><div class="actions"><h2 class="grow">Deal of the Day</h2><button type="button" class="secondary" id="dailyRefresh">Refresh</button></div><p class="muted">Add multiple products, each with its own fixed offer price and timer. Original prices stay unchanged. If flash and daily deals overlap, the lower price applies; no coupon or combo stacking.</p><p id="dailyNotice" role="status" aria-live="polite">Loading daily deals…</p><h3 id="dailyFormTitle">Add daily deal</h3><form class="form" id="dailyForm"><label class="full">Product<select id="dailyProduct" required></select></label><label>Offer price (₹)<input id="dailyPrice" type="number" step=".01" min=".01" required></label><label>Start time (IST)<input id="dailyStart" type="datetime-local" required></label><label>End time (IST)<input id="dailyEnd" type="datetime-local" required></label><div class="full actions"><button id="dailySave" disabled>Add deal</button><button type="button" id="dailyClear" class="secondary">Clear / New deal</button></div></form><h3>Saved daily deals</h3><div id="dailyList" class="combo-admin-list"></div></section><section class="panel" id="flashAdmin" data-sp-admin-page="flash"><h2>⚡ Flash Sale</h2><p class="muted">Add multiple products independently. Each has its own price or percentage discount and start/end time. Original prices stay unchanged.</p><div class="status" id="flashNotice" role="status">Loading flash sale settings…</div><h3 id="flashFormTitle">Add flash sale</h3><form id="flashForm" class="form"><label class="full">Select one product<select id="flashProduct" required disabled><option value="">Choose product</option></select></label><label>Offer type<select id="flashMode"><option value="percent">Percentage</option><option value="fixed">Fixed offer price (₹)</option></select></label><label id="fixedField" hidden>Fixed offer price (₹)<input id="flashFixed" type="number" min=".01" step=".01"></label><label id="percentField">Discount (%)<input id="flashDiscount" type="number" min="1" max="99" step="1" value="10" required></label><label>Start time (IST)<input id="flashStart" type="datetime-local" required></label><label>End time (IST)<input id="flashEnd" type="datetime-local" required></label><div class="full status" id="flashPreview">Choose a product to preview the price.</div><div class="full actions"><button id="flashSave" disabled>Add flash sale</button><button type="button" class="secondary" id="flashClear">Clear / New sale</button><button type="button" class="secondary" id="flashRefresh">Refresh list</button></div></form><h3>Saved flash sales</h3><div id="flashList" class="combo-admin-list"></div></section>
+<section class="panel" id="spOffersAdmin" data-sp-admin-page="offers">
+<div class="actions"><h2 class="grow">Offers — Top Banners</h2><button type="button" class="secondary" id="spOffersRefresh">Refresh</button></div>
+<p class="muted">Feature any in-stock product, including Best Price / repair enquiries. Banners use the current catalog price and photo; no price or discount is changed.</p>
+<p id="spOffersNotice" role="status" aria-live="polite">Loading offers…</p>
+<h3 id="spOffersFormTitle">Add offer</h3>
+<form class="form" id="spOffersForm"><label class="full">Product<select id="spOffersProduct" required></select></label><label class="full">Banner title (optional)<input id="spOffersBannerTitle" maxlength="100" placeholder="Use product name"></label><label class="full" style="display:flex;align-items:center;gap:8px"><input id="spOffersEnabled" type="checkbox" checked style="width:auto"> Show on storefront</label><div class="actions full"><button id="spOffersSave" data-promo-save disabled>Add offer</button><button type="button" class="secondary" id="spOffersClear">Clear / New offer</button></div></form>
+<h3>Saved offers</h3><div id="spOffersList" class="combo-admin-list"></div></section>
 <section class="panel" id="spComboPanel" data-sp-admin-page="combo"><h2>Coupons &amp; Combo Offers</h2><div class="status" id="promoNotice" role="status">Loading promotions…</div>
 <form class="form" id="couponForm"><label class="full" style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" id="couponEnabled"> Enable coupon</label><label>Coupon code<input id="couponCode" maxlength="24" placeholder="SP10"></label><label>Discount (%)<input id="couponPercent" type="number" min="1" max="99" step="1" value="5"></label><label>Minimum original-price cart subtotal (₹)<input id="couponMin" type="number" min="0" step=".01" value="0"></label><div class="full"><button data-promo-save disabled>Save coupon</button></div></form>
 <hr style="margin:24px 0;border:0;border-top:1px solid #dfe7f1">
@@ -344,6 +351,59 @@ function normalizeCombos(raw){
  return list.filter(x=>x&&typeof x==='object'&&x.first&&x.second).map((x,i)=>({...x,id:String(x.id||'legacy-combo-'+i)}));
 }
 let promoReady=false,comboOffers=[],comboEditing=null;
+let spFeatured=[],spFeaturedEditing=null;
+const spFeaturedMsg=t=>$('spOffersNotice').textContent=t;
+function spNormalizeFeatured(raw){return Array.isArray(raw)?raw.filter(o=>o&&typeof o.product_id==='string'&&typeof o.enabled==='boolean').slice(0,50).map(o=>({product_id:o.product_id,title:String(o.title||'').slice(0,100),enabled:o.enabled})):[]}
+function spFeaturedSelect(id=''){
+ const select=$('spOffersProduct');select.replaceChildren(new Option('Choose product',''));
+ for(const p of rows.filter(p=>p.in_stock||String(p.id)===id)){
+  const label=Number(p.price)===0?'Best Price / enquiry':money(spAdminSellingPrice(p));
+  select.append(new Option(p.name+' — '+label+(p.in_stock?'':' (out of stock)'),String(p.id)));
+ }
+ if(id&&!Array.from(select.options).some(o=>o.value===id))select.append(new Option('Deleted product',id));
+ select.value=id;
+}
+function spClearFeatured(){
+ spFeaturedEditing=null;spFeaturedSelect();$('spOffersBannerTitle').value='';$('spOffersEnabled').checked=true;$('spOffersFormTitle').textContent='Add offer';$('spOffersSave').textContent='Add offer';
+}
+function spDrawFeatured(){
+ const list=$('spOffersList');list.replaceChildren();
+ if(!spFeatured.length)list.append(node('p','No saved offers. Select a product above.','muted'));
+ for(const offer of spFeatured){
+  const p=rows.find(p=>String(p.id)===offer.product_id),line=node('div','','combo-admin-row'),info=node('div','','combo-info'),actions=node('div','','actions');
+  info.append(node('strong',offer.title||p?.name||'Deleted product'),node('div',(p?.name||'Deleted product')+' · '+(offer.enabled?(p?.in_stock?'Visible':'Unavailable'):'Hidden'),'muted'));
+  const edit=node('button','Edit','secondary'),toggle=node('button',offer.enabled?'Hide':'Show','secondary'),del=node('button','Delete','danger');
+  for(const b of [edit,toggle,del]){b.type='button';b.setAttribute('data-promo-save','');b.disabled=!promoReady}
+  edit.onclick=()=>{spFeaturedEditing=offer.product_id;spFeaturedSelect(offer.product_id);$('spOffersBannerTitle').value=offer.title;$('spOffersEnabled').checked=offer.enabled;$('spOffersFormTitle').textContent='Edit offer';$('spOffersSave').textContent='Save changes';$('spOffersForm').scrollIntoView({behavior:'smooth'})};
+  toggle.onclick=()=>spMutateFeatured(list=>list.map(o=>o.product_id===offer.product_id?{...o,enabled:!o.enabled}:o));
+  del.onclick=()=>{if(confirm('Remove this offer banner only?'))spMutateFeatured(list=>list.filter(o=>o.product_id!==offer.product_id))};
+  actions.append(edit,toggle,del);line.append(info,actions);list.append(line);
+ }
+}
+async function spMutateFeatured(change){
+ if(!owner||!promoReady)return;promoReady=false;promoBusy(true);
+ try{
+  const {data,error}=await db.from('store_promotions').select('coupon').eq('id',1).single();if(error)throw error;
+  const old=data.coupon||{},next=change(spNormalizeFeatured(old.featured_offers));if(next.length>50)throw Error('You can save up to 50 offers.');
+  const coupon={enabled:false,code:'',percent:5,minimum:0,...old,featured_offers:next};
+  const result=await db.from('store_promotions').update({coupon}).eq('id',1).select('id').single();if(result.error||!result.data)throw result.error||Error('No update confirmed');
+  spFeatured=next;spClearFeatured();spFeaturedMsg('Saved! Public banners update shortly.');
+ }catch(e){spFeaturedMsg('Could not save offers: '+e.message)}
+ finally{promoReady=true;spDrawFeatured();promoBusy(false)}
+}
+$('spOffersClear').onclick=spClearFeatured;
+$('spOffersRefresh').onclick=()=>{if(owner&&promoReady)loadPromos()};
+$('spOffersForm').onsubmit=e=>{
+ e.preventDefault();if(!owner||!promoReady)return;
+ const product_id=$('spOffersProduct').value,title=$('spOffersBannerTitle').value.trim(),enabled=$('spOffersEnabled').checked,editing=spFeaturedEditing;
+ if(!product_id||!rows.some(p=>String(p.id)===product_id&&p.in_stock)){spFeaturedMsg('Choose an in-stock product.');return}
+ spMutateFeatured(list=>{
+  if(editing&&!list.some(o=>o.product_id===editing))throw Error('Offer was removed. Refresh and retry.');
+  if(list.some(o=>o.product_id===product_id&&o.product_id!==editing))throw Error('That product already has an offer. Use Edit.');
+  const updated={product_id,title,enabled};
+  return editing?list.map(o=>o.product_id===editing?updated:o):[...list,updated];
+ });
+};
 function promoBusy(busy){for(const b of document.querySelectorAll('[data-promo-save]'))b.disabled=busy}
 function clearCombo(){
  comboEditing=null;$('comboFormTitle').textContent='Add combo offer';$('comboSave').textContent='Add combo';
@@ -387,16 +447,20 @@ async function loadPromos(){
  promoReady=false;for(const b of document.querySelectorAll('[data-promo-save]'))b.disabled=true;
  try{
  const {data,error}=await db.from('store_promotions').select('coupon,combo').eq('id',1).single();if(error)throw error;
- const c=data.coupon||{};comboOffers=normalizeCombos(data.combo);
+ const c=data.coupon||{};comboOffers=normalizeCombos(data.combo);spFeatured=spNormalizeFeatured(c.featured_offers);spClearFeatured();spFeaturedMsg(spFeatured.length+' saved offers.');
  $('couponEnabled').checked=c.enabled===true;$('couponCode').value=c.code||'';$('couponPercent').value=c.percent||5;$('couponMin').value=c.minimum||0;
  clearCombo();
- promoReady=true;renderComboList();promoBusy(false);promoMsg('Manage coupon and multiple combo offers. No changes to normal product prices.');
- }catch(e){promoMsg('Promotion setup unavailable. Run upgrade_setup.sql first. '+e.message)}
+ promoReady=true;renderComboList();spDrawFeatured();promoBusy(false);promoMsg('Manage coupon and multiple combo offers. No changes to normal product prices.');
+ }catch(e){promoMsg('Promotion setup unavailable. Run upgrade_setup.sql first. '+e.message);spFeaturedMsg('Offers unavailable: '+e.message)}
 }
 async function savePromo(field,value){
  if(!owner||!promoReady)return;
- const buttons=[...document.querySelectorAll('[data-promo-save]')];buttons.forEach(b=>b.disabled=true);
- try{const {error}=await db.from('store_promotions').update({[field]:value}).eq('id',1).select('id').single();if(error)throw error;promoMsg('Saved! Customers will see the update shortly.')}catch(e){promoMsg('Could not save: '+e.message)}finally{buttons.forEach(b=>b.disabled=false)}
+ promoReady=false;promoBusy(true);
+ try{
+  if(field==='coupon'){const latest=await db.from('store_promotions').select('coupon').eq('id',1).single();if(latest.error)throw latest.error;value={...(latest.data?.coupon||{}),...value};}
+  const result=await db.from('store_promotions').update({[field]:value}).eq('id',1).select('id').single();
+  if(result.error||!result.data)throw result.error||Error('No update confirmed');promoMsg('Saved! Customers will see the update shortly.');
+ }catch(e){promoMsg('Could not save: '+e.message)}finally{promoReady=true;promoBusy(false)}
 }
 $('couponForm').onsubmit=e=>{e.preventDefault();const enabled=$('couponEnabled').checked,code=$('couponCode').value.trim().toUpperCase(),percent=Number($('couponPercent').value),minimum=Number($('couponMin').value);if(enabled&&(!/^[A-Z0-9_-]{2,24}$/.test(code)||!Number.isInteger(percent)||percent<1||percent>99||!Number.isFinite(minimum)||minimum<0)){promoMsg('Enter a valid coupon code, percentage (1–99) and minimum amount.');return}savePromo('coupon',{enabled,code,percent,minimum})};
 $('comboForm').onsubmit=e=>{

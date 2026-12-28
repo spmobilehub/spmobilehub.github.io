@@ -343,6 +343,22 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
  .bottom-nav a,.bottom-nav button{color:#1b567a}
 }
 @media(max-width:350px){.brand small{display:none}.brand{font-size:12px}.nav{height:56px}.sp-header-signin{font-size:9px}.slide{padding:12px 9px 8px;gap:7px}}
+/* Independently managed offer banners. */
+#spOffers[hidden]{display:none!important}
+#spOffers{margin:12px 0;scroll-margin-top:80px}
+#spOffers .sp-offer-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+#spOffers h2{font-size:19px;margin:0}
+#spOffers .sp-offer-nav{display:flex;gap:6px}
+#spOffersNav[hidden]{display:none!important}
+#spOffers .sp-offer-nav button{min-width:36px;padding:6px 10px}
+#spOffers .sp-offer-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin}
+#spOffers .sp-offer-banner{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;padding:14px;border-radius:14px;background:linear-gradient(120deg,#e5f0ff,#f8fbff);color:#123a72;border:1px solid #d6e5fa;text-align:left}
+#spOffers .sp-offer-copy{min-width:0;display:grid;justify-items:start;gap:7px}
+#spOffers .sp-offer-copy h3{margin:0;font-size:clamp(15px,3.2vw,26px);overflow-wrap:anywhere}
+#spOffers .sp-offer-copy strong{font-size:clamp(15px,3.5vw,24px);color:#0959a2}
+#spOffers .sp-offer-copy button{font-size:13px;padding:9px 12px}
+#spOffers .sp-offer-banner img,#spOffers .sp-offer-photo{width:100%;height:clamp(110px,33vw,240px);object-fit:contain;display:grid;place-items:center;border-radius:10px;background:#fff;color:#123a72;font-size:42px}
+@media(prefers-reduced-motion:reduce){#spOffers .sp-offer-track{scroll-behavior:auto}}
 </style><style>#detailAdd[hidden],#reviewForm[hidden]{display:none!important}</style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="/"><img class="mark" src="https://raw.githubusercontent.com/kingofgajula/kingofgajula.github.io/main/sp-mobile-hub-logo.png" alt="SP Mobile Hub logo" width="58" height="58" style="width:clamp(37px,8vw,58px);height:clamp(37px,8vw,58px);object-fit:contain;flex-shrink:0;background:#fff;box-shadow:none;display:block"><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><nav class="sp-desktop-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#catalog">Products</a><a href="#customerReviews">Reviews</a><a href="#contact">Contact</a></nav><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="sp-header-signin" id="spGoogleOpen" type="button" aria-haspopup="dialog" aria-controls="spGoogleAccount">Sign in</button><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap"><form class="sp-top-search" id="spTopSearchForm" role="search" aria-label="Quick product search"><span class="sp-search-symbol" aria-hidden="true">⌕</span><input id="spTopSearchInput" type="search" placeholder="Search accessories, models and products…" aria-label="Quick product search"><button type="submit" id="spTopSearchButton">Search</button></form>
@@ -357,6 +373,7 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
   <button type="button" id="spRepairTickerToggle" class="ticker-toggle" aria-label="Pause repair booking banner" aria-pressed="false">Pause</button>
 </div>
 
+<section id="spOffers" hidden aria-labelledby="spOffersTitle"><div class="sp-offer-head"><h2 id="spOffersTitle">Offers</h2><div class="sp-offer-nav" id="spOffersNav"><button type="button" class="secondary" id="spOfferPrev" aria-label="Previous offer">‹</button><button type="button" class="secondary" id="spOfferNext" aria-label="Next offer">›</button></div></div><div class="sp-offer-track" id="spOfferTrack" tabindex="0" aria-label="Offers"></div></section>
 <section class="hero" id="home" aria-label="Store highlights">
 <div class="slides">
  <article class="slide active" data-banner="all"><div class="slide-copy"><p class="eyebrow">SP MOBILE HUB STORE · SIRCILLA</p><h1>Mobile repairs &amp; accessories.</h1><p>Shop tempered glass, chargers and more, or book a doorstep repair in Sircilla.</p><a class="hero-btn" href="#catalog">Shop products →</a></div><div class="banner-image"><img alt="" hidden><span class="banner-fallback">📱</span></div></article>
@@ -836,8 +853,43 @@ function promoSavings(entries,total,code=appliedCode){
  const comboWins=comboSaving>couponSaving,discount=Math.min(total,comboWins?comboSaving:couponSaving);
  return {discount, label:discount>0?(comboWins?'Combo savings × '+pairs:'Coupon '+c.code):'',couponValid,comboWins,subtotal};
 }
+// Offer selections are stored as optional public metadata of the existing promotion record.
+function spOfferRows(){const list=promotions.coupon?.featured_offers;return Array.isArray(list)?list.filter(o=>o&&o.enabled===true&&typeof o.product_id==='string').slice(0,50):[]}
+let spOfferSignature='',spOfferManual=false,spOfferIndex=0;
+function spRenderOffers(){
+ if(!catalogReady)return;
+ const offers=spOfferRows().map(o=>({o,p:items.find(p=>String(p.id)===o.product_id&&p.in_stock)})).filter(x=>x.p);
+ const root=$('#spOffers'),track=$('#spOfferTrack'),nav=$('#spOffersNav');
+ root.hidden=!offers.length;nav.hidden=offers.length<2;
+ const sig=JSON.stringify([language,offers.map(({o,p})=>[o,p.id,p.name,p.photo_path,spDisplayPrice(p)])]);
+ if(sig===spOfferSignature)return;spOfferSignature=sig;
+ $('#spOffersTitle').textContent=spB('Offers','ఆఫర్లు');track.replaceChildren();spOfferIndex=0;
+ for(const {o,p} of offers){
+  const card=el('article','sp-offer-banner'),copy=el('div','sp-offer-copy');
+  copy.append(el('h3','',String(o.title||p.name).slice(0,100)));
+  if(o.title&&o.title!==p.name)copy.append(el('small','',p.name));
+  copy.append(el('strong','',spDisplayPrice(p)));
+  const b=el('button','',spQuoteOnly(p)?spB('Ask Best Price','ధర కోసం అడగండి'):spB('View product','ప్రొడక్ట్ చూడండి'));b.type='button';b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
+  copy.append(b);card.append(copy);
+  if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.decoding='async';img.onerror=()=>img.replaceWith(el('div','sp-offer-photo','📱'));card.append(img)}else card.append(el('div','sp-offer-photo','📱'));
+  track.append(card);
+ }
+ track.scrollTo({left:0,behavior:'instant'});
+}
+function spMoveOffer(by,manual=false){
+ const track=$('#spOfferTrack'),cards=[...track.children];if(cards.length<2)return;
+ if(manual)spOfferManual=true;
+ const nearest=cards.reduce((best,c,j)=>Math.abs(c.offsetLeft-cards[0].offsetLeft-track.scrollLeft)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-track.scrollLeft)?j:best,0);
+ spOfferIndex=(nearest+by+cards.length)%cards.length;
+ track.scrollTo({left:cards[spOfferIndex].offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+$('#spOfferPrev').onclick=()=>spMoveOffer(-1,true);$('#spOfferNext').onclick=()=>spMoveOffer(1,true);
+$('#spOfferTrack').addEventListener('pointerdown',()=>spOfferManual=true,{passive:true});
+$('#spOfferTrack').addEventListener('keydown',()=>spOfferManual=true);
+setInterval(()=>{const root=$('#spOffers');if(!root.hidden&&!document.hidden&&!spOfferManual&&!root.matches(':hover')&&!root.contains(document.activeElement)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)spMoveOffer(1)},5500);
 function renderPromotions(){
  if(!catalogReady)return;
+ spRenderOffers();
  const c=promotions.coupon||{}, valid=c.enabled===true&&typeof c.code==='string'&&Number(c.percent)>=1&&Number(c.percent)<=99&&Number(c.minimum)>=0;
  $('#couponBanner').hidden=!valid;if(valid)$('#couponBannerText').textContent=c.percent+'% OFF with '+c.code+(Number(c.minimum)>0?' · Minimum '+price(c.minimum)+' regular-price subtotal':'');
  const bundles=activeCombos(),track=$('#comboTrack');$('#comboBanner').hidden=!bundles.length;$('#comboCount').textContent='('+bundles.length+')';
