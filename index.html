@@ -359,6 +359,13 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
 #spOffers .sp-offer-copy button{font-size:13px;padding:9px 12px}
 #spOffers .sp-offer-banner img,#spOffers .sp-offer-photo{width:100%;height:clamp(110px,33vw,240px);object-fit:contain;display:grid;place-items:center;border-radius:10px;background:#fff;color:#123a72;font-size:42px}
 @media(prefers-reduced-motion:reduce){#spOffers .sp-offer-track{scroll-behavior:auto}}
+/* Model-dependent repair price presentation */
+.sp-model-range.sp-model-range{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.15}
+.sp-model-range .sp-range-prefix,.sp-model-range .sp-range-note{display:block;font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted,#52677b);line-height:1.3}
+.sp-model-range .sp-range-amount{display:block;color:#087b50;font-size:clamp(20px,4vw,27px);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.dark .sp-model-range .sp-range-amount{color:#75e6b5}
+#spOffers .sp-model-range .sp-range-prefix,#spOffers .sp-model-range .sp-range-note{color:#40566d}
+#spOffers .sp-model-range .sp-range-amount{color:#087b50}
 </style><style>#detailAdd[hidden],#reviewForm[hidden]{display:none!important}</style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><a class="brand" href="/"><img class="mark" src="https://raw.githubusercontent.com/kingofgajula/kingofgajula.github.io/main/sp-mobile-hub-logo.png" alt="SP Mobile Hub logo" width="58" height="58" style="width:clamp(37px,8vw,58px);height:clamp(37px,8vw,58px);object-fit:contain;flex-shrink:0;background:#fff;box-shadow:none;display:block"><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><nav class="sp-desktop-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#catalog">Products</a><a href="#customerReviews">Reviews</a><a href="#contact">Contact</a></nav><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="sp-header-signin" id="spGoogleOpen" type="button" aria-haspopup="dialog" aria-controls="spGoogleAccount">Sign in</button><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap"><form class="sp-top-search" id="spTopSearchForm" role="search" aria-label="Quick product search"><span class="sp-search-symbol" aria-hidden="true">⌕</span><input id="spTopSearchInput" type="search" placeholder="Search accessories, models and products…" aria-label="Quick product search"><button type="submit" id="spTopSearchButton">Search</button></form>
@@ -502,6 +509,16 @@ const spModelPriceRanges=Object.freeze({
 });
 const spModelPriceRange=p=>spIsDisplayRecord(p)?spDisplayComboRange:spModelPriceRanges[String(p?.id||"")]||"";
 const spDisplayPrice=p=>spQuoteOnly(p)?(spModelPriceRange(p)||"Best Price ****"):price(currentPrice(p));
+const spHasRange=p=>spQuoteOnly(p)&&!!spModelPriceRange(p);
+const spStartingAmount=p=>spModelPriceRange(p).split(" – ")[0];
+const spQuoteButtonLabel=p=>spHasRange(p)?spB('Get Exact Price','ఖచ్చితమైన ధర తెలుసుకోండి'):spB('Ask Best Price','ధర కోసం అడగండి');
+function spListingPriceNode(tag,cls,p){
+ const node=el(tag,cls);
+ if(!spHasRange(p)){node.textContent=spDisplayPrice(p);return node;}
+ node.classList.add('sp-model-range');
+ node.append(el('span','sp-range-prefix',spB('Starting from','ధరలు ప్రారంభం')),el('span','sp-range-amount',spStartingAmount(p)+'*'),el('span','sp-range-note',spB('*Price varies by model','*మోడల్‌ను బట్టి ధర మారుతుంది')));
+ return node;
+}
 function spOpenQuoteForm(p){
  let d=document.getElementById('spQuoteFormDialog');
  if(!d){
@@ -509,7 +526,7 @@ function spOpenQuoteForm(p){
  d.innerHTML='<form id="spQuoteForm" style="display:grid;gap:12px"><h2 style="margin:0">Request Best Price</h2><strong id="spQuoteProduct"></strong><label>Mobile Brand<select name="brand" required style="display:block;width:100%;padding:10px"><option value="">Select Brand</option><option>Samsung</option><option>Vivo</option><option>OPPO</option><option>Realme</option><option>Redmi</option><option>Apple</option><option>OnePlus</option><option>Motorola</option><option>iQOO</option><option>Other</option></select></label><label>Mobile Model<input name="model" required maxlength="100" placeholder="Example: Vivo T4 Pro" style="display:block;width:100%;box-sizing:border-box;padding:10px"></label><label>Repair Problem (optional)<textarea name="problem" maxlength="500" rows="3" style="display:block;width:100%;box-sizing:border-box;padding:10px"></textarea></label><button type="submit" style="background:#087b50;color:white;padding:12px;border:0;border-radius:8px">Send WhatsApp Enquiry</button><button type="button" id="spQuoteCancel">Cancel</button></form>';
  document.body.append(d);d.querySelector('#spQuoteCancel').onclick=()=>d.close();
  }
- const f=d.querySelector('form');f.reset();d.querySelector('#spQuoteProduct').textContent=p.name+(spModelPriceRange(p)?' · '+spModelPriceRange(p)+' (depending on model)':'');
+ const f=d.querySelector('form');f.reset();d.querySelector('h2').textContent=spHasRange(p)?spB('Get Exact Price','ఖచ్చితమైన ధర తెలుసుకోండి'):spB('Request Best Price','ధర కోసం అడగండి');d.querySelector('#spQuoteProduct').textContent=p.name+(spModelPriceRange(p)?' · '+spModelPriceRange(p)+' (depending on model)':'');
  f.onsubmit=e=>{e.preventDefault();const data=new FormData(f);const model=String(data.get('model')||'').trim();if(!model){f.elements.model.focus();return;}const msg=['Hello SP Mobile Hub Store! I would like the best price.','Product: '+p.name+(spModelPriceRange(p)?' (listed range '+spModelPriceRange(p)+'; please confirm model price)':''),'Mobile Brand: '+data.get('brand'),'Mobile Model: '+model,'Repair Problem: '+(String(data.get('problem')||'').trim()||'Not specified')].join('\n');window.open(contactUrl(msg),'_blank','noopener,noreferrer');d.close();};
  if(!d.open)d.showModal();
 }
@@ -670,14 +687,14 @@ function render(){
  card.append(spProductHero(p));
  const fav=el('button','favorite',saved.has(id)?'♥':'♡');fav.type='button';fav.setAttribute('aria-label','Save '+p.name);fav.setAttribute('aria-pressed',String(saved.has(id)));fav.onclick=()=>{if(saved.has(id))saved.delete(id);else saved.add(id);saveLocal('sp_saved_v1',[...saved]);if(savedOnly)render();else{fav.textContent=saved.has(id)?'♥':'♡';fav.setAttribute('aria-pressed',String(saved.has(id)))} };
  card.append(fav);
- const quote=el('div','price',spDisplayPrice(p));
+ const quote=spListingPriceNode('div','price',p);
  if(currentPrice(p)<Number(p.price))quote.append(el('del','',price(p.price)));
  if((onSale(p)||dailyDealFor(p))&&(!spYearEndEligible(p)||Math.min(flashPrice(p),Number(dailyDealFor(p)?.offer_price??p.price))<spYearEndPrice(p)))card.append(el('span','sale-badge',dailyDealFor(p)&&Number(dailyDealFor(p).offer_price)<=flashPrice(p)?'DAILY DEAL':(flashOfferFor(p)?.fixed_price!=null?'FLASH DEAL':flashOfferFor(p)?.percent_off+'% OFF')));
  if(spYearEndEligible(p))info.append(spYearEndBadge());
  info.append(el('div','category',p.category),el('h3','',p.name),quote,el('div',p.in_stock?'stock':'stock out',p.in_stock?tr('stock'):tr('out')));
  const sheet=spReadProductSpecs(p);if(sheet.summary)info.append(el('p','desc',sheet.summary));
  const buttons=el('div','card-buttons'),add=el('button','secondary',tr('add'));add.dataset.cartProduct=id;spSetCartAction(add,p);add.onclick=()=>spCartAction(p);
- const order=el('a','btn whatsapp',spQuoteOnly(p)?'Ask Best Price':p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(spQuoteOnly(p)){order.href=contactUrl(spQuoteMessage(p));order.onclick=e=>{e.preventDefault();spOpenQuoteForm(p);};}else if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else if(p.in_stock)order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details);if(!spQuoteOnly(p))buttons.append(add);buttons.append(order);info.append(buttons);card.append(info);grid.append(card);
+ const order=el('a','btn whatsapp',spQuoteOnly(p)?spQuoteButtonLabel(p):p.in_stock?tr('order'):tr('ask'));order.href=contactUrl('Hello Sri Parameswara Cell Point! I am interested in '+p.name+' ('+price(currentPrice(p))+'). Please confirm availability, price, and home delivery / Cash on Delivery options.');order.target='_blank';order.rel='noopener noreferrer';if(spQuoteOnly(p)){order.href=contactUrl(spQuoteMessage(p));order.onclick=e=>{e.preventDefault();spOpenQuoteForm(p);};}else if(needsPhoneModel(p)){const message=new URL(order.href).searchParams.get('text');order.href='#glassOrderDialog';order.removeAttribute('target');order.onclick=e=>{e.preventDefault();openGlassOrder([{p,q:1}],message,String(p.id))};}else if(p.in_stock)order.onclick=e=>{e.preventDefault();spOpenRequest('order',new URL(order.href).searchParams.get('text'))};else order.onclick=()=>trackEvent('whatsapp_click',String(p.id));const details=el('button','secondary',tr('details'));details.onclick=()=>openDetails(p);if(p.created_at&&Date.parse(p.created_at)>Date.now()-7*86400000)info.prepend(el('span','new-label',language==='te'?'కొత్తది':'New arrival'));buttons.append(details);if(!spQuoteOnly(p))buttons.append(add);buttons.append(order);info.append(buttons);card.append(info);grid.append(card);
  });updateCart();updateBannerPhotos();renderPromotions();refreshOpenDetail();
 }
 function spOpenCart(){const detail=$('#productDialog');if(detail.open)detail.close();updateCart();const d=$('#cartDialog');if(!d.open)d.showModal();}
@@ -883,8 +900,8 @@ function spRenderOffers(){
   const card=el('article','sp-offer-banner'),copy=el('div','sp-offer-copy');
   copy.append(el('h3','',String(o.title||p.name).slice(0,100)));
   if(o.title&&o.title!==p.name)copy.append(el('small','',p.name));
-  copy.append(el('strong','',spDisplayPrice(p)));
-  const b=el('button','',spQuoteOnly(p)?spB('Ask Best Price','ధర కోసం అడగండి'):spB('View product','ప్రొడక్ట్ చూడండి'));b.type='button';b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh)openDetails(fresh)};
+  copy.append(spListingPriceNode('strong','',p));
+  const b=el('button','',spQuoteOnly(p)?spQuoteButtonLabel(p):spB('View product','ప్రొడక్ట్ చూడండి'));b.type='button';b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id)&&x.in_stock);if(fresh){if(spHasRange(fresh))spOpenQuoteForm(fresh);else openDetails(fresh)}};
   copy.append(b);card.append(copy);
   if(p.photo_path){const img=el('img');img.src=photoUrl(p);img.alt=p.name;img.loading='lazy';img.decoding='async';img.onerror=()=>img.replaceWith(el('div','sp-offer-photo','📱'));card.append(img)}else card.append(el('div','sp-offer-photo','📱'));
   track.append(card);
@@ -1037,10 +1054,10 @@ function openDetails(p){
  if(spYearEndEligible(p))box.append(spYearEndBadge());
  const detailPrice=el('div','price',spDisplayPrice(p));detailPrice.id='detailCurrentPrice';box.append(el('p','muted',p.category),detailPrice);if(spModelPriceRange(p)&&spQuoteOnly(p))box.append(el('p','muted',spB('Final price depends on mobile model.','మొబైల్ మోడల్‌ను బట్టి చివరి ధర మారుతుంది.')));box.append(el('p',p.in_stock?'stock':'out',p.in_stock?'In stock':'Out of stock'),spProductDetailSpecs(p));
  spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailRestock').textContent=restock.has(String(p.id))?'Remove restock alert':'Notify me when in stock';
- $('#detailOrder').textContent=spQuoteOnly(p)?'Ask Best Price':tr('order');$('#detailOrder').href=spQuoteOnly(p)?contactUrl(spQuoteMessage(p)):needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
+ $('#detailOrder').textContent=spQuoteOnly(p)?spQuoteButtonLabel(p):tr('order');$('#detailOrder').href=spQuoteOnly(p)?contactUrl(spQuoteMessage(p)):needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));
  $('#reviewStatus').textContent='';$('#reviewForm').reset();$('#reviewForm').hidden=spQuoteOnly(p);$('#productDialog').showModal();if(spQuoteOnly(p)){$('#reviewsList').replaceChildren(el('p','muted','Contact the shop for model-specific pricing.'));}else{trackEvent('product_view',String(p.id));loadProductReviews(p);}
 }
-function refreshOpenDetail(){if(!detailProduct||!$('#productDialog').open||!$('#detailCurrentPrice'))return;const p=items.find(x=>String(x.id)===String(detailProduct.id));if(!p){$('#productDialog').close();return}detailProduct=p;$('#detailCurrentPrice').textContent=spDisplayPrice(p);spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailOrder').textContent=spQuoteOnly(p)?'Ask Best Price':tr('order');$('#detailOrder').href=spQuoteOnly(p)?contactUrl(spQuoteMessage(p)):needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));}
+function refreshOpenDetail(){if(!detailProduct||!$('#productDialog').open||!$('#detailCurrentPrice'))return;const p=items.find(x=>String(x.id)===String(detailProduct.id));if(!p){$('#productDialog').close();return}detailProduct=p;$('#detailCurrentPrice').textContent=spDisplayPrice(p);spSetCartAction($('#detailAdd'),p);$('#detailRestock').hidden=!!p.in_stock;$('#detailOrder').textContent=spQuoteOnly(p)?spQuoteButtonLabel(p):tr('order');$('#detailOrder').href=spQuoteOnly(p)?contactUrl(spQuoteMessage(p)):needsPhoneModel(p)?'#glassOrderDialog':contactUrl(directProductMessage(p));}
 $('#detailClose').onclick=()=>$('#productDialog').close();
 $('#detailAdd').onclick=()=>{if(detailProduct)spCartAction(detailProduct);};
 $('#detailShare').onclick=()=>detailProduct&&shareProduct(detailProduct);
@@ -1250,7 +1267,7 @@ function spRenderTrending(){
  $('#spTrending').hidden=!rows.length;
  const sig=JSON.stringify([language,rows.map(p=>[p.id,p.name,p.photo_path,currentPrice(p)])]);if(sig===spTrendingSignature)return;
  spTrendingSignature=sig;const track=$('#spTrendingTrack');track.replaceChildren();
- for(const p of rows){const card=el('article','growth-product');if(p.photo_path){const img=el('img');img.loading='lazy';img.decoding='async';img.src=photoUrl(p);img.alt=p.name;img.onerror=()=>img.remove();card.append(img)}const b=el('button','secondary',spB('View product','చూడండి'));b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id));if(fresh)openDetails(fresh)};card.append(el('h3','',p.name),el('p','',spDisplayPrice(p)),b);track.append(card)}
+ for(const p of rows){const card=el('article','growth-product');if(p.photo_path){const img=el('img');img.loading='lazy';img.decoding='async';img.src=photoUrl(p);img.alt=p.name;img.onerror=()=>img.remove();card.append(img)}const b=el('button','secondary',spB('View product','చూడండి'));b.onclick=()=>{const fresh=items.find(x=>String(x.id)===String(p.id));if(fresh)openDetails(fresh)};card.append(el('h3','',p.name),spListingPriceNode('p','',p),b);track.append(card)}
 }
 async function spLoadTrending(){if(!db||!catalogReady||spTrendingBusy||!spPollAllowed('trending'))return;spTrendingBusy=true;try{const {data,error}=await db.rpc('sp_public_trending_products');if(error)throw error;spTrendingRows=Array.isArray(data)?data:[];spRenderTrending()}catch{spTrendingRows=[];spRenderTrending()}finally{spTrendingBusy=false}}
 setInterval(()=>{spRenderDaily();spRenderTrending()},1000);
