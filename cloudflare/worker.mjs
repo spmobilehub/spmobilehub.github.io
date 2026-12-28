@@ -16,9 +16,9 @@ async function seedOnce(db){
  await db.batch([...products.map(p=>db.prepare(INSERT).bind(p.id,p.name,p.price,p.category,p.in_stock?1:0,p.photo_path,p.description,p.created_at,p.sp_year_end_price)),db.prepare("INSERT OR IGNORE INTO sp_catalog_mirror_meta (key,value) VALUES ('seed-v1',?)").bind(snapshotAt)]);
 }
 function headers(){return {'content-type':'application/json; charset=utf-8','access-control-allow-origin':'*','cache-control':'no-store','x-content-type-options':'nosniff'};}
-export default {async fetch(request,env){
+export default {async fetch(request,env,ctx){
  const u=new URL(request.url);
- if(u.pathname==='/api/d1-store')return withStoreCors(request,()=>handleStore(request,env,seedOnce));
+ if(u.pathname==='/api/d1-store')return withStoreCors(request,()=>handleStore(request,env,seedOnce,ctx));
  if(['/d1-store','/d1-dashboard'].includes(u.pathname)&&['GET','HEAD'].includes(request.method))return previewPage(request,env,u.pathname==='/d1-dashboard');
  if(u.pathname.startsWith('/api/admin/'))return withStoreCors(request,()=>handleAdmin(request,env,seedOnce));
  if(u.pathname.startsWith('/api/images/'))return handleImage(request,env);

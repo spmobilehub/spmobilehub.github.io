@@ -29,7 +29,8 @@ native.prepare('INSERT INTO sp_catalog_products VALUES(?,?,?,?,?,?,?,?,?)').run(
 function req(path,payload,token){return new Request(origin+path,{method:'POST',headers:{'content-type':'application/json',origin,'cf-connecting-ip':'192.0.2.2',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(payload)})}
 const login=await handleAdmin(req('/api/admin/login',{password:e.SP_ADMIN_PASSWORD}),e,seed);
 assert.equal(login.status,200);const {token}=await login.json();assert(token);
-const query=async(payload,owner=false)=>{const r=await handleStore(req('/api/d1-store',{...payload,owner,browserId:bid},owner?token:null),e,seed);return {status:r.status,...await r.json()}};
+const pending=[];const ctx={waitUntil:p=>pending.push(p)};
+const query=async(payload,owner=false)=>{const r=await handleStore(req('/api/d1-store',{...payload,owner,browserId:bid},owner?token:null),e,seed,ctx);return {status:r.status,...await r.json()}};
 const rpc=(name,params={},owner=false)=>query({op:'rpc',name,params},owner);
 const eq=(key,value)=>({op:'eq',key,value});
 const get=(table,filters=[],owner=false,extra={})=>query({op:'select',table,filters,...extra},owner);
@@ -71,7 +72,7 @@ for(const [f,admin] of [['index.html',false],['admin.html',true]]){
  const h=transformPage(fs.readFileSync(f,'utf8'),admin);
  assert(!h.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'));
  assert(!h.includes('id="rewardAdmin"')&&!h.includes('id="loyalty"'));
- for(const m of h.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new Function(m[1]);
+ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(/application\/ld\+json/i.test(m[1]))JSON.parse(m[2]);else new Function(m[2]);}
 }
 console.log('PASS: local D1 API and page transform checks (no real customer data)');
 export {e,seed};
@@ -95,3 +96,61 @@ assert.equal(unauthorized.headers.get('access-control-allow-origin'),githubOrigi
 const signedIn=new Request(origin+'/api/d1-store',{method:'POST',headers:{origin:githubOrigin,'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({op:'select',table:'sp_customer_requests',owner:true})});
 assert.equal((await withStoreCors(signedIn,()=>handleStore(signedIn,e,seed))).status,200);
 console.log('PASS: GitHub Pages CORS, private endpoint authorization and origin rejection');
+
+// Test with synthetic subscriptions only; no live FCM or customer data.
+await Promise.all(pending.splice(0));
+const {encryptPush}=await import('../cloudflare/push.mjs');
+const pair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+const authBytes=crypto.getRandomValues(new Uint8Array(16));
+const b64=b=>Buffer.from(b).toString('base64url');
+const device={endpoint:'https://fcm.googleapis.com/fcm/send/local-test',keys:{p256dh:b64(await crypto.subtle.exportKey('raw',pair.publicKey)),auth:b64(authBytes)}};
+assert.equal((await rpc('sp_push_key')).status,403);
+assert.equal((await rpc('sp_push_enable',device)).status,403);
+assert.equal((await rpc('sp_push_test',{endpoint:device.endpoint})).status,403);
+assert.equal((await rpc('sp_push_disable',{endpoint:device.endpoint})).status,403);
+assert.equal((await rpc('sp_push_enable',{...device,endpoint:'https://example.com/private'},true)).status,400);
+const publicKey=ok(await rpc('sp_push_key',{},true)).publicKey;
+assert.equal(publicKey,ok(await rpc('sp_push_key',{},true)).publicKey);
+ok(await rpc('sp_push_enable',device,true));
+const received=[];
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async(url,opts)=>{
+ assert.equal(url,device.endpoint);assert.equal(opts.headers['Content-Encoding'],'aes128gcm');
+ const match=opts.headers.Authorization.match(/^vapid t=([^,]+), k=(.+)$/);assert.equal(match[2],publicKey);
+ const [h,p,sig]=match[1].split('.');assert.equal(JSON.parse(Buffer.from(p,'base64url')).aud,'https://fcm.googleapis.com');
+ const vk=await crypto.subtle.importKey('raw',Buffer.from(publicKey,'base64url'),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ assert(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},vk,Buffer.from(sig,'base64url'),Buffer.from(h+'.'+p)));
+ // Independently decrypt the received encrypted payload.
+ const cipher=Buffer.from(opts.body),salt=cipher.subarray(0,16),sender=cipher.subarray(21,86);
+ assert.equal(cipher.readUInt32BE(16),4096);assert.equal(cipher[20],65);
+ const peer=await crypto.subtle.importKey('raw',sender,{name:'ECDH',namedCurve:'P-256'},false,[]);
+ const shared=await crypto.subtle.deriveBits({name:'ECDH',public:peer},pair.privateKey,256);
+ const hkdf=async(ikm,salt,info,len)=>{const k=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);return crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info},k,len*8)};
+ const ikm=await hkdf(shared,authBytes,Buffer.concat([Buffer.from('WebPush: info\0'),Buffer.from(device.keys.p256dh,'base64url'),sender]),32);
+ const cek=await hkdf(ikm,salt,Buffer.from('Content-Encoding: aes128gcm\0'),16);
+ const nonce=await hkdf(ikm,salt,Buffer.from('Content-Encoding: nonce\0'),12);
+ const k=await crypto.subtle.importKey('raw',cek,'AES-GCM',false,['decrypt']);
+ const plain=Buffer.from(await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce},k,cipher.subarray(86)));
+ assert.equal(plain.at(-1),2);received.push(JSON.parse(plain.subarray(0,-1)));
+ return new Response(null,{status:201});
+};
+assert.equal(ok(await rpc('sp_push_test',{endpoint:device.endpoint},true)).accepted,true);
+for(const kind of ['order','repair']){
+ const test={...order,p_id:crypto.randomUUID(),p_kind:kind};
+ assert.equal(ok(await rpc('sp_submit_customer_request',test)),test.p_id);
+ assert.equal(ok(await rpc('sp_submit_customer_request',test)),test.p_id);
+}
+const testUpi={...upi,p_id:crypto.randomUUID()};
+assert.equal(ok(await rpc('sp_submit_upi_order',testUpi)),testUpi.p_id);
+await Promise.all(pending.splice(0));
+assert.deepEqual(received.map(r=>r.kind).sort(),['order','order','repair','test']);
+assert(received.every(r=>Object.keys(r).sort().join(',')==='id,kind'));
+globalThis.fetch=async()=>{throw Error('simulated network outage')};
+const outage={...order,p_id:crypto.randomUUID()};
+assert.equal(ok(await rpc('sp_submit_customer_request',outage)),outage.p_id);
+await Promise.all(pending.splice(0));
+globalThis.fetch=async()=>new Response(null,{status:410});
+assert.equal(ok(await rpc('sp_push_test',{endpoint:device.endpoint},true)).accepted,false);
+assert.equal(native.prepare('SELECT COUNT(*) n FROM sp_push_devices').get().n,0);
+globalThis.fetch=originalFetch;
+console.log('PASS: owner authorization, push encryption, VAPID signature, COD/UPI/repair alerts, deduplication, outage and stale subscription cleanup');
