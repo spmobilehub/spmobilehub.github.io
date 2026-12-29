@@ -394,28 +394,33 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
   </style>
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:900px;margin:0 auto 10px">
     <h2 id="spStorePromoTitle" style="margin:0;font-size:clamp(15px,3vw,19px);line-height:1.25;color:#f5f9ff">Discover SP Mobile Hub Store</h2>
-    <span id="spVideoCount" aria-live="polite" style="font-size:11px;color:#fbc65a;white-space:nowrap;font-weight:700">1 / 4</span>
+    <span id="spVideoCount" aria-live="polite" style="font-size:11px;color:#fbc65a;white-space:nowrap;font-weight:700">1 / 5</span>
   </div>
   <div id="spVideoViewport" tabindex="0" aria-label="Swipe left or right to navigate videos" style="max-width:900px;margin:auto;overflow:hidden;border-radius:12px;background:#061025;aspect-ratio:16/9;touch-action:pan-y pinch-zoom">
     <div id="spVideoTrack" class="sp-video-strip">
-      <div class="sp-video-slide" role="group" aria-label="Video 1 of 4: Store promo" aria-hidden="false" data-title="Discover SP Mobile Hub Store">
+      <div class="sp-video-slide" role="group" aria-label="Video 1 of 5: Store promo" aria-hidden="false" data-title="Discover SP Mobile Hub Store">
         <video id="spStorePromoVideo" controls playsinline muted preload="none" poster="./media/sp-store-promo-poster.jpg" aria-label="SP Mobile Hub Store thirty-second promotional video" width="1280" height="720">
           <source src="./media/sp-store-promo-16x9.mp4" type="video/mp4">Your browser does not support inline video. <a href="./media/sp-store-promo-16x9.mp4">Open the store promo</a>.
         </video>
       </div>
-      <div class="sp-video-slide" role="group" aria-label="Video 2 of 4: Repair services" aria-hidden="true" inert data-title="Mobile Repair Services">
+      <div class="sp-video-slide" role="group" aria-label="Video 2 of 5: Repair services" aria-hidden="true" inert data-title="Mobile Repair Services">
         <video id="spRepairPromoVideo" controls playsinline muted preload="none" poster="./media/sp-repair-promo-poster.jpg" aria-label="SP Mobile Hub Store thirty-second repair services video" width="1280" height="720">
           <source src="./media/sp-repair-promo-16x9.mp4" type="video/mp4">Your browser does not support inline video. <a href="./media/sp-repair-promo-16x9.mp4">Open repair services video</a>.
         </video>
       </div>
-      <div class="sp-video-slide" role="group" aria-label="Video 3 of 4: Display repair demo" aria-hidden="true" inert data-title="Before &amp; After · Display Repair">
+      <div class="sp-video-slide" role="group" aria-label="Video 3 of 5: Display repair demo" aria-hidden="true" inert data-title="Before &amp; After · Display Repair">
         <video id="spBeforeAfterVideo" controls playsinline muted preload="none" poster="./media/sp-display-before-after-poster.jpg" aria-label="Illustrative before and after display repair demo" width="1280" height="720">
           <source src="./media/sp-display-before-after-16x9.mp4" type="video/mp4">Your browser does not support inline video. <a href="./media/sp-display-before-after-16x9.mp4">Open display repair demo</a>.
         </video>
       </div>
-      <div class="sp-video-slide" role="group" aria-label="Video 4 of 4: Accessories starting from ₹99" aria-hidden="true" inert data-title="Accessories Starting From ₹99">
+      <div class="sp-video-slide" role="group" aria-label="Video 4 of 5: Accessories starting from ₹99" aria-hidden="true" inert data-title="Accessories Starting From ₹99">
         <video id="spAccessories99Video" controls playsinline muted preload="none" poster="./media/sp-accessories-99-poster.jpg" aria-label="Mobile accessories starting from 99 rupees promotional video" width="1280" height="720">
           <source src="./media/sp-accessories-99-16x9.mp4" type="video/mp4">Your browser does not support inline video. <a href="./media/sp-accessories-99-16x9.mp4">Open accessories video</a>.
+        </video>
+      </div>
+      <div class="sp-video-slide" role="group" aria-label="Video 5 of 5: Repair booking guide" aria-hidden="true" inert data-title="How to Book Mobile Repair">
+        <video id="spRepairGuideVideo" controls playsinline muted preload="none" poster="./media/sp-repair-booking-guide-poster.jpg" aria-label="How to book mobile repair, step-by-step demonstration" width="1280" height="720">
+          <source src="./media/sp-repair-booking-guide-16x9.mp4" type="video/mp4">Your browser does not support inline video. <a href="./media/sp-repair-booking-guide-16x9.mp4">Open booking guide</a>.
         </video>
       </div>
     </div>
@@ -426,6 +431,7 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
     <button type="button" data-sp-video="1" aria-current="false">Repair Services</button>
     <button type="button" data-sp-video="2" aria-current="false">Before &amp; After</button>
     <button type="button" data-sp-video="3" aria-current="false">₹99 Accessories</button>
+    <button type="button" data-sp-video="4" aria-current="false">Booking Guide</button>
     <button type="button" id="spVideoNext" aria-label="Next video">›</button>
   </div>
   <p style="max-width:900px;margin:8px auto 0;font-size:11px;color:#bbd1e8;text-align:center;line-height:1.4">Swipe or tap arrows for more videos · Sound optional</p>
