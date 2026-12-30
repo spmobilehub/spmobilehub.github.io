@@ -71,7 +71,7 @@ for(const [f,admin] of [['index.html',false],['admin.html',true]]){
  const h=transformPage(fs.readFileSync(f,'utf8'),admin);
  assert(!h.includes('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'));
  assert(!h.includes('id="rewardAdmin"')&&!h.includes('id="loyalty"'));
- for(const m of h.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))new Function(m[1]);
+ for(const m of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){if(/type=["']application\/ld\+json["']/.test(m[1]))JSON.parse(m[2]);else new Function(m[2]);}
 }
 console.log('PASS: local D1 API and page transform checks (no real customer data)');
 export {e,seed};
@@ -95,3 +95,19 @@ assert.equal(unauthorized.headers.get('access-control-allow-origin'),githubOrigi
 const signedIn=new Request(origin+'/api/d1-store',{method:'POST',headers:{origin:githubOrigin,'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({op:'select',table:'sp_customer_requests',owner:true})});
 assert.equal((await withStoreCors(signedIn,()=>handleStore(signedIn,e,seed))).status,200);
 console.log('PASS: GitHub Pages CORS, private endpoint authorization and origin rejection');
+const trackingId=crypto.randomUUID(),phone='9888888888';
+assert.equal(ok(await rpc('sp_submit_customer_request',{p_id:trackingId,p_kind:'repair',p_customer_name:'Fixture',p_phone:phone,p_details:'Fixture only'})),trackingId);
+assert.deepEqual(ok(await rpc('sp_track_repair_status',{p_id:trackingId,p_phone:phone})),{status:'new'});
+assert.equal(ok(await rpc('sp_track_repair_status',{p_id:trackingId,p_phone:'9777777777'})),null);
+assert.equal(ok(await rpc('sp_track_repair_status',{p_id:rid,p_phone:order.p_phone})),null);
+assert.equal(ok(await rpc('sp_track_repair_status',{p_id:crypto.randomUUID(),p_phone:phone})),null);
+assert.equal((await rpc('sp_track_repair_status',{p_id:'bad',p_phone:phone})).status,400);
+assert.equal((await put('sp_customer_requests','update',{status:'confirmed',paid_amount:0,paid_at:null},[eq('id',trackingId)])).status,403);
+ok(await put('sp_customer_requests','update',{status:'confirmed',paid_amount:0,paid_at:null},[eq('id',trackingId)],true,{single:'one'}));
+assert.deepEqual(ok(await rpc('sp_track_repair_status',{p_id:trackingId,p_phone:phone})),{status:'confirmed'});
+ok(await put('sp_customer_requests','update',{status:'completed',paid_amount:0,paid_at:null},[eq('id',trackingId)],true,{single:'one'}));
+assert.deepEqual(ok(await rpc('sp_track_repair_status',{p_id:trackingId,p_phone:phone})),{status:'completed'});
+assert.equal((await get('sp_customer_requests')).status,403);
+for(let i=0;i<8;i++)await rpc('sp_track_repair_status',{p_id:trackingId,p_phone:phone});
+assert.equal((await rpc('sp_track_repair_status',{p_id:trackingId,p_phone:phone})).status,429);
+console.log('PASS: repair tracking status only, correct ID and phone, order exclusion, owner-only changes, and rate limit');
