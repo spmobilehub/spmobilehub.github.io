@@ -144,6 +144,12 @@ async function rpc(db,q,owner,req,e){
  if(name==='store_customer_feedback_summary')return success(await all(db,'SELECT COUNT(*) review_count,COALESCE(AVG(rating),0) average_rating FROM store_customer_feedback WHERE approved=1'));
  if(name==='sp_public_trending_products')return success(await all(db,"SELECT product_id,COUNT(*) event_count FROM store_events WHERE event_type='product_view' AND product_id IS NOT NULL GROUP BY product_id ORDER BY event_count DESC LIMIT 8"));
  if(name==='sp_public_visitor_count')return success((await first(db,'SELECT COUNT(*) n FROM sp_customer_visits_v1 v WHERE NOT EXISTS (SELECT 1 FROM sp_excluded_visitor_browsers_v1 x WHERE x.browser_id=v.browser_id)')).n);
+ if(name==='sp_track_repair_status'){
+  await publicLimit(db,req,e,'repair-status',15);
+  assert(uuid(p.p_id)&&typeof p.p_phone==='string'&&/^\d{10}$/.test(p.p_phone),'Enter your full repair booking ID and 10-digit mobile number');
+  const row=await first(db,"SELECT status FROM sp_customer_requests WHERE id=? AND phone=? AND kind='repair'",p.p_id.toLowerCase(),p.p_phone);
+  return success(row&&states.includes(row.status)?{status:row.status}:null);
+ }
  if(name==='sp_submit_customer_request'||name==='sp_submit_upi_order'){await publicLimit(db,req,e,'orders',12);return submitRequest(db,p,name==='sp_submit_upi_order')}
  if(name==='sp_record_customer_visit_v1'){
   assert(uuid(p.p_browser_id)&&uuid(p.p_visit_id));if(await excluded(db,p.p_browser_id))return success(true);await publicLimit(db,req,e,'visits',40);
