@@ -1,0 +1,22 @@
+name: Publish approved SP Mobile Hub Reels once
+on:
+  push:
+    branches: ["instagram-store-reels-once-20261230"]
+    paths:
+      - ".github/workflows/instagram-store-reels-once-20261230.yml"
+permissions:
+  contents: read
+concurrency:
+  group: sp-store-reels-once-20261230
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.before == 'a4302f623aefbf74e64524de07222e227634be5c' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify account and publish eight approved store reels
+        env:
+          INSTAGRAM_STORY_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_STORY_ACCESS_TOKEN }}
+        run: python3 .github/scripts/publish_store_reels_once_20261230.py
