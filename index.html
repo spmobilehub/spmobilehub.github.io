@@ -402,8 +402,15 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
   <div class="sp-poster-slide"><a id="spBatteriesPoster" class="sp-poster-link" href="#catalog" aria-label="Explore mobile batteries"><img src="./media/sp-batteries-banner.webp" alt="Give your phone new life · mobile batteries · check your model" width="1536" height="512" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain"></a></div>
   <div class="sp-poster-slide"><a id="spOnlineShopPoster" class="sp-poster-link" href="#catalog" aria-label="Explore store products"><img src="./media/sp-online-shop-banner.webp" alt="Shop mobile accessories online · browse, add to cart, order · SP Mobile Hub Store" width="1536" height="512" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain"></a></div>
 </div>
-<div class="sp-poster-nav" aria-label="Poster navigation"><button type="button" data-sp-poster="0" aria-current="true">Repair</button><button type="button" data-sp-poster="1" aria-current="false">₹99 Offers</button><button type="button" data-sp-poster="2" aria-current="false">Doorstep Pickup</button><button type="button" data-sp-poster="3" aria-current="false">Chargers &amp; Cables</button><button type="button" data-sp-poster="4" aria-current="false">Audio</button><button type="button" data-sp-poster="5" aria-current="false">Phone Protection</button><button type="button" data-sp-poster="6" aria-current="false">Batteries</button><button type="button" data-sp-poster="7" aria-current="false">Shop Online</button></div>
-<script>(()=>{const el=document.getElementById('spTopPosters'),track=document.getElementById('spPosterTrack'),buttons=Array.from(el.querySelectorAll('[data-sp-poster]'));function sync(){const i=Math.max(0,Math.min(buttons.length-1,Math.round(track.scrollLeft/Math.max(track.clientWidth,1))));buttons.forEach((b,n)=>b.setAttribute('aria-current',String(n===i)))}buttons.forEach((b,i)=>b.addEventListener('click',()=>track.scrollTo({left:i*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));track.addEventListener('scroll',sync,{passive:true});document.getElementById('spRepairPosterOpen').addEventListener('click',()=>document.getElementById('repairOpen').click());document.getElementById('spPickupPosterOpen').addEventListener('click',()=>document.getElementById('spPickupOpen').click());})();</script>
+<div class="sp-poster-nav" aria-label="Poster navigation"><button type="button" data-sp-poster="0" aria-current="true">Repair</button><button type="button" data-sp-poster="1" aria-current="false">₹99 Offers</button><button type="button" data-sp-poster="2" aria-current="false">Doorstep Pickup</button><button type="button" data-sp-poster="3" aria-current="false">Chargers &amp; Cables</button><button type="button" data-sp-poster="4" aria-current="false">Audio</button><button type="button" data-sp-poster="5" aria-current="false">Phone Protection</button><button type="button" data-sp-poster="6" aria-current="false">Batteries</button><button type="button" data-sp-poster="7" aria-current="false">Shop Online</button><button id="spPosterAuto" type="button" aria-label="Toggle poster auto-slide" aria-pressed="false">Auto-slide · 3 sec</button></div>
+<script>(()=>{const el=document.getElementById('spTopPosters'),track=document.getElementById('spPosterTrack'),buttons=Array.from(el.querySelectorAll('[data-sp-poster]')),reduce=matchMedia('(prefers-reduced-motion: reduce)'),timerButton=document.getElementById('spPosterAuto');let auto=!reduce.matches,visible=true,last=0,timer;
+function current(){return Math.max(0,Math.min(buttons.length-1,Math.round(track.scrollLeft/Math.max(track.clientWidth,1))))}
+function sync(){const i=current();buttons.forEach((b,n)=>b.setAttribute('aria-current',String(n===i)))}
+function go(i){track.scrollTo({left:i*track.clientWidth,behavior:reduce.matches||i===0?'instant':'smooth'})}
+function restart(){clearInterval(timer);timer=setInterval(()=>{if(auto&&visible&&!document.hidden&&(!el.querySelector(':focus-visible')||document.activeElement===timerButton)&&Date.now()-last>=3000&&track.clientWidth>0)go((current()+1)%buttons.length)},3000)}
+function manual(){last=Date.now();restart()}
+function status(){timerButton.textContent=auto?'Auto-slide · 3 sec':'Auto-slide paused';timerButton.setAttribute('aria-pressed',String(!auto))}
+timerButton.addEventListener('click',()=>{auto=!auto;status();manual()});buttons.forEach((b,i)=>b.addEventListener('click',()=>{manual();go(i)}));track.addEventListener('scroll',sync,{passive:true});track.addEventListener('pointerdown',manual,{passive:true});track.addEventListener('pointerup',manual,{passive:true});track.addEventListener('keydown',manual);document.addEventListener('visibilitychange',manual);if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;manual()},{threshold:0}).observe(el);reduce.addEventListener?.('change',e=>{if(e.matches){auto=false;status()}});document.getElementById('spRepairPosterOpen').addEventListener('click',()=>document.getElementById('repairOpen').click());document.getElementById('spPickupPosterOpen').addEventListener('click',()=>document.getElementById('spPickupOpen').click());status();restart();})();</script>
 </section>
 <section id="spStorePromo" aria-labelledby="spStorePromoTitle" aria-roledescription="carousel" style="margin:14px 0 18px;padding:12px 12px 14px;border-radius:16px;background:#08182f;color:#fff;border:1px solid #254871;box-shadow:0 5px 15px #0b1e3920">
   <style>
@@ -474,9 +481,9 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
     <button type="button" data-sp-video="5" aria-current="false">Repair Tips</button>
     <button type="button" data-sp-video="6" aria-current="false">Phone Protection</button>
     <button type="button" data-sp-video="7" aria-current="false">Charging Tips</button>
-    <button type="button" id="spVideoNext" aria-label="Next video">›</button>
+    <button type="button" id="spVideoNext" aria-label="Next video">›</button><button type="button" id="spVideoAuto" aria-label="Toggle video auto-slide" aria-pressed="false">Auto-slide · 3 sec</button>
   </div>
-  <p style="max-width:900px;margin:8px auto 0;font-size:11px;color:#bbd1e8;text-align:center;line-height:1.4">Swipe or tap arrows for more videos · Sound optional</p>
+  <p style="max-width:900px;margin:8px auto 0;font-size:11px;color:#bbd1e8;text-align:center;line-height:1.4">Auto-slide every 3 sec · Tap a video to play it muted</p>
 </section>
 <script>(function(){
   'use strict';
@@ -486,6 +493,7 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
   const dots=Array.from(root.querySelectorAll('[data-sp-video]'));
   const prev=root.querySelector('#spVideoPrev'),next=root.querySelector('#spVideoNext'),title=root.querySelector('#spStorePromoTitle'),count=root.querySelector('#spVideoCount');
   let active=0,touch=null;
+  const autoButton=root.querySelector("#spVideoAuto"),reduce=matchMedia("(prefers-reduced-motion: reduce)");let auto=!reduce.matches,visible=false,timer=null;
   function pauseOthers(index){videos.forEach((v,i)=>{if(i!==index&&v&&!v.paused)v.pause();});}
   function select(index,play){
     const n=slides.length;
@@ -497,7 +505,11 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
     }
     if(play&&videos[index]){videos[index].muted=true;const p=videos[index].play();if(p&&p.catch)p.catch(()=>{});}
   }
-  videos.forEach((v,i)=>{v.addEventListener('play',()=>{if(i!==active){v.pause();return;}pauseOthers(i);});});
+  function status(){autoButton.textContent=auto?'Auto-slide · 3 sec':'Auto-slide paused';autoButton.setAttribute('aria-pressed',String(!auto));}
+  function restart(){clearInterval(timer);timer=setInterval(()=>{if(auto&&visible&&!document.hidden&&(!root.querySelector(':focus-visible')||document.activeElement===autoButton)&&!touch&&videos[active]?.paused)select(active+1,false)},3000);}
+  autoButton.addEventListener('click',()=>{auto=!auto;status();restart();});
+  videos.forEach((v,i)=>{v.addEventListener('play',()=>{if(i!==active){v.pause();return;}pauseOthers(i);});v.addEventListener('pause',restart);v.addEventListener('ended',restart);});
+  root.addEventListener('pointerdown',restart,{passive:true});root.addEventListener('pointerup',restart,{passive:true});document.addEventListener('visibilitychange',restart);reduce.addEventListener?.('change',e=>{if(e.matches){auto=false;status();}});status();restart();
   prev.addEventListener('click',()=>select(active-1,true));
   next.addEventListener('click',()=>select(active+1,true));
   dots.forEach((d,i)=>d.addEventListener('click',()=>{if(i!==active)select(i,true);}));
@@ -506,7 +518,7 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
   viewport.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length){touch=null;return;}const p=e.changedTouches[0],dx=p.clientX-touch.x,dy=p.clientY-touch.y,control=touch.control;touch=null;if(!control&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){if(e.cancelable)e.preventDefault();select(active+(dx<0?1:-1),true);}},{passive:false});
   viewport.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
   viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1),true);}});
-  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>!e.isIntersecting||e.intersectionRatio<.12))videos.forEach(v=>{if(!v.paused)v.pause();});},{threshold:[0,.12]});observer.observe(viewport);}
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.12;if(!visible)videos.forEach(v=>{if(!v.paused)v.pause();});restart();},{threshold:[0,.12]});observer.observe(viewport);}else visible=true;
 })();</script>
 <section id="spOffers" hidden aria-labelledby="spOffersTitle"><div class="sp-offer-head"><h2 id="spOffersTitle">Offers</h2><div class="sp-offer-nav" id="spOffersNav"><button type="button" class="secondary" id="spOfferPrev" aria-label="Previous offer">‹</button><button type="button" class="secondary" id="spOfferNext" aria-label="Next offer">›</button></div></div><div class="sp-offer-track" id="spOfferTrack" tabindex="0" aria-label="Offers"></div></section>
 
