@@ -711,7 +711,7 @@ const spYearEndActive=()=>Date.now()<spYearEndDeadline;
 const spYearEndEligible=p=>spYearEndActive()&&p.sp_year_end_price!=null&&Number.isFinite(Number(p.sp_year_end_price))&&Number(p.sp_year_end_price)>=0;
 const spEndNine=n=>n>=9?Math.floor((n-9+1e-8)/10)*10+9:n;
 const spYearEndPrice=p=>spYearEndEligible(p)?Number(p.sp_year_end_price):Number(p.price);
-function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 YEAR END SPECIAL PRICE');b.setAttribute('title','Year-end special price through 31 December 2026 (IST)');return b;}
+function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 NEW YEAR SPECIAL PRICE');b.setAttribute('title','New Year special price through 31 December 2026 (IST)');return b;}
 let spYearEndLastActive=spYearEndActive();
 function flashOfferPrice(p,d){
  const base=Number(p.price);
