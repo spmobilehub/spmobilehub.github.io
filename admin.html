@@ -207,7 +207,7 @@ async function gate(){
  owner=true;$('login').hidden=true;$('dashboard').hidden=false;$('spAdminMenuJump').hidden=false;say('Signed in securely to Cloudflare D1');await Promise.all([load(),spLoadOps(),spLoadVisitors()]);
 }
 function spAdminSellingPrice(p){
- const base=Number(p.price),now=Date.now(),campaign=now<Date.parse('2027-01-01T00:00:00+05:30')&&p.sp_year_end_price!=null,n0=campaign?Number(p.sp_year_end_price):base;
+ const base=Number(p.price),now=Date.now(),campaign=now<Date.parse('2027-02-01T00:00:00+05:30')&&p.sp_year_end_price!=null,n0=campaign?Number(p.sp_year_end_price):base;
  const f=p.in_stock?flashRows.find(x=>String(x.product_id)===String(p.id)&&x.enabled&&Date.parse(x.starts_at)<=now&&now<Date.parse(x.ends_at)):null;
  const d=p.in_stock?dailyRows.find(x=>String(x.product_id)===String(p.id)&&x.enabled&&Date.parse(x.starts_at)<=now&&now<Date.parse(x.ends_at)):null;
  const fv=f?(f.fixed_price!=null?Number(f.fixed_price):Math.round(base*(100-Number(f.percent_off)))/100):base, dv=d?Number(d.offer_price):base;

@@ -706,12 +706,12 @@ function saveLocal(key,val){try{localStorage.setItem(key,JSON.stringify(val))}ca
 let saved=new Set(readLocal('sp_saved_v1',[])),cart=readLocal('sp_cart_v1',{});
 if(!cart||typeof cart!=='object'||Array.isArray(cart))cart={};
 const keyFor=p=>String(p.id??p.photo_path??p.name);
-const spYearEndDeadline=Date.parse('2027-01-01T00:00:00+05:30');
+const spYearEndDeadline=Date.parse('2027-02-01T00:00:00+05:30');
 const spYearEndActive=()=>Date.now()<spYearEndDeadline;
 const spYearEndEligible=p=>spYearEndActive()&&p.sp_year_end_price!=null&&Number.isFinite(Number(p.sp_year_end_price))&&Number(p.sp_year_end_price)>=0;
 const spEndNine=n=>n>=9?Math.floor((n-9+1e-8)/10)*10+9:n;
 const spYearEndPrice=p=>spYearEndEligible(p)?Number(p.sp_year_end_price):Number(p.price);
-function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 NEW YEAR SPECIAL PRICE');b.setAttribute('title','New Year special price through 31 December 2026 (IST)');return b;}
+function spYearEndBadge(){const b=el('span','sp-year-end-badge','🔥 NEW YEAR SPECIAL PRICE');b.setAttribute('title','New Year special price through 31 January 2027 (IST)');return b;}
 let spYearEndLastActive=spYearEndActive();
 function flashOfferPrice(p,d){
  const base=Number(p.price);
