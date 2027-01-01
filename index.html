@@ -384,7 +384,16 @@ button,.btn{border-radius:9px}.secondary{background:#e8f1f7;color:#155881}
 </style><style>
 /* Keep automatic rotation and keyboard/screen-reader pause controls; no visible control in normal layout. */
 .sp-auto-quiet:not(:focus-visible){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:-1px!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
-</style><style>#detailAdd[hidden],#reviewForm[hidden]{display:none!important}</style></head><body><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
+</style><style>#detailAdd[hidden],#reviewForm[hidden]{display:none!important}</style><style id="sp-ny2027-style">
+#spNewYearGreeting{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:8px 12px;text-align:center;background:radial-gradient(ellipse at 50% 110%,#3e356e 0%,#142b60 53%,#101831 100%);color:#fff4c3;border-bottom:1px solid #e9b95b;line-height:1.2;isolation:isolate}
+#spNewYearGreeting strong{font-size:clamp(16px,4.2vw,22px);font-weight:850;letter-spacing:.035em;text-shadow:0 0 12px #ffce6680}
+#spNewYearGreeting .sp-ny-star{font-size:clamp(15px,4vw,20px);color:#ffe3a0}
+#spNewYearGreeting .sp-ny-year{color:#ffdc81}
+#spNewYearConfetti{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden;contain:strict}
+#spNewYearConfetti i{position:absolute;left:50%;top:25px;display:block;width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);opacity:0;animation:spNY2027Burst var(--t) var(--d) cubic-bezier(.18,.64,.32,1) both;will-change:transform,opacity}
+@keyframes spNY2027Burst{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg) scale(.55)}12%{opacity:1;transform:translate3d(var(--x1),var(--y1),0) rotate(var(--a1)) scale(1)}65%{opacity:1}100%{opacity:0;transform:translate3d(var(--x2),var(--y2),0) rotate(var(--a2)) scale(.72)}}
+@media(prefers-reduced-motion:reduce){#spNewYearConfetti{display:none}}
+</style></head><body><div id="spNewYearGreeting"><span class="sp-ny-star" aria-hidden="true">✦</span><strong>Happy New Year <span class="sp-ny-year">2027</span></strong><span class="sp-ny-star" aria-hidden="true">✦</span></div><div class="topline"><span>Rajanna Sircilla</span><a href="tel:+919705508587">Call 97055 08587</a></div>
 <header class="header"><div class="wrap nav"><button class="sp-menu-trigger" id="spMenuTop" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="spStoreMenu"><span aria-hidden="true">☰</span><strong id="spMenuTopLabel">Menu</strong></button><a class="brand" href="/"><img class="mark" src="https://raw.githubusercontent.com/kingofgajula/kingofgajula.github.io/main/sp-mobile-hub-logo.png" alt="SP Mobile Hub logo" width="58" height="58" style="width:clamp(37px,8vw,58px);height:clamp(37px,8vw,58px);object-fit:contain;flex-shrink:0;background:#fff;box-shadow:none;display:block"><span>SP Mobile Hub Store<small>Mobile accessories &amp; service</small></span></a><nav class="sp-desktop-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#catalog">Products</a><a href="#customerReviews">Reviews</a><a href="#contact">Contact</a></nav><a class="personal" href="https://kingofgajula.github.io/">Personal site ↗</a><div class="sp-header-actions"><button class="head-cart" type="button" data-action="cart" aria-label="Open cart">Cart <span class="cart-count">0</span></button></div></div></header>
 <main class="wrap" id="home"><form class="sp-top-search" id="spTopSearchForm" role="search" aria-label="Quick product search"><span class="sp-search-symbol" aria-hidden="true">⌕</span><input id="spTopSearchInput" type="search" placeholder="Search accessories, models and products…" aria-label="Quick product search"><button type="submit" id="spTopSearchButton">Search</button></form>
 <div id="serviceTicker" class="service-ticker" aria-label="Store services"><div class="ticker-clip"><div class="ticker-track"><div class="ticker-group"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div><div class="ticker-group" aria-hidden="true"><span data-service-text="cod">Cash on Delivery</span><span data-service-text="repair">Mobile Repair — Doorstep Pickup &amp; Delivery</span><span data-service-text="accessories">Mobile Accessories — Home Delivery</span></div></div></div><button id="serviceTickerToggle" class="ticker-toggle" type="button" aria-label="Pause services banner" aria-pressed="false">Pause</button></div>
@@ -1568,4 +1577,32 @@ search.addEventListener("input",render);buildCategories();start().then(async()=>
  void record();
  window.addEventListener('online',()=>{if(!recorded)void record()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateProfileControls();if(!recorded)void record()}});
- })();</script><script id="sp-visual-search">(function(){const form=document.getElementById('spTopSearchForm'),input=document.getElementById('spTopSearchInput'),original=document.getElementById('search'),button=document.getElementById('spTopSearchButton');if(!form||!input||!original)return;form.addEventListener('submit',function(e){e.preventDefault();const query=input.value;document.getElementById('clearFilters').click();original.value=query;original.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalog').scrollIntoView({block:'start'});input.blur()});original.addEventListener('input',function(){input.value=original.value});function language(){input.placeholder=original.placeholder;button.textContent=/[\u0c00-\u0c7f]/.test(original.placeholder)?'వెతకండి':'Search'}language();new MutationObserver(language).observe(original,{attributes:true,attributeFilter:['placeholder']});})();</script></body></html>
+ })();</script><script id="sp-visual-search">(function(){const form=document.getElementById('spTopSearchForm'),input=document.getElementById('spTopSearchInput'),original=document.getElementById('search'),button=document.getElementById('spTopSearchButton');if(!form||!input||!original)return;form.addEventListener('submit',function(e){e.preventDefault();const query=input.value;document.getElementById('clearFilters').click();original.value=query;original.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalog').scrollIntoView({block:'start'});input.blur()});original.addEventListener('input',function(){input.value=original.value});function language(){input.placeholder=original.placeholder;button.textContent=/[\u0c00-\u0c7f]/.test(original.placeholder)?'వెతకండి':'Search'}language();new MutationObserver(language).observe(original,{attributes:true,attributeFilter:['placeholder']});})();</script><script id="sp-ny2027">(function(){
+function celebrate(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.getElementById('spNewYearConfetti'))return;
+ const layer=document.createElement('div');layer.id='spNewYearConfetti';layer.setAttribute('aria-hidden','true');
+ const colors=['#ffdf75','#ff5180','#46d3ff','#5cf6a8','#ae82ff','#ff9e46','#fff6d9'];
+ const mobile=window.innerWidth<600;const count=mobile?48:72;const part=document.createDocumentFragment();
+ for(let i=0;i<count;i++){
+  const p=document.createElement('i'),side=i%2?1:-1;
+  const spread=side*(15+Math.random()*40),size=5+Math.random()*6;
+  const shape=i%5===0;
+  p.style.setProperty('--w',size.toFixed(1)+'px');
+  p.style.setProperty('--h',(shape?size:size*(1.25+Math.random()*.65)).toFixed(1)+'px');
+  p.style.setProperty('--r',shape?'50%':'2px');
+  p.style.setProperty('--c',colors[i%colors.length]);
+  p.style.setProperty('--x1',(spread*.75).toFixed(1)+'vw');
+  p.style.setProperty('--y1',(6+Math.random()*28).toFixed(1)+'vh');
+  p.style.setProperty('--x2',(spread+side*Math.random()*9).toFixed(1)+'vw');
+  p.style.setProperty('--y2',(58+Math.random()*55).toFixed(1)+'vh');
+  p.style.setProperty('--a1',(side*(80+Math.random()*300)).toFixed(0)+'deg');
+  p.style.setProperty('--a2',(side*(420+Math.random()*730)).toFixed(0)+'deg');
+  p.style.setProperty('--t',(1950+Math.random()*720).toFixed(0)+'ms');
+  p.style.setProperty('--d',(Math.random()*160).toFixed(0)+'ms');
+  part.appendChild(p);
+ }
+ layer.appendChild(part);document.body.appendChild(layer);
+ window.setTimeout(function(){layer.remove()},2950);
+}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',celebrate,{once:true});else celebrate();
+})();</script></body></html>
